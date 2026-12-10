@@ -55,6 +55,7 @@ describe('feedback log', () => {
     assert.equal(taskType('Let users edit the branch name before starting'), 'feature')
     assert.equal(taskType('Where is the VAT computed?'), 'question')
     assert.equal(taskType('Hello there'), 'other')
+    assert.equal(taskType('Add dark mode. Then run the tests and fix what breaks.'), 'feature')
   })
 
   it('logs nothing while off, which is the default', () => {

@@ -16,6 +16,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { indexPath } from './index/store.mjs'
+import { taskText } from './index/words.mjs'
 import { git } from './repo.mjs'
 import { eventsFromLine } from './session.mjs'
 
@@ -66,7 +67,7 @@ const TYPES = [
 
 /** A coarse label for the request, so results can be compared by kind of task. The text itself is not kept. */
 export function taskType(prompt) {
-  const text = String(prompt ?? '')
+  const text = taskText(String(prompt ?? '')) // "fix what breaks" in an instruction is not a fix task
   return TYPES.find(([, re]) => re.test(text))?.[0] ?? 'other'
 }
 
