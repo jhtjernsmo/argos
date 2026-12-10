@@ -3,18 +3,25 @@ on:
   push:
     branches: [ci-debug]
 jobs:
-  load:
-    runs-on: ubuntu-latest
+  swift:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: ['22.13', '24', '26']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '24', cache: npm }
+        with: { node-version: '${{ matrix.node }}', cache: npm }
       - run: npm ci
       - run: |
           set +e
-          node test/languages.test.mjs >/dev/null 2>&1; echo "R standalone=$?"
-          node --test test/languages.test.mjs >/dev/null 2>&1; echo "R runner=$?"
-          node debug/samples.mjs >/dev/null 2>&1; echo "R samples=$?"
-          for l in typescript tsx javascript python rust go java csharp cpp ruby php bash swift kotlin dart lua elixir scala zig c solidity; do
-            node debug/samples.mjs $l >/dev/null 2>&1; echo "R $l=$?"
-          done
+          node debug/swift.mjs >/dev/null 2>&1; echo "R natural=$?"
+          node debug/swift.mjs exit >/dev/null 2>&1; echo "R exit=$?"
+          node debug/swift.mjs really >/dev/null 2>&1; echo "R really=$?"
+          node --no-wasm-lazy-compilation debug/swift.mjs >/dev/null 2>&1; echo "R nolazy=$?"
+          node --no-liftoff debug/swift.mjs >/dev/null 2>&1; echo "R noliftoff=$?"
+          node --max-old-space-size=4096 debug/swift.mjs >/dev/null 2>&1; echo "R bigheap=$?"
+          node debug/swift.mjs 2>&1 | head -5
+          ls -la grammars/tree-sitter-swift.wasm
