@@ -20,6 +20,9 @@ nav .mark { font-weight: 600; font-size: 18px; margin-right: auto; text-decorati
 nav .links { display: none; gap: 26px; }
 nav .links a { color: var(--muted); text-decoration: none; }
 nav .links a:hover { color: var(--ink); }
+nav .end { display: flex; align-items: center; gap: 18px; }
+nav .lang { color: var(--muted); text-decoration: none; font-size: 14px; }
+nav .lang:hover { color: var(--ink); }
 nav .gh { text-decoration: none; border: 1px solid var(--line); background: var(--panel); padding: 6px 12px; border-radius: 6px; }
 
 h1 { font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; }
@@ -135,3 +138,4 @@ footer a { text-decoration: none; }
 .faq details[open] summary::after { content: '−'; }
 .faq p { padding: 0 0 20px; color: var(--soft); font-size: 15px; }
 .faq code { font-size: 13.5px; color: var(--ink); }
+.hero figure { align-self: start; }
