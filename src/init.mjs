@@ -7,22 +7,22 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { homedir } from 'node:os'
 import path from 'node:path'
 
-const MARKER = '<!-- argos -->'
+export const MARKER = '<!-- argos -->'
 export const AGENT_NOTE = `This repository has the Argos code index. Its hooks add the likely code to each request and to your searches; when you need more, call the MCP tools (mcp__argos__*): \`context\` for code relevant to a question, \`impact\` before changing a function, \`changes\` before you finish.`
 // AGENTS.md is read by Codex, Cursor and others, which name MCP tools their own way
 export const AGENTS_NOTE = `This repository has the Argos code index. Its hooks (where your agent supports them) add the likely code to each request and to your searches; when you need more, call the argos MCP tools: \`context\` for code relevant to a question, \`impact\` before changing a function, \`changes\` before you finish.`
 const noteBlock = (note) => `${MARKER}\n## Code search\n\n${note}\n`
-const CLAUDE_FILE = 'CLAUDE.md' // Claude Code reads this one
-const AGENTS_FILE = 'AGENTS.md'
-const MCP_FILE = '.mcp.json'
-const SETTINGS_FILE = path.join('.claude', 'settings.json')
+export const CLAUDE_FILE = 'CLAUDE.md' // Claude Code reads this one
+export const AGENTS_FILE = 'AGENTS.md'
+export const MCP_FILE = '.mcp.json'
+export const SETTINGS_FILE = path.join('.claude', 'settings.json')
 const HOOKS = { UserPromptSubmit: undefined, PreToolUse: 'Read|Bash', PostToolUse: 'Grep|Bash' } // event -> tool matcher
 // Codex: same hook format as Claude Code, in .codex/hooks.json; no Read or Grep tools, everything goes through the shell
-const CODEX_HOOKS_FILE = path.join('.codex', 'hooks.json')
+export const CODEX_HOOKS_FILE = path.join('.codex', 'hooks.json')
 const CODEX_SHELL = 'Bash|shell|local_shell|exec_command'
 const CODEX_HOOKS = { UserPromptSubmit: undefined, PreToolUse: CODEX_SHELL, PostToolUse: CODEX_SHELL }
-const CODEX_CONFIG = path.join('.codex', 'config.toml')
-const CURSOR_MCP = path.join('.cursor', 'mcp.json')
+export const CODEX_CONFIG = path.join('.codex', 'config.toml')
+export const CURSOR_MCP = path.join('.cursor', 'mcp.json')
 export const AGENTS = ['claude', 'codex', 'cursor']
 
 // How agents start Argos: through npx once it is published, or straight from a checkout.
@@ -53,7 +53,7 @@ function addNote(file, note = AGENT_NOTE) {
 }
 
 /** Reads a JSON file for merging: {} when missing, null when it is not valid JSON. */
-function readJson(file) {
+export function readJson(file) {
   if (!existsSync(file)) return {}
   try {
     return JSON.parse(readFileSync(file, 'utf8'))
@@ -62,7 +62,7 @@ function readJson(file) {
   }
 }
 
-function writeJson(file, value) {
+export function writeJson(file, value) {
   mkdirSync(path.dirname(file), { recursive: true })
   writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
 }
@@ -78,7 +78,8 @@ function addMcpServer(file, launcher) {
   return existed ? 'server added' : 'created'
 }
 
-const hasArgosHook = (entries) => (entries ?? []).some((e) => (e.hooks ?? []).some((h) => /argos(-map|\.mjs)?"? hook/.test(String(h.command ?? ''))))
+export const isArgosHook = (h) => /argos(-map|\.mjs)?"? hook/.test(String(h?.command ?? ''))
+const hasArgosHook = (entries) => (entries ?? []).some((e) => (e.hooks ?? []).some(isArgosHook))
 
 function addHooks(file, wanted, launcher) {
   const command = hookCommand(launcher)

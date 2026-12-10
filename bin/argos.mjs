@@ -14,6 +14,7 @@ import { createSessionTracker } from '../src/index/session-context.mjs'
 import { diagnose, formatDiagnosis } from '../src/doctor.mjs'
 import { runHook } from '../src/hooks.mjs'
 import { AGENTS, detectAgents, initRepo, launcherFor } from '../src/init.mjs'
+import { uninstallRepo } from '../src/uninstall.mjs'
 import { recordSaving, savingsReport, savingsSince, tokensOf } from '../src/savings.mjs'
 import { clearFeedback, feedbackFile, feedbackReport, markRelevant, setFeedback } from '../src/feedback.mjs'
 import { saveFull, squeeze } from '../src/squeeze.mjs'
@@ -39,6 +40,17 @@ if (!process.execArgv.includes(WASM_FLAG) && !process.env.ARGOS_RESPAWNED) {
 const DEFAULT_PORT = 4747
 const PORT_TRIES = 20
 const RESCAN_DELAY_MS = 2500
+
+function uninstallCommand(dir, values) {
+  const root = repoRootOrExit(dir)
+  const done = uninstallRepo(root, { keepIndex: values['keep-index'], all: values.all })
+  if (!done.length) console.log(`Nothing of Argos found in ${root}.`)
+  for (const { file, result } of done) console.log(`${file.padEnd(22)} ${result}`)
+  console.log('')
+  console.log('Claude Code, Codex and Cursor stop using Argos the next time they start here.')
+  if (!values.all) console.log('Indexes of other repositories and the local logs stay in the cache folder; "argos uninstall --all" deletes them too.')
+  console.log('To remove the program itself: "npm uninstall -g argos-map" if you installed it globally, or delete the checkout. With npx, a copy sits in npm\'s cache (~/.npm/_npx) and can be deleted there.')
+}
 
 function feedbackCommand([action, ...rest]) {
   if (action === 'on') {
@@ -69,6 +81,7 @@ const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.u
 
 const HELP = `argos [folder] [options]          live view of the agent's session
 argos init [folder] [--agents a,b]  set the repository up for claude, codex and cursor (default: those found)
+argos uninstall [folder] [--all]   undo init and delete the index (--all: every index and the local logs too)
 argos index [folder]               build or update the code index
 argos context "<task>" [--budget n] print the code relevant to a task
 argos symbol <name>                definition, uses and what it uses
@@ -249,6 +262,8 @@ async function main() {
       session: { type: 'string' },
       budget: { type: 'string' },
       agents: { type: 'string' },
+      'keep-index': { type: 'boolean' },
+      all: { type: 'boolean' },
       'no-open': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
@@ -266,6 +281,7 @@ async function main() {
   }
   if (positionals[0] === 'savings') return console.log(savingsReport({ days: Number(positionals[1]) || 7 }).text)
   if (positionals[0] === 'feedback') return feedbackCommand(positionals.slice(1))
+  if (positionals[0] === 'uninstall') return uninstallCommand(positionals[1] ?? '.', values)
   if (COMMANDS.has(positionals[0])) return runCommand(positionals[0], positionals.slice(1), values)
 
   const root = repoRootOrExit(positionals[0] ?? '.')

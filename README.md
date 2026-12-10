@@ -107,6 +107,17 @@ How well does the brief do on your own work, not just on a benchmark? `argos fee
 
 It stores paths, symbol names, task ids and times only, never your prompt or code, in `~/.cache/argos/feedback.jsonl`. `argos feedback off` stops it and keeps the log; `argos feedback clear` deletes it. Details in the [docs](https://jhtjernsmo.github.io/argos/docs/#feedback).
 
+## Limitations
+
+Argos is a ranking, not an oracle. Know where it falls short:
+
+- **It matches words, not meaning.** Ranking uses names, signatures, imports, references and git history, with no model. A request that names things the way the code does ("the `refundOrder` call in checkout") does well; a vague one ("make checkout feel faster") or one that uses other words than the code gets a weaker brief. Requests in other languages than the code's work only as far as they share identifiers with it.
+- **Finding code is cheaper; making the change is not yet.** In the benchmark the agent finds the changed code with 15% fewer tokens, but when it goes on to edit, total tokens are about the same (+7%). See [eval/README.md](eval/README.md).
+- **References are matched by name.** The reference graph links a use to definitions with the same name, so `impact` and `path` can miss calls through dynamic dispatch, reflection or generated code, and can mix up functions that share a common name.
+- **Full support is for Claude Code.** Codex gets the hooks through its shell tool only; Cursor and other agents get the MCP tools, which agents call less often than they use hooks. The feedback log reads Claude Code session logs only.
+- **Some files are left out or only partly parsed.** Files over 2 MB are not indexed, files over 1 MB are indexed by their words only, and languages without a grammar here get no references.
+- **Not on npm yet.** Install from source for now.
+
 ## Privacy
 
 - **No network.** Argos never makes a request. There is no telemetry.
@@ -131,6 +142,7 @@ argos path <from> <to>             the chain of calls between two symbols
 argos mcp [folder]                 MCP server over stdio
 argos squeeze                      shorten test output on stdin to failures and summary
 argos doctor [folder]              check the setup and say what to fix
+argos uninstall [folder] [--all]   undo init and delete the index (--all: every index and the local logs)
 argos savings [days]               what the hooks saved you, from a local log
 argos feedback [on|off|clear]      opt-in log: what the brief suggested, what the agent opened and edited
 ```
@@ -179,7 +191,6 @@ npm test            # node --test, no other tooling
 
 - Publish to npm
 - Smaller, sharper briefs for edit tasks (where Argos does not save yet)
-- `argos uninstall`
 
 ## License
 

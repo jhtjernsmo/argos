@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body>
 <nav><div class="wrap">
@@ -74,6 +74,7 @@
       <li><a href="#savings">Savings and doctor</a></li>
       <li><a href="#feedback">Feedback log</a></li>
       <li><a href="#benchmark">Benchmark</a></li>
+      <li><a href="#limitations">Limitations</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
     </ul>
   </aside>
@@ -81,7 +82,7 @@
   <article class="doc">
     <p class="crumb"><a href="../">Argos</a> / Docs</p>
     <h1>Argos documentation</h1>
-    <div class="install soon"><div><span>Status</span> In testing. These docs describe the first release.</div></div>
+    <div class="install soon"><div><span>Status</span> Open source, in testing. Not on npm yet: until it is, run <code>node bin/argos.mjs</code> from a checkout where these docs say <code>npx argos-map</code>.</div></div>
 
     <section id="overview">
       <h2>Overview</h2>
@@ -167,6 +168,7 @@ npx argos-map doctor     <span class="m"># check that everything is wired up</sp
         <tr><td><code>argos hook</code></td><td>The hook entry point (JSON on stdin). Set up by <code>init</code>.</td></tr>
         <tr><td><code>argos squeeze</code></td><td>Shorten test or build output on stdin to failures and summary.</td></tr>
         <tr><td><code>argos doctor [folder]</code></td><td>Check the setup and say what to fix. Exits with 1 when something fails.</td></tr>
+        <tr><td><code>argos uninstall [folder] [--all] [--keep-index]</code></td><td>Undo <code>init</code> and delete the repository's index. <code>--all</code> also deletes every index and the local logs.</td></tr>
         <tr><td><code>argos savings [days]</code></td><td>What the hooks saved (default: the last 7 days).</td></tr>
         <tr><td><code>argos feedback [on|off|clear]</code></td><td>Opt-in log of what the brief suggested and what the agent opened and edited. Without an argument: the report for the last 30 days. See <a href="#feedback">Feedback log</a>.</td></tr>
         <tr><td><code>argos feedback relevant &lt;task&gt; &lt;file&gt;…</code></td><td>Mark files of a logged task as relevant (or <code>irrelevant</code>).</td></tr>
@@ -256,6 +258,18 @@ node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init \
       <p>It runs headless Claude Code against your own account, so it uses your quota. Each setup gets its own worktree, reset before every run.</p>
     </section>
 
+    <section id="limitations">
+      <h2>Limitations</h2>
+      <ul>
+        <li><b>It matches words, not meaning.</b> Ranking uses names, signatures, imports, references and git history, with no model. A request that names things the way the code does gets a good brief; a vague one, or one that uses other words than the code, gets a weaker one. Requests in other languages than the code's work only as far as they share identifiers with it.</li>
+        <li><b>Finding code is cheaper; making the change is not yet.</b> In the benchmark the agent finds the changed code with 15% fewer tokens, but when it goes on to edit, total tokens are about the same (+7%).</li>
+        <li><b>References are matched by name.</b> <code>impact</code> and <code>path</code> can miss calls through dynamic dispatch, reflection or generated code, and can mix up functions that share a common name.</li>
+        <li><b>Full support is for Claude Code.</b> Codex gets the hooks through its shell tool only; Cursor and other agents get the MCP tools. The feedback log reads Claude Code session logs only.</li>
+        <li><b>Some files are left out or only partly parsed.</b> Files over 2 MB are not indexed, files over 1 MB are indexed by their words only, and languages without a grammar get no references.</li>
+        <li><b>Not on npm yet.</b> Install from source for now.</li>
+      </ul>
+    </section>
+
     <section id="troubleshooting">
       <h2>Troubleshooting</h2>
       <dl class="qa">
@@ -268,14 +282,14 @@ node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init \
         <dt>I want the whole file, not the outline</dt>
         <dd>Read it again. The second full read of a file in a session always goes through.</dd>
         <dt>How do I remove Argos?</dt>
-        <dd>Delete the Argos entries from the files listed under <a href="#agents">Agents</a> and the index from your cache folder.</dd>
+        <dd>Run <code>argos uninstall</code> in the repository. It takes out what <code>init</code> added (and keeps everything else in those files), deletes files and folders that only held Argos, and deletes the repository's index. <code>argos uninstall --all</code> also deletes every other index and the savings and feedback logs. Then remove the checkout, or the npm package if you installed one.</dd>
       </dl>
     </section>
   </article>
 </div>
 
 <footer><div class="wrap">
-  <span>Argos is in testing and will be MIT licensed.</span>
+  <span>Argos is open source (MIT) and in testing.</span>
   <a href="../">Home</a><a href="https://github.com/jhtjernsmo/argos">GitHub</a>
 </div></footer>
 <script>

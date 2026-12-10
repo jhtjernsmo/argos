@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argos: a local code index that cuts Claude Code token use</title>
-<meta name="description" content="Argos is a local code index for Claude Code and other AI coding agents, now in testing. Hooks and an MCP server give the agent the relevant functions, outlines of long files and only failing test output: 15% fewer tokens to find code. No model, no account, no network.">
+<title>Argos: the local context engine for AI coding agents</title>
+<meta name="description" content="Argos is the local context engine for AI coding agents. It indexes your repository on your machine and gives Claude Code and other agents the relevant functions, outlines of long files and only failing test output. Open source, no model, no account, no network.">
 <link rel="canonical" href="https://jhtjernsmo.github.io/argos/">
 <link rel="alternate" hreflang="en" href="https://jhtjernsmo.github.io/argos/">
 <link rel="alternate" hreflang="nb" href="https://jhtjernsmo.github.io/argos/no/">
@@ -18,16 +18,16 @@
 <meta property="og:site_name" content="Argos">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="nb_NO">
-<meta property="og:title" content="Argos: a local code index that cuts Claude Code token use">
-<meta property="og:description" content="Hooks and an MCP server that hand Claude Code the relevant code, outlines of long files and only failing test output. Local, no model. In testing.">
+<meta property="og:title" content="Argos: the local context engine for AI coding agents">
+<meta property="og:description" content="Hooks and an MCP server that hand Claude Code the relevant code, outlines of long files and only failing test output. Local, no model. Open source, in testing.">
 <meta property="og:url" content="https://jhtjernsmo.github.io/argos/">
 <meta property="og:image" content="https://jhtjernsmo.github.io/argos/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Argos: a local code index for Claude Code">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Argos: a local code index that cuts Claude Code token use">
-<meta name="twitter:description" content="Hooks and an MCP server that hand Claude Code the relevant code. Local, no model. In testing.">
+<meta name="twitter:title" content="Argos: the local context engine for AI coding agents">
+<meta name="twitter:description" content="Hooks and an MCP server that hand Claude Code the relevant code. Local, no model. Open source, in testing.">
 <meta name="twitter:image" content="https://jhtjernsmo.github.io/argos/og.png">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "name": "Argos",
   "alternateName": "argos-map",
-  "description": "A local code index for AI coding agents, in testing. Hooks and an MCP server give Claude Code the relevant functions, outlines of long files and squeezed test output.",
+  "description": "The local context engine for AI coding agents, open source and in testing. Hooks and an MCP server give Claude Code the relevant functions, outlines of long files and squeezed test output.",
   "inLanguage": "en",
   "author": { "@type": "Person", "name": "jhtjernsmo", "url": "https://github.com/jhtjernsmo" },
   "applicationCategory": "DeveloperApplication",
@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <nav><div class="wrap">
@@ -64,10 +64,10 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <h1>A code index that cuts what Claude Code spends on finding code.</h1>
-      <p class="lead">Argos indexes your repository locally and hands Claude Code the relevant functions with each request, outlines of long files, and only the failures from test runs. No model, no account, nothing leaves your machine.</p>
-      <div class="install soon"><div><span>Status</span> In testing, not released yet</div></div>
-      <p class="meta">The code and the npm package come out once Argos has been tested on real projects. It will be MIT licensed and need Node 22 or later. The figures below are from that testing.</p>
+      <h1>The local context engine for AI coding agents.</h1>
+      <p class="lead">Argos indexes your repository on your own machine and hands the agent the right code before it goes looking for it: the functions most likely involved in a request, outlines of long files, and only the failures from test runs. No model, no account, nothing leaves your machine.</p>
+      <div class="install soon"><div><span>Status</span> Open source, in testing. <a href="https://github.com/jhtjernsmo/argos">Install from GitHub</a></div></div>
+      <p class="meta">MIT licensed. Needs Node 22.16+ or 24+ and git; not on npm yet. The figures below are from testing on real projects.</p>
       <table>
         <tr><th>Per task, Claude Sonnet</th><th>Claude Code</th><th>With Argos</th><th>Change</th></tr>
         <tr><td>Tokens</td><td>102k</td><td>86k</td><td class="good">-15%</td></tr>
@@ -213,7 +213,7 @@ test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
 </div></section>
 
 <section id="setup"><div class="wrap">
-  <div class="intro"><h2>Setup</h2><p>How it will work once released.</p></div>
+  <div class="intro"><h2>Setup</h2><p>Argos is not on npm yet. Until it is, clone the repository and run <code>node bin/argos.mjs</code> where these steps say <code>npx argos-map</code> (see the <a href="https://github.com/jhtjernsmo/argos#quick-start">README</a>).</p></div>
   <div class="setup">
     <ol>
       <li><b>Index the repository.</b> <code>npx argos-map index</code> builds the index in your cache folder.</li>
@@ -299,7 +299,7 @@ Argos saved about 41.3k tokens in the last 7 days.
 </script>
 
 <footer><div class="wrap">
-  <span>Argos is in testing and will be MIT licensed.</span><a href="no/" hreflang="nb" lang="nb">Norsk</a>
+  <span>Argos is open source (MIT) and in testing.</span><a href="no/" hreflang="nb" lang="nb">Norsk</a>
   <a href="https://github.com/jhtjernsmo/argos">GitHub</a><a href="docs/">Docs</a><a href="#benchmark">Benchmark</a><a href="#faq">FAQ</a>
 </div></footer>
 </body>
