@@ -13,7 +13,7 @@ const MIN_BOX_FOR_LABEL = { w: 70, h: 22 }
 const RESIZE_DELAY_MS = 120
 
 const $ = (id) => document.getElementById(id)
-const KIND = { read: 'read', edit: 'edit', write: 'write', search: 'grep', run: 'run', web: 'web', agent: 'agent', mcp: 'tool', other: 'tool' }
+const KIND = { brief: 'brief', read: 'read', edit: 'edit', write: 'write', search: 'grep', run: 'run', web: 'web', agent: 'agent', mcp: 'tool', other: 'tool' }
 
 let map = null
 let state = null
@@ -81,8 +81,10 @@ function drawMap() {
 function paintFiles() {
   const touched = state?.files ?? {}
   const now = state?.current?.file
+  const suggested = new Set(state?.suggested ?? [])
   for (const [p, box] of boxes) {
     const t = touched[p]
+    box.classList.toggle('hint', suggested.has(p))
     box.classList.toggle('edit', Boolean(t?.edits))
     box.classList.toggle('read', Boolean(t?.reads) && !t?.edits)
     box.classList.toggle('now', p === now)
@@ -117,7 +119,7 @@ function renderLog() {
   }
   $('log').replaceChildren(
     ...rows.map((ev) => {
-      const argos = /argos/.test(ev.tool ?? '')
+      const argos = /argos/.test(ev.tool ?? '') && ev.action !== 'brief'
       const li = el('li', ev.subagent ? 'sub' : '')
       const d = el('span', 'd', describe(ev))
       d.title = d.textContent
@@ -130,7 +132,7 @@ function renderLog() {
 function renderNumbers() {
   const t = state?.totals
   const tokens = t ? t.input + t.output + t.cacheWrite5m + t.cacheWrite1h + t.cacheRead : 0
-  $('steps').textContent = fmtInt.format(state?.log?.length ?? 0)
+  $('steps').textContent = fmtInt.format(state?.steps ?? 0)
   $('tokens').textContent = fmtTokens(tokens)
   $('tokens').title = t
     ? `input ${fmtInt.format(t.input)} · output ${fmtInt.format(t.output)} · cache write ${fmtInt.format(t.cacheWrite5m + t.cacheWrite1h)} · cache read ${fmtInt.format(t.cacheRead)}`

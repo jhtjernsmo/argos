@@ -11,12 +11,17 @@ export function groupOf(file) {
   return ROOT_GROUP
 }
 
+// Large data files (results, fixtures, snapshots) would crowd out the code they sit next to.
+const DATA_FILE = /\.(json|jsonl|ndjson|csv|tsv|snap|map)$/i
+const MAX_DATA_LINES = 500
+const isBigData = (f) => DATA_FILE.test(f.path) && f.lines > MAX_DATA_LINES
+
 const byLines = (a, b) => b.lines - a.lines || (a.name ?? a.path).localeCompare(b.name ?? b.path)
 
 /** Builds the view's data from a scanned repository: folder areas, largest first. */
 export function layoutMap(repo) {
   const byGroup = new Map()
-  for (const f of repo.files) {
+  for (const f of repo.files.filter((x) => !isBigData(x))) {
     const g = groupOf(f.path)
     if (!byGroup.has(g)) byGroup.set(g, [])
     byGroup.get(g).push({ path: f.path, lines: f.lines, churn: f.churn })
@@ -24,5 +29,5 @@ export function layoutMap(repo) {
   const groups = [...byGroup.entries()]
     .map(([name, files]) => ({ name, lines: files.reduce((s, f) => s + f.lines, 0), files: [...files].sort(byLines) }))
     .sort(byLines)
-  return { repo: repo.name, fileCount: repo.files.length, lines: groups.reduce((s, g) => s + g.lines, 0), groups }
+  return { repo: repo.name, fileCount: groups.reduce((s, g) => s + g.files.length, 0), lines: groups.reduce((s, g) => s + g.lines, 0), groups }
 }

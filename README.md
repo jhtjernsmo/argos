@@ -11,6 +11,8 @@ Argos indexes your repository on your own machine and hands your coding agent th
 
 [Website](https://jhtjernsmo.github.io/argos/) · [Docs](https://jhtjernsmo.github.io/argos/docs/) · [Benchmark](eval/README.md) · [Contributing](CONTRIBUTING.md)
 
+<p align="center"><img src="docs/live.gif" alt="The Argos live view following a real Claude Code session: files Argos suggested are outlined, files the agent reads and edits light up, and the session's steps and cost are listed on the right" width="900"></p>
+
 > **Status:** Argos works and is being tested on real projects, but it is not on npm yet. Install it from source (below). Feedback and pull requests are very welcome.
 
 ---
@@ -54,9 +56,21 @@ Argos plugs into the agent in two ways.
 | `overview` | Languages, central files, most used symbols and modules |
 | `path` | The chain of calls from one function to another |
 
+## Live view
+
+Run `argos` in the repository (in a second terminal) and open the page it prints. It follows the Claude Code session in that repository as it happens:
+
+- every file is a box, sized by its lines and grouped by folder
+- files the brief suggested are outlined; files the agent reads and edits light up, and the one it is on now is framed
+- the steps, tokens, estimated cost and what Argos saved are listed beside it
+
+![The live view after the session above: the brief suggested five files, the agent read and edited squeeze.mjs and its test](docs/live.png)
+
+The recording above is a real session (Sonnet, 7 turns, $0.08) adding two test runners to Argos itself, replayed at a few steps per second. The page is served on 127.0.0.1 only and loads nothing from the internet.
+
 ## Quick start
 
-Requires **Node.js 22.16+ or 24+** and **git**.
+Requires **Node.js 22.16+ or 24+** and **git**. Tested on Linux, macOS and Windows.
 
 ```sh
 git clone https://github.com/jhtjernsmo/argos.git
@@ -159,7 +173,6 @@ npm test            # node --test, no other tooling
 - Smaller, sharper briefs for edit tasks (where Argos does not save yet)
 - A local log of what Argos suggested against what the agent opened, to measure the brief in real use
 - `argos uninstall`
-- A cleaner live view for teams
 
 ## License
 

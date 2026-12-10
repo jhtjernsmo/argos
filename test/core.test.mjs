@@ -73,6 +73,8 @@ describe('layout', () => {
     const map = layoutMap({ name: 'app', files })
     assert.deepEqual(map.groups.map((g) => [g.name, g.lines]), [['crates/core', 920], ['ui', 400], [ROOT_GROUP, 80]])
     assert.equal(map.lines, 1400)
+    const withData = layoutMap({ name: 'app', files: [...files, { path: 'eval/results.json', lines: 9000, churn: 1 }, { path: 'package.json', lines: 40, churn: 2 }] })
+    assert.deepEqual(withData.groups.flatMap((g) => g.files.map((f) => f.path)).filter((p) => p.endsWith('.json')), ['package.json'])
     assert.deepEqual(layoutMap({ name: 'app', files }), map)
   })
 
@@ -111,6 +113,15 @@ describe('session log', () => {
     assert.equal(events[0].file, 'src/x.ts')
     assert.equal(events[1].kind, 'usage')
     assert.equal(events[1].cacheWrite5m, 200)
+  })
+
+  it('turns the Argos brief into a step that names the suggested files', () => {
+    const brief = 'Argos index: the code most likely relevant to this request (a ranking, not a verdict):\nsrc/a.ts (90 lines)\n  3-20  function load()\n  30-41  function save()\ntest/a.test.ts (40 lines)\nRead those line ranges directly.'
+    const line = { type: 'attachment', uuid: 'u1', timestamp: '2026-12-10T11:35:32.847Z', cwd: ROOT, attachment: { type: 'hook_additional_context', hookEvent: 'UserPromptSubmit', content: [brief] } }
+    const [ev] = eventsFromLine(line, ROOT)
+    assert.deepEqual([ev.kind, ev.action, ev.detail, ev.files], ['tool', 'brief', '2 files, 2 functions', ['src/a.ts', 'test/a.test.ts']])
+    const other = { ...line, attachment: { ...line.attachment, content: ['something else'] } }
+    assert.deepEqual(eventsFromLine(other, ROOT), [])
   })
 
   it('maps edits, writes and searches', () => {

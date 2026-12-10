@@ -146,9 +146,30 @@ function resultEvents(line) {
   return events
 }
 
+const BRIEF_HEAD = 'Argos index:'
+const BRIEF_FILE = /^(\S.*) \(\d+ lines\)$/
+const BRIEF_SPAN = /^ {2}\d+-\d+ {2}/
+
+/** The brief the prompt hook gave: one step naming the files it suggested. */
+function briefEvent(line) {
+  const a = line.attachment
+  if (a?.type !== 'hook_additional_context' || a.hookEvent !== 'UserPromptSubmit') return null
+  const text = (a.content ?? []).find((c) => typeof c === 'string' && c.startsWith(BRIEF_HEAD))
+  if (!text) return null
+  const lines = text.split('\n')
+  const files = lines.map((l) => BRIEF_FILE.exec(l)?.[1]).filter(Boolean)
+  const spans = lines.filter((l) => BRIEF_SPAN.test(l)).length
+  return { kind: 'tool', id: line.uuid, ts: line.timestamp, tool: 'argos', action: 'brief', file: null, files, detail: `${files.length} files, ${spans} functions`, subagent: false }
+}
+
 export function eventsFromLine(line, root, { anyCwd = false } = {}) {
-  if (!line || !line.message) return []
+  if (!line) return []
   if (!anyCwd && line.cwd && !insideRoot(root, line.cwd)) return []
+  if (line.type === 'attachment') {
+    const brief = briefEvent(line)
+    return brief ? [brief] : []
+  }
+  if (!line.message) return []
   if (line.type === 'user') return resultEvents(line)
   if (line.type !== 'assistant') return []
   const events = []
@@ -190,7 +211,7 @@ export function splitLines(pending, chunk) {
   const rest = parts.pop()
   const lines = []
   for (const p of parts) {
-    if (!p.includes('"assistant"') && !p.includes('"tool_result"')) continue // tool calls, usage and tool results
+    if (!p.includes('"assistant"') && !p.includes('"tool_result"') && !p.includes('"hook_additional_context"')) continue // tool calls, usage, tool results and the brief
     try {
       lines.push(JSON.parse(p))
     } catch {

@@ -16,7 +16,7 @@ function emptyReading() {
 export function createSession(file = null) {
   return {
     file, totals: emptyTotals(), usage: new Map(), files: new Map(), log: [], current: null, firstTs: null, lastTs: null, models: new Set(),
-    tools: new Map(), results: new Set(), reading: emptyReading(),
+    tools: new Map(), results: new Set(), reading: emptyReading(), suggested: [], steps: 0,
   }
 }
 
@@ -60,6 +60,8 @@ function applyTool(state, ev) {
   if (ev.id) state.tools.set(ev.id, { tool: ev.tool, action: ev.action })
   if (state.log.some((e) => e.id === ev.id)) return
   state.log = [...state.log, ev].slice(-LOG_SIZE)
+  state.steps += 1
+  if (ev.action === 'brief') state.suggested = [...new Set([...state.suggested, ...ev.files])]
   if (!ev.file) return
   const prev = state.files.get(ev.file) ?? { reads: 0, edits: 0, last: null }
   const touched = ev.action === 'edit' || ev.action === 'write'
@@ -95,5 +97,7 @@ export function snapshot(state) {
     lastTs: state.lastTs,
     models: [...state.models],
     reading: state.reading,
+    suggested: state.suggested,
+    steps: state.steps,
   }
 }
