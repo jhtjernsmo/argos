@@ -40,7 +40,7 @@
   },
   "scripts": {
     "start": "node bin/argos.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --no-wasm-tier-up --test test/*.test.mjs"
   },
   "dependencies": {
     "@vscode/tree-sitter-wasm": "^0.3.1",
