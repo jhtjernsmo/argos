@@ -1,7 +1,7 @@
 {
   "name": "argos-map",
   "version": "0.1.0",
-  "description": "A local code index for AI coding agents: hooks and an MCP server that hand Claude Code the relevant code, outlines of long files and squeezed test output, plus a live 3D map. No model, no network.",
+  "description": "The local context engine for AI coding agents: hooks and an MCP server that hand Claude Code, Codex and Cursor the relevant code, outlines of long files and squeezed test output, plus a live view. No model, no network.",
   "keywords": [
     "claude-code",
     "mcp",
@@ -13,7 +13,7 @@
     "tree-sitter",
     "visualization"
   ],
-  "homepage": "https://github.com/jhtjernsmo/argos#readme",
+  "homepage": "https://jhtjernsmo.github.io/argos/",
   "bugs": {
     "url": "https://github.com/jhtjernsmo/argos/issues"
   },
