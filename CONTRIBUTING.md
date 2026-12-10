@@ -11,7 +11,7 @@ npm install
 npm test
 ```
 
-You need Node.js 22.13 or later (Argos uses the built-in `node:sqlite`) and git.
+You need Node.js 22.16+ or 24+ (Argos uses the built-in `node:sqlite`) and git.
 
 Try your change on a real repository:
 

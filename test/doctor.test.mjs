@@ -34,9 +34,10 @@ const byLabel = (results) => Object.fromEntries(results.map((r) => [r.label, r.s
 
 describe('doctor', () => {
   it('checks the Node version', () => {
-    assert.equal(checkNode('22.13.0').status, 'ok')
+    assert.equal(checkNode('22.16.0').status, 'ok')
     assert.equal(checkNode('24.1.0').status, 'ok')
-    assert.equal(checkNode('22.12.1').status, 'fail')
+    assert.equal(checkNode('22.15.1').status, 'fail')
+    assert.equal(checkNode('23.11.1').status, 'fail')
     assert.equal(checkNode('20.18.0').status, 'fail')
   })
 

@@ -6,7 +6,7 @@ Argos indexes your repository on your own machine and hands your coding agent th
 
 [![CI](https://github.com/jhtjernsmo/argos/actions/workflows/ci.yml/badge.svg)](https://github.com/jhtjernsmo/argos/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Node 22.13+](https://img.shields.io/badge/node-%E2%89%A522.13-417e38)
+![Node 22.16+](https://img.shields.io/badge/node-%E2%89%A522.16-417e38)
 ![Status: in testing](https://img.shields.io/badge/status-in%20testing-d9bf8c)
 
 [Website](https://jhtjernsmo.github.io/argos/) · [Docs](https://jhtjernsmo.github.io/argos/docs/) · [Benchmark](eval/README.md) · [Contributing](CONTRIBUTING.md)
@@ -56,7 +56,7 @@ Argos plugs into the agent in two ways.
 
 ## Quick start
 
-Requires **Node.js 22.13+** and **git**.
+Requires **Node.js 22.16+ or 24+** and **git**.
 
 ```sh
 git clone https://github.com/jhtjernsmo/argos.git

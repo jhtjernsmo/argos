@@ -89,7 +89,7 @@
         <li><b>Hooks</b> act without the agent asking: the likely code with each request, a note after each search, an outline before a long file is read in full, and short test output.</li>
         <li><b>MCP tools</b> the agent can call: <code>context</code>, <code>symbol</code>, <code>impact</code>, <code>changes</code>, <code>overview</code> and <code>path</code>.</li>
       </ul>
-      <p>Argos makes no network requests, uses no model and needs no account. It needs Node.js 22.13 or later (for the built-in SQLite) and a git repository.</p>
+      <p>Argos makes no network requests, uses no model and needs no account. It needs Node.js 22.16+ or 24+ (for the built-in SQLite) and a git repository.</p>
     </section>
 
     <section id="quick-start">
@@ -204,7 +204,7 @@ Argos saved about 41.3k tokens in the last 7 days.
   squeezed test and build output       12.7k  (6 runs)</pre>
       <p><code>argos doctor</code> checks Node, the index, the hooks, the MCP config and the agent notes for each agent, times a hook run, and prints the command that fixes anything missing.</p>
 <pre><span class="m">$</span> npx argos-map doctor
-ok    Node 22.13.0
+ok    Node 24.11.0
 ok    Index: 182 files, 1807 symbols
 ok    Claude Code hooks: UserPromptSubmit, PreToolUse, PostToolUse
 ok    Claude Code MCP server

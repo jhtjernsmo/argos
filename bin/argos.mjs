@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env -S node --liftoff-only
 // argos: open a live 3D map of this repository and watch your coding agent sail through it.
 
 import { spawn } from 'node:child_process'

@@ -26,11 +26,14 @@ const CURSOR_MCP = path.join('.cursor', 'mcp.json')
 export const AGENTS = ['claude', 'codex', 'cursor']
 
 // How agents start Argos: through npx once it is published, or straight from a checkout.
+// V8 on Node 24 runs out of memory optimizing the large Swift grammar in the background. The flag
+// only works on the command line, so every launcher passes it.
+export const NODE_FLAGS = ['--liftoff-only']
 export const NPX_LAUNCHER = { command: 'npx', args: ['-y', 'argos-map'] }
 
 /** The launcher for the running copy: npx when it runs from npm (a package or npx cache), else node and this file. */
 export function launcherFor(binPath) {
-  return /[\\/](node_modules|_npx)[\\/]/.test(binPath) ? NPX_LAUNCHER : { command: 'node', args: [path.resolve(binPath)] }
+  return /[\\/](node_modules|_npx)[\\/]/.test(binPath) ? NPX_LAUNCHER : { command: 'node', args: [...NODE_FLAGS, path.resolve(binPath)] }
 }
 
 const shellWord = (w) => (/^[\w./:@-]+$/.test(w) ? w : JSON.stringify(w))

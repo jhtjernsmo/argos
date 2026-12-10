@@ -11,7 +11,7 @@ import { getMeta, indexPath, SCHEMA_VERSION } from './index/store.mjs'
 import { detectAgents } from './init.mjs'
 import { headCommit } from './repo.mjs'
 
-const MIN_NODE = [22, 13]
+const MIN_NODE = [22, 16]
 const SLOW_HOOK_MS = 1500 // a hook runs on every request; past this the agent feels slower
 const HOOK_EVENTS = ['UserPromptSubmit', 'PreToolUse', 'PostToolUse']
 
@@ -41,8 +41,9 @@ function hookedEvents(files) {
 
 export function checkNode(version = process.versions.node) {
   const [major, minor] = version.split('.').map(Number)
-  const ok = major > MIN_NODE[0] || (major === MIN_NODE[0] && minor >= MIN_NODE[1])
-  return ok ? pass(`Node ${version}`) : fail(`Node ${version}`, `Argos needs Node ${MIN_NODE.join('.')} or later (for its built-in SQLite)`, 'install a current Node from nodejs.org or your package manager')
+  // Node 23 is newer than 22.16 but its built-in SQLite has no full-text search (FTS5).
+  const ok = major !== 23 && (major > MIN_NODE[0] || (major === MIN_NODE[0] && minor >= MIN_NODE[1]))
+  return ok ? pass(`Node ${version}`) : fail(`Node ${version}`, `Argos needs Node ${MIN_NODE.join('.')} or later (for full-text search in its built-in SQLite)`, 'install a current Node from nodejs.org or your package manager')
 }
 
 function checkIndex(root) {

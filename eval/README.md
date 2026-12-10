@@ -16,7 +16,7 @@ node eval/dev.mjs [--split holdout] [--show]   # Argos only, cached worktrees an
 Tune ranking with `eval/dev.mjs` on the dev split (the first 10 per repository) and check the holdout
 split only to confirm; the holdout numbers are the ones to trust.
 
-Needs Node 22.13+, git and ripgrep (`rg`). Dataset rows, blobless clones and per-instance indexes are
+Needs Node 22.16+, git and ripgrep (`rg`). Dataset rows, blobless clones and per-instance indexes are
 cached in `~/.cache/argos-eval` (or `$ARGOS_EVAL_DIR`). Results are written to
 `eval/results/<date>.md` and `.json`.
 
