@@ -143,10 +143,10 @@ footer a { text-decoration: none; }
 
 /* docs: one column on phones, contents beside the text from 1080px */
 .docs { padding-top: 32px; padding-bottom: 72px; }
-.toc { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 14px 18px; margin-bottom: 28px; }
-.toc-h { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
-.toc ol { margin: 0; padding-left: 18px; columns: 2; column-gap: 24px; font-size: 14px; line-height: 1.9; }
-.toc a { color: var(--soft); text-decoration: none; }
+.toc { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 14px 18px 6px; margin-bottom: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 24px; }
+.toc-h { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 6px; }
+.toc ul { list-style: none; margin: 0 0 14px; padding: 0; font-size: 14px; line-height: 2; }
+.toc a { color: var(--soft); text-decoration: none; display: block; }
 .toc a:hover { color: var(--ink); }
 .doc { min-width: 0; max-width: 760px; }
 .doc .crumb { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
@@ -165,11 +165,31 @@ footer a { text-decoration: none; }
 .ref th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .ref td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--soft); line-height: 1.55; }
 .ref td:first-child { white-space: nowrap; color: var(--ink); }
+/* the benchmark tables right-align numbers; reference tables are text */
+.ref th, .ref td, .ref th:not(:first-child), .ref td:not(:first-child) { text-align: left; white-space: normal; font-family: inherit; font-size: 14px; }
+.ref td:first-child, .ref th:first-child { white-space: nowrap; }
+.ref td:last-child { min-width: 260px; }
+.doc p + p, .doc p + ul, .doc ul + p { margin-top: 12px; }
+@media (min-width: 1080px) { .ref { display: table; } }
 .qa dt { color: var(--ink); font-weight: 500; margin-top: 18px; }
 .qa dd { margin: 4px 0 0; }
 nav a[aria-current="page"] { color: var(--ink); }
 @media (min-width: 1080px) {
-  .docs { display: grid; grid-template-columns: 220px 1fr; gap: 56px; padding-top: 48px; }
-  .toc { position: sticky; top: 80px; align-self: start; border: 0; background: none; padding: 0; }
-  .toc ol { columns: 1; list-style: none; padding-left: 0; }
+  .docs { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 64px; padding-top: 48px; }
+  .toc { display: block; position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: none; padding: 0 20px 0 0; margin: 0; }
+  .toc-h { margin-top: 22px; }
+  .toc-h:first-child { margin-top: 0; }
+  .toc ul { margin: 0; line-height: 1.5; }
+  .toc a { padding: 5px 0 5px 12px; margin-left: -1px; border-left: 2px solid transparent; }
+  .toc a.on { color: var(--sea); border-left-color: var(--sea); }
+}
+
+/* reference tables stack on phones: name on top, details under it */
+@media (max-width: 699px) {
+  .ref, .ref tbody, .ref tr, .ref td { display: block; }
+  .ref tr:first-child { display: none; }
+  .ref tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .ref td { border: 0; padding: 2px 0; }
+  .ref td:last-child { min-width: 0; }
+  .ref td:first-child { white-space: normal; overflow-wrap: anywhere; }
 }

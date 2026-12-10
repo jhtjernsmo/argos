@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=5">
 </head>
 <body>
 <nav><div class="wrap">
@@ -54,21 +54,27 @@
 </div></nav>
 
 <div class="wrap docs">
-  <aside class="toc">
-    <p class="toc-h">On this page</p>
-    <ol>
+  <aside class="toc" aria-label="Documentation">
+    <p class="toc-h">Getting started</p>
+    <ul>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#quick-start">Quick start</a></li>
       <li><a href="#agents">Agents</a></li>
+    </ul>
+    <p class="toc-h">How it works</p>
+    <ul>
       <li><a href="#hooks">Hooks</a></li>
       <li><a href="#mcp">MCP tools</a></li>
-      <li><a href="#cli">CLI reference</a></li>
-      <li><a href="#config">Configuration</a></li>
       <li><a href="#index">The index</a></li>
+    </ul>
+    <p class="toc-h">Reference</p>
+    <ul>
+      <li><a href="#cli">CLI</a></li>
+      <li><a href="#config">Configuration</a></li>
       <li><a href="#savings">Savings and doctor</a></li>
-      <li><a href="#benchmark">Running the benchmark</a></li>
+      <li><a href="#benchmark">Benchmark</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
-    </ol>
+    </ul>
   </aside>
 
   <article class="doc">
@@ -241,5 +247,17 @@ node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init \
   <span>Argos is in testing and will be MIT licensed.</span>
   <a href="../">Home</a><a href="https://github.com/jhtjernsmo/argos">GitHub</a>
 </div></footer>
+<script>
+// marks the section being read in the sidebar
+const links = new Map([...document.querySelectorAll('.toc a')].map((a) => [a.getAttribute('href').slice(1), a]))
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue
+    links.forEach((a) => a.classList.remove('on'))
+    links.get(e.target.id)?.classList.add('on')
+  }
+}, { rootMargin: '-80px 0px -70% 0px' })
+document.querySelectorAll('.doc section[id]').forEach((s) => seen.observe(s))
+</script>
 </body>
 </html>
