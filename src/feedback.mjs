@@ -3,16 +3,20 @@
 // default. It holds paths, symbol names, task ids and times: never the prompt, code or file
 // contents, and nothing leaves the machine.
 //
-//   task       the prompt hook gave a brief: task id, session, task type, suggested files
-//   outcome    what the agent opened and edited before the next request (from the session log)
+//   task       the prompt hook gave a brief: task id, session, task type, suggested files, and the
+//              work tree state (HEAD and a content hash per uncommitted file)
+//   outcome    what the agent opened and edited before the next request: opened from the session
+//              log, edited from the session log plus the work tree states before and after, so
+//              changes made through the shell count too
 //   relevant   files someone marked relevant or not relevant for a task, by hand
 //
 // "off" stops new entries and keeps the log; "clear" deletes it.
 
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { indexPath } from './index/store.mjs'
+import { git } from './repo.mjs'
 import { eventsFromLine } from './session.mjs'
 
 const DAY_MS = 86_400_000
@@ -22,6 +26,7 @@ const SHOW_MISSES = 8
 const SHOW_TASKS = 8
 const OPENED = new Set(['read'])
 const EDITED = new Set(['edit', 'write'])
+const MAX_DIRTY = 500 // a work tree with more uncommitted files than this is not snapshotted
 
 const folder = () => path.dirname(indexPath('/ledger'))
 export const feedbackFile = () => path.join(folder(), 'feedback.jsonl')
@@ -111,6 +116,50 @@ function readEntries() {
   return out
 }
 
+/**
+ * What the work tree looks like now: HEAD, and a short content hash per uncommitted file. Comparing two
+ * of these finds files changed in between, also through the shell (sed, a script), which the session
+ * log does not show as edits. Only hashes are kept, never contents. Null when git cannot tell.
+ */
+export function workTreeState(root) {
+  try {
+    const head = git(root, ['rev-parse', 'HEAD']).trim()
+    const entries = git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\0').filter(Boolean)
+    if (entries.length > MAX_DIRTY) return null
+    const files = {}
+    for (let i = 0; i < entries.length; i++) {
+      const status = entries[i].slice(0, 2)
+      const rel = entries[i].slice(3)
+      if (status[0] === 'R' || status[0] === 'C') i++ // the next entry is the old name
+      try {
+        files[rel] = createHash('sha1').update(readFileSync(path.join(root, rel))).digest('hex').slice(0, 12)
+      } catch {
+        files[rel] = 'deleted'
+      }
+    }
+    return { head, files }
+  } catch {
+    return null
+  }
+}
+
+/** Files that differ between two work tree states, including files in commits made in between. */
+export function changedBetween(root, before, after) {
+  if (!before || !after) return []
+  const out = new Set()
+  for (const p of new Set([...Object.keys(before.files), ...Object.keys(after.files)])) {
+    if (before.files[p] !== after.files[p]) out.add(p)
+  }
+  if (before.head !== after.head) {
+    try {
+      for (const p of git(root, ['diff', '--name-only', before.head, after.head]).split('\n')) if (p) out.add(p)
+    } catch {
+      // history rewritten in between; the uncommitted part still counts
+    }
+  }
+  return [...out]
+}
+
 /** Tool events of a Claude Code session log, or null when the log is gone. */
 function sessionEvents(transcript, root) {
   if (!transcript || !existsSync(transcript)) return null
@@ -159,7 +208,9 @@ export function settleOutcomes({ now = Date.now(), session = null } = {}) {
     const until = next ? Date.parse(next.ts) : Infinity
     const inTask = events.filter((e) => Date.parse(e.ts) >= from && Date.parse(e.ts) < until)
     const files = (actions) => [...new Set(inTask.filter((e) => actions.has(e.action)).map((e) => e.file))]
-    append({ v: 1, event: 'outcome', task: t.task, ts: new Date(now).toISOString(), opened: files(OPENED), edited: files(EDITED) })
+    const after = next ? next.state : workTreeState(t.root)
+    const edited = [...new Set([...files(EDITED), ...changedBetween(t.root, t.state, after)])]
+    append({ v: 1, event: 'outcome', task: t.task, ts: new Date(now).toISOString(), opened: files(OPENED), edited })
     settled++
   }
   return settled
@@ -182,6 +233,7 @@ export function logBrief(db, { root, payload, brief }) {
     append({
       v: 1, event: 'task', task, ts: new Date().toISOString(), repo: path.basename(root), root,
       session: payload.session_id ?? null, transcript: payload.transcript_path ?? null, type: taskType(payload.prompt), suggested,
+      state: workTreeState(root),
     })
     settleOutcomes({ session: payload.session_id }) // this request ends the one before it
     return task

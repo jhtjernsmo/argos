@@ -98,6 +98,33 @@ describe('feedback log', () => {
     assert.match(r.text, /edited files the brief named\s+1 {2}of 2 edited \(50%\)/)
   })
 
+  it('counts files changed through the shell or committed during a task as edited', async () => {
+    const { execFileSync } = await import('node:child_process')
+    const { mkdirSync } = await import('node:fs')
+    const repo = path.join(dir, 'gitrepo')
+    mkdirSync(path.join(repo, 'src'), { recursive: true })
+    const g = (...args) => execFileSync('git', ['-C', repo, ...args], { stdio: 'ignore' })
+    writeFileSync(path.join(repo, 'src/a.ts'), 'a\n')
+    writeFileSync(path.join(repo, 'src/b.ts'), 'b\n')
+    g('init', '-q')
+    g('add', '.')
+    g('-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'init')
+    const shellLog = path.join(dir, 'shell.jsonl')
+    writeFileSync(shellLog, '')
+    setFeedback(true)
+    const payload = { session_id: 's2', transcript_path: shellLog, prompt: 'rename the cart total' }
+    const first = logBrief(db, { root: repo, payload, brief: BRIEF })
+    writeFileSync(path.join(repo, 'src/a.ts'), 'a changed by sed\n') // never shows up as an Edit
+    writeFileSync(path.join(repo, 'src/b.ts'), 'b2\n')
+    g('-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'wip', 'src/b.ts') // b is committed, a stays uncommitted
+    await sleep(20)
+    logBrief(db, { root: repo, payload, brief: BRIEF })
+    const outcome = readFileSync(feedbackFile(), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((e) => e.event === 'outcome' && e.task === first)
+    assert.deepEqual(outcome.edited.sort(), ['src/a.ts', 'src/b.ts'])
+    const task = readFileSync(feedbackFile(), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((e) => e.task === first)
+    assert.ok(!JSON.stringify(task).includes('changed by sed'), 'no file contents are stored')
+  })
+
   it('off keeps the log, clear deletes it', () => {
     setFeedback(false)
     assert.equal(feedbackEnabled(), false)

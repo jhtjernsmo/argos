@@ -222,15 +222,15 @@ Everything is set up.</pre>
     <section id="feedback">
       <h2>Feedback log</h2>
       <p>A benchmark says how the brief does on old commits. The feedback log says how it does on your own work. It is <b>off by default</b>; <code>argos feedback on</code> turns it on for every repository on this machine.</p>
-      <p>For each request that gets a brief, it records one task: a short task id, the time, the session, a coarse task type (fix, feature, test, refactor, docs, question, other) and the files and symbol names the brief suggested. When the next request comes in, or the session has been quiet for 30 minutes, it reads which files the agent opened and edited in between from the Claude Code session log and records them under the same task id. Files you mark by hand are kept apart, because a file can matter without being edited:</p>
+      <p>For each request that gets a brief, it records one task: a short task id, the time, the session, a coarse task type (fix, feature, test, refactor, docs, question, other) and the files and symbol names the brief suggested. When the next request comes in, or the session has been quiet for 30 minutes, it records which files the agent opened (from the Claude Code session log) and which files changed (from the session log and from comparing the work tree before and after, so edits made through the shell count too) under the same task id. Files you mark by hand are kept apart, because a file can matter without being edited:</p>
       <table class="ref">
         <tr><th>Field</th><th>Meaning</th></tr>
         <tr><td><code>suggested</code></td><td>Argos named the file in the brief</td></tr>
         <tr><td><code>opened</code></td><td>the agent read it</td></tr>
-        <tr><td><code>edited</code></td><td>the agent changed it</td></tr>
+        <tr><td><code>edited</code></td><td>the file changed during the task: an edit by the agent, a change through the shell, or a commit</td></tr>
         <tr><td><code>relevant</code></td><td>you marked it with <code>argos feedback relevant &lt;task&gt; &lt;file&gt;</code></td></tr>
       </table>
-      <p>It never stores the prompt, code or file contents: only repository-relative paths, symbol names, task ids, times, and the local paths of the repository and session log it reads from. It lives in <code>feedback.jsonl</code> in the cache folder (<code>~/.cache/argos</code>) and never leaves the machine. <code>argos feedback off</code> stops logging and keeps what is there; <code>argos feedback clear</code> deletes it.</p>
+      <p>It never stores the prompt, code or file contents: only repository-relative paths, symbol names, task ids, times, a short content hash per uncommitted file, and the local paths of the repository and session log it reads from. It lives in <code>feedback.jsonl</code> in the cache folder (<code>~/.cache/argos</code>) and never leaves the machine. <code>argos feedback off</code> stops logging and keeps what is there; <code>argos feedback clear</code> deletes it.</p>
 <pre><span class="m"># example output</span>
 <span class="m">$</span> argos feedback
 Argos feedback log: on  (~/.cache/argos/feedback.jsonl)
@@ -243,7 +243,7 @@ Argos feedback log: on  (~/.cache/argos/feedback.jsonl)
 
 Edited but not in the brief (where it missed):
   src/api/routes.ts  (3 tasks)</pre>
-      <p>Opened and edited files come from Claude Code's session logs, so the outcome part works with Claude Code only; a file read through the shell (<code>cat</code>) counts as not opened. A request too short for a brief continues the task before it.</p>
+      <p>Opened files come from Claude Code's session logs, so that part works with Claude Code only, and a file read through the shell (<code>cat</code>) counts as not opened. A file you change yourself while the agent works also counts as edited. A request too short for a brief continues the task before it.</p>
     </section>
 
     <section id="benchmark">
