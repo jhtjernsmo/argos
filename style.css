@@ -104,6 +104,7 @@ footer a { text-decoration: none; }
   h2 { font-size: 28px; }
   nav .wrap { height: 64px; }
   nav .links { display: flex; }
+  nav .mob { display: none; }
   .chrome .stats { display: inline; }
   figure img { height: 380px; }
   pre { font-size: 13px; padding: 22px 24px; white-space: pre; overflow-x: auto; }
@@ -139,3 +140,36 @@ footer a { text-decoration: none; }
 .faq p { padding: 0 0 20px; color: var(--soft); font-size: 15px; }
 .faq code { font-size: 13.5px; color: var(--ink); }
 .hero figure { align-self: start; }
+
+/* docs: one column on phones, contents beside the text from 1080px */
+.docs { padding-top: 32px; padding-bottom: 72px; }
+.toc { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 14px 18px; margin-bottom: 28px; }
+.toc-h { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+.toc ol { margin: 0; padding-left: 18px; columns: 2; column-gap: 24px; font-size: 14px; line-height: 1.9; }
+.toc a { color: var(--soft); text-decoration: none; }
+.toc a:hover { color: var(--ink); }
+.doc { min-width: 0; max-width: 760px; }
+.doc .crumb { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.doc .crumb a { color: var(--muted); }
+.doc h1 { margin-bottom: 4px; }
+.doc section { padding: 0; border: 0; margin-top: 44px; scroll-margin-top: 72px; }
+.doc h2 { font-size: 24px; font-weight: 500; margin: 0 0 12px; }
+.doc h3 { font-size: 17px; font-weight: 600; margin: 26px 0 6px; scroll-margin-top: 72px; }
+.doc h3 .ev { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+.doc p, .doc li, .doc dd { color: var(--soft); line-height: 1.65; }
+.doc ul { padding-left: 20px; }
+.doc li { margin: 6px 0; }
+.doc pre { border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; white-space: pre; overflow-x: auto; }
+.doc code { font-family: var(--mono); font-size: .9em; }
+.ref { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; display: block; overflow-x: auto; }
+.ref th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ref td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--soft); line-height: 1.55; }
+.ref td:first-child { white-space: nowrap; color: var(--ink); }
+.qa dt { color: var(--ink); font-weight: 500; margin-top: 18px; }
+.qa dd { margin: 4px 0 0; }
+nav a[aria-current="page"] { color: var(--ink); }
+@media (min-width: 1080px) {
+  .docs { display: grid; grid-template-columns: 220px 1fr; gap: 56px; padding-top: 48px; }
+  .toc { position: sticky; top: 80px; align-self: start; border: 0; background: none; padding: 0; }
+  .toc ol { columns: 1; list-style: none; padding-left: 0; }
+}

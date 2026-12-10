@@ -14,4 +14,8 @@
     <xhtml:link rel="alternate" hreflang="nb" href="https://jhtjernsmo.github.io/argos/no/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jhtjernsmo.github.io/argos/"/>
   </url>
+  <url>
+    <loc>https://jhtjernsmo.github.io/argos/docs/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
 </urlset>
