@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=8">
+<link rel="stylesheet" href="../style.css?v=9">
 </head>
 <body>
 <nav><div class="wrap">
@@ -66,7 +66,7 @@
     <div>
       <h1>Den lokale kontekstmotoren for AI-kodeagenter.</h1>
       <p class="lead">Argos indekserer kodebasen din på din egen maskin og gir agenten riktig kode før den begynner å lete: funksjonene som mest sannsynlig er involvert i en forespørsel, oversikt over lange filer, og bare feilene fra testkjøringer. Ingen modell, ingen konto, ingenting forlater maskinen din.</p>
-      <div class="install"><div><span>$</span> <code id="cmd">npx argos-map index &amp;&amp; npx argos-map init</code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Kopiert'">Kopier</button></div>
+      <div class="install"><div><span>$</span> <code id="cmd"><span class="nw">npx argos-map index &amp;&amp;</span> <span class="nw">npx argos-map init</span></code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Kopiert'">Kopier</button></div>
       <p class="meta">Kjør i kodebasen din. MIT-lisensiert, krever Node 22.16+ eller 24+ og git. Tallene under er fra testing på ekte prosjekter.</p>
       <table>
         <tr><th>Per oppgave, Claude Sonnet</th><th>Claude Code</th><th>Med Argos</th><th>Endring</th></tr>

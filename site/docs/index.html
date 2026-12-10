@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=8">
+<link rel="stylesheet" href="../style.css?v=9">
 </head>
 <body>
 <nav><div class="wrap">
@@ -55,34 +55,45 @@
 
 <div class="wrap docs">
   <aside class="toc" aria-label="Documentation">
-    <p class="toc-h">Getting started</p>
-    <ul>
-      <li><a href="#overview">Overview</a></li>
-      <li><a href="#quick-start">Quick start</a></li>
-      <li><a href="#agents">Agents</a></li>
-    </ul>
-    <p class="toc-h">How it works</p>
-    <ul>
-      <li><a href="#hooks">Hooks</a></li>
-      <li><a href="#mcp">MCP tools</a></li>
-      <li><a href="#index">The index</a></li>
-    </ul>
-    <p class="toc-h">Reference</p>
-    <ul>
-      <li><a href="#cli">CLI</a></li>
-      <li><a href="#config">Configuration</a></li>
-      <li><a href="#savings">Savings and doctor</a></li>
-      <li><a href="#feedback">Feedback log</a></li>
-      <li><a href="#benchmark">Benchmark</a></li>
-      <li><a href="#limitations">Limitations</a></li>
-      <li><a href="#troubleshooting">Troubleshooting</a></li>
-    </ul>
+  <details class="toc-d" open>
+  <summary>Contents</summary>
+  <div class="toc-in">
+    <div class="toc-g">
+      <p class="toc-h">Getting started</p>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#quick-start">Quick start</a></li>
+        <li><a href="#agents">Agents</a></li>
+      </ul>
+    </div>
+    <div class="toc-g">
+      <p class="toc-h">How it works</p>
+      <ul>
+        <li><a href="#hooks">Hooks</a></li>
+        <li><a href="#mcp">MCP tools</a></li>
+        <li><a href="#index">The index</a></li>
+      </ul>
+    </div>
+    <div class="toc-g">
+      <p class="toc-h">Reference</p>
+      <ul>
+        <li><a href="#cli">CLI</a></li>
+        <li><a href="#config">Configuration</a></li>
+        <li><a href="#savings">Savings and doctor</a></li>
+        <li><a href="#feedback">Feedback log</a></li>
+        <li><a href="#benchmark">Benchmark</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </div>
+  </div>
+  </details>
   </aside>
 
   <article class="doc">
     <p class="crumb"><a href="../">Argos</a> / Docs</p>
     <h1>Argos documentation</h1>
-    <div class="install"><div><span>$</span> <code id="cmd">npx argos-map index &amp;&amp; npx argos-map init</code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
+    <div class="install"><div><span>$</span> <code id="cmd"><span class="nw">npx argos-map index &amp;&amp;</span> <span class="nw">npx argos-map init</span></code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
 
     <section id="overview">
       <h2>Overview</h2>
@@ -293,6 +304,10 @@ node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init \
 </div></footer>
 <script>
 // marks the section being read in the sidebar
+const wide = matchMedia('(min-width: 1080px)')
+if (!wide.matches) document.querySelector('.toc-d').removeAttribute('open')
+wide.addEventListener('change', (e) => document.querySelector('.toc-d').toggleAttribute('open', e.matches))
+document.querySelectorAll('.toc a').forEach((a) => a.addEventListener('click', () => { if (!wide.matches) document.querySelector('.toc-d').removeAttribute('open') }))
 const links = new Map([...document.querySelectorAll('.toc a')].map((a) => [a.getAttribute('href').slice(1), a]))
 const seen = new IntersectionObserver((entries) => {
   for (const e of entries) {

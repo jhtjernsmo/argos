@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <nav><div class="wrap">
@@ -66,7 +66,7 @@
     <div>
       <h1>The local context engine for AI coding agents.</h1>
       <p class="lead">Argos indexes your repository on your own machine and hands the agent the right code before it goes looking for it: the functions most likely involved in a request, outlines of long files, and only the failures from test runs. No model, no account, nothing leaves your machine.</p>
-      <div class="install"><div><span>$</span> <code id="cmd">npx argos-map index &amp;&amp; npx argos-map init</code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
+      <div class="install"><div><span>$</span> <code id="cmd"><span class="nw">npx argos-map index &amp;&amp;</span> <span class="nw">npx argos-map init</span></code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
       <p class="meta">Run in your repository. MIT licensed, needs Node 22.16+ or 24+ and git. The figures below are from testing on real projects.</p>
       <table>
         <tr><th>Per task, Claude Sonnet</th><th>Claude Code</th><th>With Argos</th><th>Change</th></tr>
