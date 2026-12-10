@@ -1,0 +1,17 @@
+name: Debug wasm OOM
+on:
+  push:
+    branches: [ci-debug]
+jobs:
+  flags:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        flags: ['', '--no-opt', '--no-maglev', '--no-opt --no-maglev', '--no-wasm-lazy-compilation', '--single-threaded', '--max-semi-space-size=64']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24', cache: npm }
+      - run: npm ci
+      - run: node ${{ matrix.flags }} --test --test-isolation=none test/languages.test.mjs
