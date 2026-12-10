@@ -1,7 +1,7 @@
 #!/usr/bin/env -S node --liftoff-only
-// argos: open a live 3D map of this repository and watch your coding agent sail through it.
+// argos: the local context engine for AI coding agents, and a live view of what the agent reads and edits.
 
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -23,13 +23,25 @@ import { startServer } from '../src/server.mjs'
 import { watchSessions } from '../src/session.mjs'
 import { applyEvents, createSession, snapshot } from '../src/state.mjs'
 
+// Node 24 runs out of memory optimizing the large Swift grammar unless wasm stays on the
+// baseline compiler. The shebang passes the flag; where it is ignored (Windows, or `node
+// bin/argos.mjs` typed by hand) Argos starts itself again with it.
+const WASM_FLAG = '--liftoff-only'
+if (!process.execArgv.includes(WASM_FLAG) && !process.env.ARGOS_RESPAWNED) {
+  const child = spawnSync(process.execPath, [...process.execArgv, WASM_FLAG, ...process.argv.slice(1)], {
+    stdio: 'inherit',
+    env: { ...process.env, ARGOS_RESPAWNED: '1' },
+  })
+  process.exit(child.status ?? 1)
+}
+
 const DEFAULT_PORT = 4747
 const PORT_TRIES = 20
 const RESCAN_DELAY_MS = 2500
 
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
-const HELP = `argos [folder] [options]          live 3D map of the repository
+const HELP = `argos [folder] [options]          live view of the agent's session
 argos init [folder] [--agents a,b]  set the repository up for claude, codex and cursor (default: those found)
 argos index [folder]               build or update the code index
 argos context "<task>" [--budget n] print the code relevant to a task
@@ -44,8 +56,8 @@ argos squeeze                      shorten test or build output on stdin to fail
 argos doctor [folder]              check the setup and say what to fix
 argos savings [days]               what the hooks saved you (default: the last 7 days)
 
-The map follows the Claude Code session running in the repository: the ship
-sails to every file the agent reads or edits.
+The live view follows the Claude Code session running in the repository: every
+file the agent reads or edits lights up, next to the tokens, cost and what Argos saved.
 
 To give Claude Code the index as tools:
   claude mcp add argos -- npx -y argos-map mcp
@@ -90,7 +102,7 @@ function createHub(root) {
   let session = createSession()
   let rescanTimer = null
 
-  const signature = (m) => m.islands.flatMap((i) => i.files.map((f) => f.path)).sort().join('\n')
+  const signature = (m) => m.groups.flatMap((g) => g.files.map((f) => f.path)).sort().join('\n')
   const rescan = () => {
     rescanTimer = null
     const next = layoutMap(scanRepo(root))
@@ -236,7 +248,7 @@ async function main() {
 
   const hub = createHub(root)
   const m = hub.map()
-  process.stdout.write(`argos: ${m.repo}, ${m.fileCount} files on ${m.islands.length} islands\n`)
+  process.stdout.write(`argos: ${m.repo}, ${m.fileCount} files in ${m.groups.length} folders\n`)
 
   watchSessions(root, {
     fixedFile: values.session ? path.resolve(values.session) : null,

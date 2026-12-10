@@ -5,41 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Argos</title>
 <link rel="stylesheet" href="/style.css">
-<script type="importmap">
-{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/addons/" } }
-</script>
 </head>
 <body>
-<div id="sea" class="view"></div>
-<div id="chart" class="view chart" hidden></div>
-
-<header class="title">
-  <h1 id="repo">argos</h1>
-  <p id="sub">loading map…</p>
-  <div class="switch" role="tablist" aria-label="View">
-    <button role="tab" data-view="sea" aria-selected="true">3D</button>
-    <button role="tab" data-view="chart" aria-selected="false">Chart</button>
-  </div>
+<header class="top">
+  <b class="brand">argos</b>
+  <span class="pill" id="repo">loading</span>
+  <span class="pill" id="size"></span>
+  <span class="live" id="status"><i></i><span id="status-text">Waiting for a Claude Code session</span></span>
+  <dl class="kpis">
+    <div><dt>Steps</dt><dd id="steps">0</dd></div>
+    <div><dt>Tokens</dt><dd id="tokens">0</dd></div>
+    <div><dt>Est. cost</dt><dd id="cost">$0.00</dd></div>
+    <div><dt>Argos saved</dt><dd id="saved" class="good">0</dd></div>
+  </dl>
 </header>
 
-<aside class="panel" aria-live="polite">
-  <div class="head"><b id="agent">Claude Code</b><span id="status" class="status">waiting</span></div>
-  <div class="now"><span id="now-verb">Waiting for a session</span><b id="now-file"></b></div>
-  <ol id="log" class="log"></ol>
-  <dl class="stats">
-    <div><dt>Tokens</dt><dd id="tokens">0</dd></div>
-    <div><dt>Cost (est.)</dt><dd id="cost">$0.00</dd></div>
-    <div><dt>Files</dt><dd id="touched">0</dd></div>
-    <div><dt>Code read</dt><dd id="reading">0</dd></div>
-    <div><dt>Argos saved</dt><dd id="saved">0</dd></div>
-  </dl>
-  <div id="legend" class="legend"></div>
-</aside>
+<main>
+  <div id="map" class="map" role="img" aria-label="Files of the repository, sized by lines of code"></div>
+  <aside class="side" aria-live="polite">
+    <h2>Session</h2>
+    <ol id="log" class="log"></ol>
+    <section class="sav">
+      <h2>Argos this session</h2>
+      <div class="bar"><span>Outlines</span><div><i id="bar-outline"></i></div><b id="v-outline">0</b></div>
+      <div class="bar"><span>Squeezed output</span><div><i id="bar-squeeze"></i></div><b id="v-squeeze">0</b></div>
+      <div class="bar"><span>Argos answers</span><div><i id="bar-argos"></i></div><b id="v-argos">0</b></div>
+    </section>
+  </aside>
+</main>
 
-<button id="follow" class="follow" hidden>Follow the ship</button>
+<footer class="legend">
+  <span><i class="k-none"></i>Not touched</span>
+  <span><i class="k-read"></i>Read</span>
+  <span><i class="k-edit"></i>Edited</span>
+  <span><i class="k-now"></i>Agent is here</span>
+  <span class="note">Box size = lines of code, grouped by folder</span>
+</footer>
+
 <div id="tip" class="tip" hidden></div>
 <p id="empty" class="empty" hidden></p>
-
 <script type="module" src="/app.js"></script>
 </body>
 </html>

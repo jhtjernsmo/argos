@@ -45,7 +45,7 @@ export function relativeTo(root, file) {
 // (on macOS /var is a link to /private/var), so both sides are also compared as real paths.
 function realOrSelf(p) {
   try {
-    return realpathSync(p)
+    return realpathSync.native(p)
   } catch {
     return p
   }

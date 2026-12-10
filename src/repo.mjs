@@ -18,7 +18,7 @@ export function git(root, args) {
 /** The top folder of the git repository that holds `dir`, or null when it is not in one. */
 export function findRepoRoot(dir) {
   try {
-    return git(dir, ['rev-parse', '--show-toplevel']).trim()
+    return path.resolve(git(dir, ['rev-parse', '--show-toplevel']).trim()) // git prints C:/x on Windows
   } catch {
     return null
   }

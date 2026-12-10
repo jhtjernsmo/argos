@@ -39,7 +39,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS history_fts USING fts5(path UNINDEXED, words,
 
 function realPath(dir) {
   try {
-    return realpathSync(path.resolve(dir))
+    return realpathSync.native(path.resolve(dir))
   } catch {
     return path.resolve(dir)
   }

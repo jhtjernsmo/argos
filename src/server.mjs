@@ -1,4 +1,4 @@
-// Local web server: serves the map page, the map data, and a live event stream (SSE).
+// Local web server: serves the live view, the repository's folder areas, and a live event stream (SSE).
 // Binds to 127.0.0.1 only; nothing leaves the machine.
 
 import { readFile } from 'node:fs/promises'
@@ -8,8 +8,6 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const WEB = path.join(HERE, '..', 'web')
-const THREE = path.dirname(fileURLToPath(import.meta.resolve('three')))
-const THREE_ADDONS = path.join(THREE, '..', 'examples', 'jsm')
 const HEARTBEAT_MS = 20_000
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2' }
@@ -17,8 +15,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 /** Resolves a URL path under `base`, refusing anything that escapes it. */
 export function safeJoin(base, urlPath) {
   const decoded = decodeURIComponent(urlPath)
-  const full = path.resolve(base, `.${path.posix.normalize(`/${decoded}`)}`)
-  return full === base || full.startsWith(base + path.sep) ? full : null
+  const root = path.resolve(base)
+  const full = path.resolve(root, `.${path.posix.normalize(`/${decoded}`)}`)
+  return full === root || full.startsWith(root + path.sep) ? full : null
 }
 
 async function sendFile(res, file) {
@@ -69,8 +68,6 @@ export function startServer(hub, { port, host = '127.0.0.1' }) {
       })
       return
     }
-    if (p.startsWith('/vendor/three/')) return sendFile(res, safeJoin(THREE, p.slice('/vendor/three/'.length)))
-    if (p.startsWith('/vendor/addons/')) return sendFile(res, safeJoin(THREE_ADDONS, p.slice('/vendor/addons/'.length)))
     return sendFile(res, safeJoin(WEB, p === '/' ? 'index.html' : p.slice(1)))
   })
 
