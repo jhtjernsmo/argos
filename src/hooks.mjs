@@ -69,7 +69,7 @@ export function grepNote(db, pattern) {
   const names = [...new Set(String(pattern ?? '').match(/[A-Za-z_]\w*/g) ?? [])].filter((n) => n.length >= MIN_NAME)
   const defs = db.prepare(
     `SELECT s.name, s.kind, s.start_line, s.end_line, f.path FROM symbols s JOIN files f ON f.id = s.file_id
-     WHERE s.name = ? AND s.is_test = 0 ORDER BY f.rank DESC LIMIT 3`,
+     WHERE s.name = ? AND s.is_test = 0 AND s.kind != 'section' ORDER BY f.rank DESC LIMIT 3`,
   )
   const uses = db.prepare('SELECT COUNT(*) AS n, COUNT(DISTINCT file_id) AS files FROM refs WHERE name = ?')
   const out = []

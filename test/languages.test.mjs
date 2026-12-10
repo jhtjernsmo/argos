@@ -46,7 +46,7 @@ describe('languages', () => {
     assert.equal(languageFor('ui/App.tsx'), 'tsx')
     assert.equal(languageFor('Sources/Cart.swift'), 'swift')
     assert.equal(languageFor('scripts/player.gd'), FALLBACK)
-    assert.equal(languageFor('README.md'), null)
+    assert.equal(languageFor('notes.txt'), null)
   })
 
   it('reads GDScript and other languages without a grammar line by line', async () => {

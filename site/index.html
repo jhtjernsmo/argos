@@ -237,7 +237,7 @@ Argos saved about 41.3k tokens in the last 7 days.
     <details><summary>Does Argos send my code anywhere?</summary><p>No. Argos makes no network requests and has no telemetry. The index is built by a parser on your machine and stored in your cache folder. Your agent still talks to its own model provider as before; Argos only changes what it reads locally.</p></details>
     <details><summary>Does Argos use an AI model or embeddings?</summary><p>No. Ranking is lexical and structural: symbol names, signatures, imports and git history. That keeps it fast, free and deterministic, with no model to download or API key to set.</p></details>
     <details><summary>Which agents does Argos work with?</summary><p>The hooks are built for Claude Code. The MCP server works with any agent that supports MCP over stdio, such as Cursor or Codex, through <code>npx -y argos-map mcp</code>.</p></details>
-    <details><summary>Which languages does Argos index?</summary><p>Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. GDScript and other files without a grammar are still indexed by name.</p></details>
+    <details><summary>Which languages does Argos index?</summary><p>Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. Markdown documents are split into sections by heading. GDScript and other files without a grammar are still indexed by name.</p></details>
   </div>
 </div></section>
 <script type="application/ld+json">
@@ -282,7 +282,7 @@ Argos saved about 41.3k tokens in the last 7 days.
    "name": "Which languages does Argos index?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. GDScript and other files without a grammar are still indexed by name."
+    "text": "Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. Markdown documents are split into sections by heading. GDScript and other files without a grammar are still indexed by name."
    }
   }
  ]

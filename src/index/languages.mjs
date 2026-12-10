@@ -314,6 +314,9 @@ const BY_EXT = new Map(Object.entries(LANGUAGES).flatMap(([id, l]) => l.exts.map
 
 /** Code files without a grammar here; they get the line-based fallback parser. */
 export const FALLBACK = 'fallback'
+/** Markdown documents; their headings become sections. */
+export const DOCS = 'markdown'
+const DOCS_EXTS = new Set(['.md', '.mdx', '.markdown'])
 const FALLBACK_EXTS = new Set([
   '.gd', '.m', '.mm', '.ml', '.mli', '.hs', '.clj', '.cljs', '.erl', '.hrl', '.r', '.jl', '.nim', '.v', '.pl', '.pm',
   '.ps1', '.psm1', '.vue', '.svelte', '.sql', '.proto', '.graphql', '.gql', '.tf', '.fs', '.fsx', '.vb', '.cr', '.d',
@@ -321,10 +324,10 @@ const FALLBACK_EXTS = new Set([
   '.mojo', '.cob', '.ada', '.adb', '.purs', '.re', '.res', '.elm', '.cs.uxml', '.shader', '.hlsl', '.glsl', '.wgsl',
 ])
 
-/** Language id for a path: a grammar id, FALLBACK for other code files, or null for non-code. */
+/** Language id for a path: a grammar id, FALLBACK for other code files, DOCS for Markdown, or null for the rest. */
 export function languageFor(file) {
   const dot = file.lastIndexOf('.')
   if (dot < 0) return null
   const ext = file.slice(dot).toLowerCase()
-  return BY_EXT.get(ext) ?? (FALLBACK_EXTS.has(ext) ? FALLBACK : null)
+  return BY_EXT.get(ext) ?? (FALLBACK_EXTS.has(ext) ? FALLBACK : DOCS_EXTS.has(ext) ? DOCS : null)
 }

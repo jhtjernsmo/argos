@@ -55,7 +55,7 @@ function outermost(symbols) {
  * from the query weigh extra.
  */
 export function termWeights(db, query) {
-  const total = db.prepare('SELECT COUNT(*) AS n FROM symbols').get().n || 1
+  const total = db.prepare("SELECT COUNT(*) AS n FROM symbols WHERE kind != 'section'").get().n || 1
   const df = db.prepare('SELECT COUNT(*) AS n FROM symbol_fts WHERE symbol_fts MATCH ?')
   const weights = new Map()
   for (const t of queryTerms(query).slice(0, MAX_TERMS)) {

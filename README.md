@@ -99,7 +99,7 @@ Tip: `alias argos="node /path/to/argos/bin/argos.mjs"`.
 
 ## Languages
 
-Parsed with tree-sitter (symbols, references and imports): TypeScript, TSX, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Bash, Swift, Kotlin, Dart, Lua, Elixir, Scala, Zig and Solidity. Other text files (GDScript, SQL, Vue, Svelte and more) are indexed by their words.
+Parsed with tree-sitter (symbols, references and imports): TypeScript, TSX, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Bash, Swift, Kotlin, Dart, Lua, Elixir, Scala, Zig and Solidity. Markdown files are split into sections by heading, so a long README or design note gets an outline and the brief can point at the right section; sections never push code down the ranking. Other text files (GDScript, SQL, Vue, Svelte and more) are indexed by their words.
 
 ## Privacy
 

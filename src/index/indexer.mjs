@@ -47,9 +47,11 @@ function statements(db) {
     updateStat: db.prepare('UPDATE files SET mtime = ?, size = ? WHERE id = ?'),
     deleteFile: db.prepare('DELETE FROM files WHERE id = ?'),
     deleteSymbolFts: db.prepare('DELETE FROM symbol_fts WHERE rowid IN (SELECT id FROM symbols WHERE file_id = ?)'),
+    deleteSectionFts: db.prepare('DELETE FROM section_fts WHERE rowid IN (SELECT id FROM symbols WHERE file_id = ?)'),
     deleteFileFts: db.prepare('DELETE FROM file_fts WHERE rowid = ?'),
     insertSymbol: db.prepare('INSERT INTO symbols (file_id, parent_id, name, kind, start_line, end_line, signature, is_test) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
     insertSymbolFts: db.prepare('INSERT INTO symbol_fts (rowid, name, words, path, signature, body) VALUES (?, ?, ?, ?, ?, ?)'),
+    insertSectionFts: db.prepare('INSERT INTO section_fts (rowid, name, words, path, signature, body) VALUES (?, ?, ?, ?, ?, ?)'),
     insertFileFts: db.prepare('INSERT INTO file_fts (rowid, path, words, body) VALUES (?, ?, ?, ?)'),
     insertRef: db.prepare('INSERT INTO refs (file_id, symbol_id, name, line) VALUES (?, ?, ?, ?)'),
     insertImport: db.prepare('INSERT INTO imports (file_id, target) VALUES (?, ?)'),
@@ -58,6 +60,7 @@ function statements(db) {
 
 function removeFile(st, id) {
   st.deleteSymbolFts.run(id)
+  st.deleteSectionFts.run(id)
   st.deleteFileFts.run(id)
   st.deleteFile.run(id) // symbols, refs and imports go with it (ON DELETE CASCADE)
 }
@@ -79,7 +82,8 @@ function storeFile(st, entry) {
     ids.push(id)
     const body = lineSlice(lines, s.start, s.end, BODY_CHARS)
     const words = [...new Set([...splitIdentifier(s.name), ...wordsOf(body, SYMBOL_WORDS)])].join(' ')
-    st.insertSymbolFts.run(id, s.name, words, pw, s.signature, body)
+    const fts = s.kind === 'section' ? st.insertSectionFts : st.insertSymbolFts
+    fts.run(id, s.name, words, pw, s.signature, body)
   }
   for (const r of parsed.refs) {
     if (r.name.length < 2) continue
@@ -98,7 +102,7 @@ export function computeRanks(db) {
   if (!files.length) return
   const index = new Map(files.map((id, i) => [id, i]))
   const definers = new Map()
-  for (const { name, file_id } of db.prepare('SELECT DISTINCT name, file_id FROM symbols').all()) {
+  for (const { name, file_id } of db.prepare("SELECT DISTINCT name, file_id FROM symbols WHERE kind != 'section'").all()) {
     if (name.length < MIN_REF_NAME) continue
     if (!definers.has(name)) definers.set(name, [])
     definers.get(name).push(file_id)

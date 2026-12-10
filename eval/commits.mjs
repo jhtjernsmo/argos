@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import path from 'node:path'
-import { languageFor } from '../src/index/languages.mjs'
+import { DOCS, languageFor } from '../src/index/languages.mjs'
 import { BASE } from './run.mjs'
 
 const KINDS = /^(feat|fix|perf|refactor)(\(.+\))?!?:/i
@@ -29,7 +29,7 @@ function localClone(repoPath) {
   return dir
 }
 
-const isSource = (p) => languageFor(p) && !TEST_PATH.test(p)
+const isSource = (p) => languageFor(p) && languageFor(p) !== DOCS && !TEST_PATH.test(p)
 
 /** Up to `n` tasks spread evenly over the history of `repoPath`. */
 export function commitTasks(repoPath, n) {

@@ -6,9 +6,9 @@ import { homedir } from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 
-export const SCHEMA_VERSION = 3
+export const SCHEMA_VERSION = 4
 
-const TABLES = ['history_fts', 'symbol_fts', 'file_fts', 'refs', 'imports', 'symbols', 'files', 'meta']
+const TABLES = ['history_fts', 'section_fts', 'symbol_fts', 'file_fts', 'refs', 'imports', 'symbols', 'files', 'meta']
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -33,6 +33,8 @@ CREATE INDEX IF NOT EXISTS refs_name ON refs(name);
 CREATE INDEX IF NOT EXISTS refs_file ON refs(file_id);
 CREATE TABLE IF NOT EXISTS imports (file_id INTEGER NOT NULL REFERENCES files(id) ON DELETE CASCADE, target TEXT NOT NULL);
 CREATE VIRTUAL TABLE IF NOT EXISTS symbol_fts USING fts5(name, words, path, signature, body, tokenize = 'unicode61 remove_diacritics 2');
+-- Markdown sections are searched apart from code, so they never change how code symbols score.
+CREATE VIRTUAL TABLE IF NOT EXISTS section_fts USING fts5(name, words, path, signature, body, tokenize = 'unicode61 remove_diacritics 2');
 CREATE VIRTUAL TABLE IF NOT EXISTS file_fts USING fts5(path, words, body, tokenize = 'unicode61 remove_diacritics 2');
 CREATE VIRTUAL TABLE IF NOT EXISTS history_fts USING fts5(path UNINDEXED, words, tokenize = 'unicode61 remove_diacritics 2');
 `

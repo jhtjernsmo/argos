@@ -3,8 +3,9 @@
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parseMarkdown } from './docs.mjs'
 import { parseFallback } from './fallback.mjs'
-import { FALLBACK, LANGUAGES } from './languages.mjs'
+import { DOCS, FALLBACK, LANGUAGES } from './languages.mjs'
 
 const require = createRequire(import.meta.url)
 const WASM_DIR = path.dirname(require.resolve('@vscode/tree-sitter-wasm'))
@@ -70,6 +71,7 @@ function stripQuotes(s) {
 export async function parseSource(languageId, text) {
   if (text.length > MAX_PARSE_BYTES) return { symbols: [], refs: [], imports: [] }
   if (languageId === FALLBACK) return parseFallback(text)
+  if (languageId === DOCS) return parseMarkdown(text)
   if (!LANGUAGES[languageId]) return { symbols: [], refs: [], imports: [] }
   const lang = await loadLanguage(languageId)
   const tree = lang.parser.parse(text)

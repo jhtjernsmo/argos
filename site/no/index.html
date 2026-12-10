@@ -237,7 +237,7 @@ Argos saved about 41.3k tokens in the last 7 days.
     <details><summary>Sender Argos koden min noe sted?</summary><p>Nei. Argos gjør ingen nettverkskall og har ingen telemetri. Indeksen bygges av en parser på maskinen din og lagres i cache-mappen din. Agenten din snakker fortsatt med sin egen modelleverandør som før; Argos endrer bare hva den leser lokalt.</p></details>
     <details><summary>Bruker Argos en AI-modell eller embeddings?</summary><p>Nei. Rangeringen bygger på tekst og struktur: symbolnavn, signaturer, importer og git-historikk. Det gjør den rask, gratis og forutsigbar, uten modell å laste ned eller API-nøkkel å sette opp.</p></details>
     <details><summary>Hvilke agenter virker Argos med?</summary><p>Hookene er laget for Claude Code. MCP-serveren virker med alle agenter som støtter MCP over stdio, som Cursor og Codex, gjennom <code>npx -y argos-map mcp</code>.</p></details>
-    <details><summary>Hvilke språk indekserer Argos?</summary><p>Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. GDScript og andre filer uten grammatikk indekseres likevel etter navn.</p></details>
+    <details><summary>Hvilke språk indekserer Argos?</summary><p>Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. Markdown-dokumenter deles opp i seksjoner etter overskrift. GDScript og andre filer uten grammatikk indekseres likevel etter navn.</p></details>
   </div>
 </div></section>
 <script type="application/ld+json">
@@ -282,7 +282,7 @@ Argos saved about 41.3k tokens in the last 7 days.
    "name": "Hvilke språk indekserer Argos?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. GDScript og andre filer uten grammatikk indekseres likevel etter navn."
+    "text": "Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. Markdown-dokumenter deles opp i seksjoner etter overskrift. GDScript og andre filer uten grammatikk indekseres likevel etter navn."
    }
   }
  ]

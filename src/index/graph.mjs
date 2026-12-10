@@ -31,7 +31,7 @@ export function loadGraph(db) {
   const nodes = new Map()
   const byName = new Map()
   for (const s of db
-    .prepare('SELECT s.id, s.name, s.kind, s.file_id, s.start_line, s.end_line, s.is_test, s.signature, f.path, f.lang FROM symbols s JOIN files f ON f.id = s.file_id')
+    .prepare(`SELECT s.id, s.name, s.kind, s.file_id, s.start_line, s.end_line, s.is_test, s.signature, f.path, f.lang FROM symbols s JOIN files f ON f.id = s.file_id WHERE s.kind != 'section'`)
     .all()) {
     const node = { ...s, family: familyOf(s.lang), isTest: Boolean(s.is_test) || TEST_PATH.test(s.path) }
     nodes.set(s.id, node)

@@ -36,9 +36,15 @@ function candidates(db, query) {
         .all(ftsQuery(terms))
         .map((r) => r.id)
     : []
+  const sections = terms.length
+    ? db
+        .prepare(`SELECT rowid AS id FROM section_fts WHERE section_fts MATCH ? ORDER BY bm25(section_fts, 10, 4, 3, 3, 1) LIMIT ${CANDIDATES}`)
+        .all(ftsQuery(terms))
+        .map((r) => r.id)
+    : []
   const exact = ids.length
     ? db
-        .prepare(`SELECT id FROM symbols WHERE name IN (${ids.map(() => '?').join(',')}) COLLATE NOCASE LIMIT ${CANDIDATES}`)
+        .prepare(`SELECT id FROM symbols WHERE name IN (${ids.map(() => '?').join(',')}) COLLATE NOCASE AND kind != 'section' LIMIT ${CANDIDATES}`)
         .all(...ids)
         .map((r) => r.id)
     : []
@@ -54,7 +60,7 @@ function candidates(db, query) {
         .all(ftsQuery(terms))
         .map((r) => r.id)
     : []
-  return { terms, ids, lexical, exact, files, history }
+  return { terms, ids, lexical, sections, exact, files, history }
 }
 
 /** Repository paths the query names, deepest traceback frame (last mention) first. */
@@ -112,6 +118,7 @@ export function search(db, query, { limit = 10, symbolsPerFile = 4, seedFiles = 
   const symWhy = new Map()
   rrf(c.lexical, WEIGHT.lexical, symScore, symWhy, 'text')
   rrf(c.exact, WEIGHT.exact, symScore, symWhy, 'name')
+  rrf(c.sections, WEIGHT.lexical, symScore, symWhy, 'text')
 
   const fileRrf = new Map()
   c.files.forEach((id, i) => fileRrf.set(id, WEIGHT.file / (RRF_K + i + 1)))
@@ -146,7 +153,10 @@ export function search(db, query, { limit = 10, symbolsPerFile = 4, seedFiles = 
   const ranked = fileIds.map((id) => {
     const f = fileInfo.get(id)
     const syms = (byFile.get(id) ?? []).sort((a, b) => b.score - a.score)
-    const symPart = syms.length ? syms[0].score + 0.3 * syms.slice(1, 4).reduce((a, s) => a + s.score, 0) : 0
+    // Document sections pick what to show of a document, not where it ranks: a document competes on
+    // its file-level match, so docs never push code out of the results.
+    const code = syms.filter((s) => s.kind !== 'section')
+    const symPart = code.length ? code[0].score + 0.3 * code.slice(1, 4).reduce((a, s) => a + s.score, 0) : 0
     let score = symPart + (fileRrf.get(id) ?? 0)
     score *= 1 + RANK_PRIOR * f.rank
     score *= 1 + CHURN_PRIOR * Math.log1p(f.churn)
