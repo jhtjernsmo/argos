@@ -2,11 +2,15 @@
 
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import v8 from 'node:v8'
 import { fileURLToPath } from 'node:url'
 import { parseFallback } from './fallback.mjs'
 import { FALLBACK, LANGUAGES } from './languages.mjs'
 
 const require = createRequire(import.meta.url)
+// The grammars are large wasm modules. Optimizing them in the background ran V8 out of zone memory
+// on Node 22 and 24 once many languages were loaded; the baseline compiler is fast enough for parsing.
+v8.setFlagsFromString('--no-wasm-tier-up')
 const WASM_DIR = path.dirname(require.resolve('@vscode/tree-sitter-wasm'))
 const VENDOR_DIR = fileURLToPath(new URL('../../grammars/', import.meta.url))
 const TS = require('@vscode/tree-sitter-wasm')
