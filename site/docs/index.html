@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argos docs: setup, hooks, MCP tools, CLI and configuration</title>
+<meta name="description" content="Developer documentation for Argos, the local code index for Claude Code and other AI coding agents: setup for Claude Code, Codex and Cursor, the four hooks, the MCP tools, the CLI, configuration and troubleshooting.">
+<link rel="canonical" href="https://jhtjernsmo.github.io/argos/docs/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="jhtjernsmo">
+<meta name="theme-color" content="#0f1615">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Argos">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Argos docs: setup, hooks, MCP tools, CLI and configuration">
+<meta property="og:description" content="How to set up Argos for Claude Code, Codex and Cursor, what each hook does, the MCP tools, the CLI and every setting.">
+<meta property="og:url" content="https://jhtjernsmo.github.io/argos/docs/">
+<meta property="og:image" content="https://jhtjernsmo.github.io/argos/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Argos developer documentation",
+  "description": "Setup, hooks, MCP tools, CLI, configuration and troubleshooting for Argos, a local code index for AI coding agents.",
+  "inLanguage": "en",
+  "url": "https://jhtjernsmo.github.io/argos/docs/",
+  "author": { "@type": "Person", "name": "jhtjernsmo", "url": "https://github.com/jhtjernsmo" },
+  "about": { "@type": "SoftwareApplication", "name": "Argos", "url": "https://jhtjernsmo.github.io/argos/" },
+  "dateModified": "2026-12-10"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Argos", "item": "https://jhtjernsmo.github.io/argos/" },
+    { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://jhtjernsmo.github.io/argos/docs/" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="../">Argos</a>
+  <div class="links"><a href="../#how">How it works</a><a href="../#benchmark">Benchmark</a><a href="./" aria-current="page">Docs</a><a href="../#faq">FAQ</a></div>
+  <div class="end"><a class="lang" href="../no/" hreflang="nb" lang="nb">Norsk</a><a class="gh" href="https://github.com/jhtjernsmo/argos">GitHub</a></div>
+</div></nav>
+
+<div class="wrap docs">
+  <aside class="toc" aria-label="Documentation">
+    <p class="toc-h">Getting started</p>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#agents">Agents</a></li>
+    </ul>
+    <p class="toc-h">How it works</p>
+    <ul>
+      <li><a href="#hooks">Hooks</a></li>
+      <li><a href="#mcp">MCP tools</a></li>
+      <li><a href="#index">The index</a></li>
+    </ul>
+    <p class="toc-h">Reference</p>
+    <ul>
+      <li><a href="#cli">CLI</a></li>
+      <li><a href="#config">Configuration</a></li>
+      <li><a href="#savings">Savings and doctor</a></li>
+      <li><a href="#benchmark">Benchmark</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ul>
+  </aside>
+
+  <article class="doc">
+    <p class="crumb"><a href="../">Argos</a> / Docs</p>
+    <h1>Argos documentation</h1>
+    <div class="install soon"><div><span>Status</span> In testing. These docs describe the first release.</div></div>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Argos is a code index that runs on your machine. It parses your repository with tree-sitter, stores symbols, references, imports and git history in a SQLite file in your cache folder, and gives that to your coding agent in two ways:</p>
+      <ul>
+        <li><b>Hooks</b> act without the agent asking: the likely code with each request, a note after each search, an outline before a long file is read in full, and short test output.</li>
+        <li><b>MCP tools</b> the agent can call: <code>context</code>, <code>symbol</code>, <code>impact</code>, <code>changes</code>, <code>overview</code> and <code>path</code>.</li>
+      </ul>
+      <p>Argos makes no network requests, uses no model and needs no account. It needs Node.js 22.13 or later (for the built-in SQLite) and a git repository.</p>
+    </section>
+
+    <section id="quick-start">
+      <h2>Quick start</h2>
+<pre><span class="m"># in the repository</span>
+npx argos-map index      <span class="m"># build the index (seconds for most repositories)</span>
+npx argos-map init       <span class="m"># hooks, MCP server and a short note for your agents</span>
+npx argos-map doctor     <span class="m"># check that everything is wired up</span></pre>
+      <p>Then start your agent in the repository as usual. Claude Code asks once to approve the <code>argos</code> MCP server. Running <code>init</code> again changes nothing.</p>
+      <p>To watch the agent work through your code, run <code>npx argos-map</code> in a second terminal and open the page it prints.</p>
+    </section>
+
+    <section id="agents">
+      <h2>Agents</h2>
+      <p><code>argos init</code> sets up every agent it finds: Claude Code always, Codex and Cursor when a <code>.codex</code> or <code>.cursor</code> folder exists in the repository or your home folder. Choose explicitly with <code>--agents</code>:</p>
+<pre>npx argos-map init --agents claude,codex,cursor</pre>
+      <table class="ref">
+        <tr><th>Agent</th><th>Files written</th><th>What you get</th></tr>
+        <tr><td>Claude Code</td><td><code>.claude/settings.json</code>, <code>.mcp.json</code>, <code>CLAUDE.md</code></td><td>All four hooks and the MCP tools</td></tr>
+        <tr><td>Codex</td><td><code>.codex/hooks.json</code>, <code>.codex/config.toml</code>, <code>AGENTS.md</code></td><td>Brief, and the where, outline (for <code>cat</code>) and squeeze hooks on its shell tool, plus the MCP tools</td></tr>
+        <tr><td>Cursor</td><td><code>.cursor/mcp.json</code>, <code>AGENTS.md</code></td><td>The MCP tools</td></tr>
+        <tr><td>Any other</td><td>none</td><td>Run <code>npx -y argos-map mcp</code> as a stdio MCP server</td></tr>
+      </table>
+      <p>Existing files are merged, not replaced: your own hooks, servers and notes stay. The note Argos adds is marked with <code>&lt;!-- argos --&gt;</code>, so a second run finds it and leaves it alone.</p>
+    </section>
+
+    <section id="hooks">
+      <h2>Hooks</h2>
+      <p>Hooks run as <code>argos hook</code> with the event as JSON on stdin. They never block the agent: without an index, or on anything unexpected, they print nothing and the agent goes on as normal. A hook run takes tens of milliseconds.</p>
+
+      <h3 id="hook-brief">Brief <span class="ev">UserPromptSubmit</span></h3>
+      <p>The request is matched against the index, and the most likely files and functions are added as line ranges. Short or vague requests ("thanks", "yes do it") and slash commands get nothing.</p>
+
+      <h3 id="hook-where">Where <span class="ev">PostToolUse on Grep and shell grep/rg</span></h3>
+      <p>When a search pattern names symbols, one line per symbol is added: where it is defined and how many times, in how many files, it is used.</p>
+
+      <h3 id="hook-outline">Outline <span class="ev">PreToolUse on Read and shell cat</span></h3>
+      <p>The first full read of a file of 400 lines or more in a session is answered with the file's outline (symbols and line ranges) instead. The agent then reads the part it needs with an offset and limit. Reading the whole file again goes through, and the saving is taken back in the savings log.</p>
+
+      <h3 id="hook-squeeze">Squeeze <span class="ev">PreToolUse on shell commands</span></h3>
+      <p>A plain test, build or lint run is piped through <code>argos squeeze</code>, which keeps failures, errors and the summary. The full output is saved under <code>$TMPDIR/argos-squeeze/</code> and its path is printed, and the exit code is kept. Commands that already filter their output (<code>| tail</code>, redirects, chains) are left alone.</p>
+      <p>Recognized runners: npm, pnpm, yarn and bun <code>test</code>/<code>build</code>/<code>lint</code>/<code>check</code>/<code>typecheck</code>; jest, vitest, tsc, eslint, playwright; pytest and unittest; cargo test/build/check/clippy/nextest; go test/build/vet; gradle, mvn, dotnet, make, swift, flutter, rspec, phpunit and <code>node --test</code>. A leading <code>cd dir &amp;&amp;</code> is fine.</p>
+    </section>
+
+    <section id="mcp">
+      <h2>MCP tools</h2>
+      <p>The server speaks MCP over stdio: <code>npx -y argos-map mcp [folder]</code>. It updates changed files in the index before it answers.</p>
+      <table class="ref">
+        <tr><th>Tool</th><th>Arguments</th><th>Returns</th></tr>
+        <tr><td><code>context</code></td><td><code>query</code>, <code>budget</code> (tokens, default 2500)</td><td>Exact source spans (<code>path:start-end</code>) of the functions that best match a task, packed into the budget, then a short map of more files. Long functions show the matching lines and say what was left out.</td></tr>
+        <tr><td><code>symbol</code></td><td><code>name</code>, <code>source</code></td><td>A name's definition and every file and line that uses it.</td></tr>
+        <tr><td><code>impact</code></td><td><code>target</code> (symbol or file)</td><td>What depends on it, three levels out, module-level uses, and the tests that reach it.</td></tr>
+        <tr><td><code>changes</code></td><td><code>base</code> (default <code>HEAD</code>)</td><td>Files and symbols your change touches, the code outside it that uses them, and the tests to run.</td></tr>
+        <tr><td><code>overview</code></td><td>none</td><td>Size and languages, the most central files, the most used symbols and the modules.</td></tr>
+        <tr><td><code>path</code></td><td><code>from</code>, <code>to</code></td><td>The shortest chain of calls between two symbols, with the line of each call.</td></tr>
+      </table>
+    </section>
+
+    <section id="cli">
+      <h2>CLI reference</h2>
+      <p>Installed as <code>argos</code> (and <code>argos-map</code>). Every command works from anywhere inside the repository.</p>
+      <table class="ref">
+        <tr><th>Command</th><th>What it does</th></tr>
+        <tr><td><code>argos [folder]</code></td><td>Live view of the repository that follows the agent's session. Options: <code>--port</code> (default 4747), <code>--session &lt;file&gt;</code>, <code>--no-open</code>.</td></tr>
+        <tr><td><code>argos init [folder] [--agents a,b]</code></td><td>Set the repository up for Claude Code, Codex and Cursor.</td></tr>
+        <tr><td><code>argos index [folder]</code></td><td>Build or update the index.</td></tr>
+        <tr><td><code>argos context "&lt;task&gt;" [--budget n]</code></td><td>Print the code relevant to a task.</td></tr>
+        <tr><td><code>argos symbol &lt;name&gt;</code></td><td>Definition, uses and what it uses.</td></tr>
+        <tr><td><code>argos impact &lt;name|file&gt;</code></td><td>What depends on it, and the tests that reach it.</td></tr>
+        <tr><td><code>argos changes [base]</code></td><td>What your change touches, can break, and the tests to run.</td></tr>
+        <tr><td><code>argos overview</code></td><td>Central files, most used symbols, modules.</td></tr>
+        <tr><td><code>argos path &lt;from&gt; &lt;to&gt;</code></td><td>The chain of calls between two symbols.</td></tr>
+        <tr><td><code>argos mcp [folder]</code></td><td>MCP server over stdio.</td></tr>
+        <tr><td><code>argos hook</code></td><td>The hook entry point (JSON on stdin). Set up by <code>init</code>.</td></tr>
+        <tr><td><code>argos squeeze</code></td><td>Shorten test or build output on stdin to failures and summary.</td></tr>
+        <tr><td><code>argos doctor [folder]</code></td><td>Check the setup and say what to fix. Exits with 1 when something fails.</td></tr>
+        <tr><td><code>argos savings [days]</code></td><td>What the hooks saved (default: the last 7 days).</td></tr>
+      </table>
+    </section>
+
+    <section id="config">
+      <h2>Configuration</h2>
+      <p>Argos has no config file. Defaults are chosen from the benchmark; these environment variables change them. Set them where the hook runs, for example in the <code>env</code> block of <code>.claude/settings.json</code>.</p>
+      <table class="ref">
+        <tr><th>Variable</th><th>Default</th><th>Effect</th></tr>
+        <tr><td><code>ARGOS_CACHE_DIR</code></td><td><code>$XDG_CACHE_HOME/argos</code> or <code>~/.cache/argos</code></td><td>Where indexes and the savings log are kept.</td></tr>
+        <tr><td><code>ARGOS_SQUEEZE</code></td><td>on</td><td><code>0</code> turns the squeeze hook off.</td></tr>
+        <tr><td><code>ARGOS_OUTLINE_MIN_LINES</code></td><td>400</td><td>Files at least this long get an outline on the first full read.</td></tr>
+        <tr><td><code>ARGOS_HOOK_BUDGET</code></td><td>0</td><td>When set, the brief holds code (up to this many tokens) instead of line ranges.</td></tr>
+        <tr><td><code>ARGOS_W_HISTORY</code></td><td>0.6</td><td>Weight of git commit messages in ranking. <code>0</code> ignores history.</td></tr>
+      </table>
+    </section>
+
+    <section id="index">
+      <h2>The index</h2>
+      <ul>
+        <li><b>What is indexed:</b> every tracked or new, non-ignored text file up to 2 MB. <code>.gitignore</code> is respected; binaries and lockfiles are skipped.</li>
+        <li><b>Languages with full parsing</b> (symbols, references, imports): TypeScript, TSX, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Bash, Swift, Kotlin, Dart, Lua, Elixir, Scala, Zig and Solidity. Other text files are indexed by name and words.</li>
+        <li><b>Ranking</b> fuses full-text matches on names, signatures, paths, file contents and the last commit messages that touched each file, plus each file's place in the reference graph.</li>
+        <li><b>Freshness:</b> the hooks and the MCP server update changed files before answering. A moved HEAD refreshes history on the next request.</li>
+        <li><b>Where it lives:</b> one SQLite file per repository in the cache folder. Deleting it is safe; the next command rebuilds it.</li>
+      </ul>
+    </section>
+
+    <section id="savings">
+      <h2>Savings and doctor</h2>
+      <p><code>argos savings</code> reads a local log of what the outline and squeeze hooks kept out of your sessions:</p>
+<pre><span class="m"># example output</span>
+<span class="m">$</span> npx argos-map savings
+Argos saved about 41.3k tokens in the last 7 days.
+  outlines instead of whole files      28.6k  (4 reads)
+  squeezed test and build output       12.7k  (6 runs)</pre>
+      <p><code>argos doctor</code> checks Node, the index, the hooks, the MCP config and the agent notes for each agent, times a hook run, and prints the command that fixes anything missing.</p>
+<pre><span class="m">$</span> npx argos-map doctor
+ok    Node 22.13.0
+ok    Index: 182 files, 1807 symbols
+ok    Claude Code hooks: UserPromptSubmit, PreToolUse, PostToolUse
+ok    Claude Code MCP server
+ok    Hook run: 32 ms
+
+Everything is set up.</pre>
+    </section>
+
+    <section id="benchmark">
+      <h2>Running the benchmark</h2>
+      <p>The benchmark that produced the figures on the front page ships with Argos. It turns commits from your own history into tasks: the agent gets the commit message and the code before the commit.</p>
+<pre><span class="m"># find the files a commit changed (locate), Claude Code alone and with Argos</span>
+node eval/agent.mjs --repos ../your-repo --per-repo 20 --arms base,argos-init
+
+<span class="m"># make the change and run your tests (edit)</span>
+node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init \
+  --mode edit --test-cmd 'npm test'</pre>
+      <p>It runs headless Claude Code against your own account, so it uses your quota. Each setup gets its own worktree, reset before every run.</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <dl class="qa">
+        <dt>The agent gets no brief</dt>
+        <dd>Run <code>argos doctor</code>. The usual causes are no index yet (<code>argos index</code>) or a request too short to match anything.</dd>
+        <dt>Claude Code does not show the argos tools</dt>
+        <dd>Approve the server when Claude Code asks, or run <code>/mcp</code> in Claude Code to see its state.</dd>
+        <dt>I want to see the whole test output</dt>
+        <dd>The squeezed output prints the path of the full log. To turn squeezing off, set <code>ARGOS_SQUEEZE=0</code>.</dd>
+        <dt>I want the whole file, not the outline</dt>
+        <dd>Read it again. The second full read of a file in a session always goes through.</dd>
+        <dt>How do I remove Argos?</dt>
+        <dd>Delete the Argos entries from the files listed under <a href="#agents">Agents</a> and the index from your cache folder.</dd>
+      </dl>
+    </section>
+  </article>
+</div>
+
+<footer><div class="wrap">
+  <span>Argos is in testing and will be MIT licensed.</span>
+  <a href="../">Home</a><a href="https://github.com/jhtjernsmo/argos">GitHub</a>
+</div></footer>
+<script>
+// marks the section being read in the sidebar
+const links = new Map([...document.querySelectorAll('.toc a')].map((a) => [a.getAttribute('href').slice(1), a]))
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue
+    links.forEach((a) => a.classList.remove('on'))
+    links.get(e.target.id)?.classList.add('on')
+  }
+}, { rootMargin: '-80px 0px -70% 0px' })
+document.querySelectorAll('.doc section[id]').forEach((s) => seen.observe(s))
+</script>
+</body>
+</html>

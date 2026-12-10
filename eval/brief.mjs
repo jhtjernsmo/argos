@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// Offline check of the prompt hook: for commit tasks from local repositories, does the brief Argos
+// adds to the request name the files the commit changed? No model, no tokens, so it can run on
+// hundreds of tasks and guide ranking work between the (expensive, noisy) agent evals.
+//
+//   node eval/brief.mjs --repos ../my-app,../my-cli [--per-repo 60] [--show]
+
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync } from 'node:fs'
+import path from 'node:path'
+import { parseArgs } from 'node:util'
+import { search } from '../src/index/search.mjs'
+import { openRepoIndex } from '../src/index/repo-index.mjs'
+import { commitTasks } from './commits.mjs'
+import { BASE } from './run.mjs'
+
+const BRIEF_FILES = 5 // what the hook shows
+
+const { values } = parseArgs({
+  options: {
+    repos: { type: 'string' },
+    'per-repo': { type: 'string', default: '60' },
+    show: { type: 'boolean', default: false },
+    recent: { type: 'string', default: '0' }, // experiment: files of the last N commits as seeds
+  },
+})
+if (!values.repos) throw new Error('--repos is required')
+const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
+const pct = (x) => `${Math.round(x * 100)}%`.padStart(4)
+
+const rows = []
+for (const repo of values.repos.split(',')) {
+  const tasks = commitTasks(repo, Number(values['per-repo']))
+  if (!tasks.length) continue
+  const wt = path.join(BASE, 'brief-worktrees', tasks[0].repo)
+  if (!existsSync(wt)) {
+    mkdirSync(path.dirname(wt), { recursive: true })
+    execFileSync('git', ['-C', tasks[0].clone, 'worktree', 'add', '--quiet', '--detach', wt, tasks[0].base_commit], { stdio: 'ignore' })
+  }
+  const index = openRepoIndex(wt, { file: path.join(BASE, 'brief-dbs', `${tasks[0].repo}.db`) })
+  const perRepo = []
+  for (const t of tasks) {
+    execFileSync('git', ['-C', wt, 'checkout', '--quiet', '--detach', '--force', t.base_commit], { stdio: 'ignore' })
+    await index.refresh({ force: true })
+    const n = Number(values.recent)
+    const seedFiles = n ? [...new Set(execFileSync('git', ['-C', wt, 'log', `-${n}`, '--name-only', '--format='], { encoding: 'utf8' }).split('\n').filter(Boolean))] : []
+    const files = search(index.db, t.problem_statement, { limit: BRIEF_FILES, seedFiles }).files.map((f) => f.path)
+    const gold = new Set(t.goldFiles)
+    const r = {
+      id: t.instance_id,
+      top1: gold.has(files[0]) ? 1 : 0,
+      any: files.some((f) => gold.has(f)) ? 1 : 0,
+      share: files.filter((f) => gold.has(f)).length / Math.min(gold.size, BRIEF_FILES),
+    }
+    perRepo.push(r)
+    if (values.show && !r.any) console.log(`miss ${t.instance_id}: ${t.problem_statement.split('\n')[0].slice(0, 80)}\n  gold ${[...gold].join(', ')}\n  got  ${files.join(', ')}`)
+  }
+  index.close()
+  rows.push({ repo: tasks[0].repo, results: perRepo })
+}
+
+console.log('repo            tasks  first  in brief  gold share')
+const all = rows.flatMap((r) => r.results)
+for (const { repo, results } of [...rows, { repo: 'all', results: all }]) {
+  console.log(`${repo.padEnd(16)}${String(results.length).padStart(5)}  ${pct(mean(results.map((r) => r.top1)))}   ${pct(mean(results.map((r) => r.any)))}      ${pct(mean(results.map((r) => r.share)))}`)
+}

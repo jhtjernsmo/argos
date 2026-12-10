@@ -1,0 +1,5064 @@
+{
+ "meta": {
+  "date": "2026-12-08-holdout",
+  "commit": "d0bd9e6",
+  "dataset": "princeton-nlp/SWE-bench_Verified",
+  "perRepo": 10,
+  "budgets": [
+   2000,
+   4000,
+   8000
+  ]
+ },
+ "summary": {
+  "overall": {
+   "n": 39,
+   "rank": {
+    "argos": {
+     "acc1": 0.6410256410256411,
+     "acc5": 0.8205128205128205,
+     "recall10": 0.8717948717948718,
+     "mrr": 0.7127798127798127,
+     "ms": 47.04836592307331
+    },
+    "bm25": {
+     "acc1": 0.20512820512820512,
+     "acc5": 0.46153846153846156,
+     "recall10": 0.46153846153846156,
+     "mrr": 0.32259290079028546,
+     "ms": 834.5706034358975
+    },
+    "grep": {
+     "acc1": 0.20512820512820512,
+     "acc5": 0.5384615384615384,
+     "recall10": 0.6153846153846154,
+     "mrr": 0.3468093519652055,
+     "ms": 1270.4952858717977
+    }
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.30764206256623744,
+      "fileInContext": 0.8974358974358975,
+      "tokens": 1967.8974358974358,
+      "fileInSpans": 0.717948717948718,
+      "ms": 69.21329369230992
+     },
+     "bm25": {
+      "coverage": 0.09316239316239316,
+      "fileInContext": 0.23076923076923078,
+      "tokens": 2000
+     },
+     "grep": {
+      "coverage": 0.05242165242165242,
+      "fileInContext": 0.15384615384615385,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.36553663518941776,
+      "fileInContext": 0.9230769230769231,
+      "tokens": 3914.897435897436,
+      "fileInSpans": 0.7948717948717948,
+      "ms": 67.53291774358745
+     },
+     "bm25": {
+      "coverage": 0.15726495726495726,
+      "fileInContext": 0.28205128205128205,
+      "tokens": 4000
+     },
+     "grep": {
+      "coverage": 0.09202279202279202,
+      "fileInContext": 0.15384615384615385,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.44265607102703103,
+      "fileInContext": 0.9230769230769231,
+      "tokens": 7064.358974358975,
+      "fileInSpans": 0.7948717948717948,
+      "ms": 65.22405082051267
+     },
+     "bm25": {
+      "coverage": 0.22136752136752136,
+      "fileInContext": 0.28205128205128205,
+      "tokens": 8000
+     },
+     "grep": {
+      "coverage": 0.13333333333333333,
+      "fileInContext": 0.15384615384615385,
+      "tokens": 8000
+     }
+    }
+   },
+   "indexMs": 6166.149264692306,
+   "files": 930.2564102564103
+  },
+  "byRepo": {
+   "pytest-dev/pytest": {
+    "n": 9,
+    "rank": {
+     "argos": {
+      "acc1": 0.5555555555555556,
+      "acc5": 0.7777777777777778,
+      "recall10": 0.8888888888888888,
+      "mrr": 0.6388888888888888,
+      "ms": 30.30126466666699
+     },
+     "bm25": {
+      "acc1": 0.2222222222222222,
+      "acc5": 0.5555555555555556,
+      "recall10": 0.5555555555555556,
+      "mrr": 0.32377666077515893,
+      "ms": 251.8023416666661
+     },
+     "grep": {
+      "acc1": 0,
+      "acc5": 0.6666666666666666,
+      "recall10": 0.6666666666666666,
+      "mrr": 0.2572879330943847,
+      "ms": 1048.7328825555555
+     }
+    },
+    "budget": {
+     "2000": {
+      "argos": {
+       "coverage": 0.35185185185185186,
+       "fileInContext": 0.8888888888888888,
+       "tokens": 1968.2222222222222,
+       "fileInSpans": 0.6666666666666666,
+       "ms": 45.64913999999963
+      },
+      "bm25": {
+       "coverage": 0.1111111111111111,
+       "fileInContext": 0.2222222222222222,
+       "tokens": 2000
+      },
+      "grep": {
+       "coverage": 0,
+       "fileInContext": 0,
+       "tokens": 2000
+      }
+     },
+     "4000": {
+      "argos": {
+       "coverage": 0.4351851851851852,
+       "fileInContext": 0.8888888888888888,
+       "tokens": 3921.8888888888887,
+       "fileInSpans": 0.7777777777777778,
+       "ms": 45.467526222221395
+      },
+      "bm25": {
+       "coverage": 0.2222222222222222,
+       "fileInContext": 0.2222222222222222,
+       "tokens": 4000
+      },
+      "grep": {
+       "coverage": 0,
+       "fileInContext": 0,
+       "tokens": 4000
+      }
+     },
+     "8000": {
+      "argos": {
+       "coverage": 0.4629629629629629,
+       "fileInContext": 0.8888888888888888,
+       "tokens": 6989.111111111111,
+       "fileInSpans": 0.7777777777777778,
+       "ms": 43.4132007777778
+      },
+      "bm25": {
+       "coverage": 0.2222222222222222,
+       "fileInContext": 0.2222222222222222,
+       "tokens": 8000
+      },
+      "grep": {
+       "coverage": 0,
+       "fileInContext": 0,
+       "tokens": 8000
+      }
+     }
+    },
+    "indexMs": 1729.7163287777776,
+    "files": 478.55555555555554
+   },
+   "sphinx-doc/sphinx": {
+    "n": 10,
+    "rank": {
+     "argos": {
+      "acc1": 0.5,
+      "acc5": 0.8,
+      "recall10": 0.8,
+      "mrr": 0.5922222222222222,
+      "ms": 31.16757249999937
+     },
+     "bm25": {
+      "acc1": 0.1,
+      "acc5": 0.3,
+      "recall10": 0.1,
+      "mrr": 0.19350736210670544,
+      "ms": 898.458529800002
+     },
+     "grep": {
+      "acc1": 0.2,
+      "acc5": 0.4,
+      "recall10": 0.5,
+      "mrr": 0.3027433646253871,
+      "ms": 899.9391116000006
+     }
+    },
+    "budget": {
+     "2000": {
+      "argos": {
+       "coverage": 0.17105263157894735,
+       "fileInContext": 0.8,
+       "tokens": 1963,
+       "fileInSpans": 0.5,
+       "ms": 51.55806999999768
+      },
+      "bm25": {
+       "coverage": 0.06333333333333332,
+       "fileInContext": 0.1,
+       "tokens": 2000
+      },
+      "grep": {
+       "coverage": 0.05444444444444444,
+       "fileInContext": 0.1,
+       "tokens": 2000
+      }
+     },
+     "4000": {
+      "argos": {
+       "coverage": 0.250438596491228,
+       "fileInContext": 0.9,
+       "tokens": 3962.1,
+       "fileInSpans": 0.6,
+       "ms": 46.773847600002775
+      },
+      "bm25": {
+       "coverage": 0.06333333333333332,
+       "fileInContext": 0.1,
+       "tokens": 4000
+      },
+      "grep": {
+       "coverage": 0.05888888888888889,
+       "fileInContext": 0.1,
+       "tokens": 4000
+      }
+     },
+     "8000": {
+      "argos": {
+       "coverage": 0.32149122807017544,
+       "fileInContext": 0.9,
+       "tokens": 7156.3,
+       "fileInSpans": 0.6,
+       "ms": 43.89876319999894
+      },
+      "bm25": {
+       "coverage": 0.11333333333333333,
+       "fileInContext": 0.1,
+       "tokens": 8000
+      },
+      "grep": {
+       "coverage": 0.12,
+       "fileInContext": 0.1,
+       "tokens": 8000
+      }
+     }
+    },
+    "indexMs": 5872.717957500002,
+    "files": 1207.4
+   },
+   "astropy/astropy": {
+    "n": 10,
+    "rank": {
+     "argos": {
+      "acc1": 0.9,
+      "acc5": 0.9,
+      "recall10": 0.9,
+      "mrr": 0.9142857142857143,
+      "ms": 76.58554189999704
+     },
+     "bm25": {
+      "acc1": 0.4,
+      "acc5": 0.8,
+      "recall10": 0.9,
+      "mrr": 0.6035714285714285,
+      "ms": 1759.7896978000003
+     },
+     "grep": {
+      "acc1": 0.5,
+      "acc5": 0.8,
+      "recall10": 0.9,
+      "mrr": 0.6371428571428572,
+      "ms": 1252.622761000003
+     }
+    },
+    "budget": {
+     "2000": {
+      "argos": {
+       "coverage": 0.43200000000000005,
+       "fileInContext": 0.9,
+       "tokens": 1975.5,
+       "fileInSpans": 0.9,
+       "ms": 99.59061130000046
+      },
+      "bm25": {
+       "coverage": 0.2,
+       "fileInContext": 0.5,
+       "tokens": 2000
+      },
+      "grep": {
+       "coverage": 0.15,
+       "fileInContext": 0.5,
+       "tokens": 2000
+      }
+     },
+     "4000": {
+      "argos": {
+       "coverage": 0.48,
+       "fileInContext": 0.9,
+       "tokens": 3928.8,
+       "fileInSpans": 0.9,
+       "ms": 101.91440709999442
+      },
+      "bm25": {
+       "coverage": 0.25,
+       "fileInContext": 0.6,
+       "tokens": 4000
+      },
+      "grep": {
+       "coverage": 0.3,
+       "fileInContext": 0.5,
+       "tokens": 4000
+      }
+     },
+     "8000": {
+      "argos": {
+       "coverage": 0.55,
+       "fileInContext": 0.9,
+       "tokens": 7116.7,
+       "fileInSpans": 0.9,
+       "ms": 100.29057649999595
+      },
+      "bm25": {
+       "coverage": 0.45,
+       "fileInContext": 0.6,
+       "tokens": 8000
+      },
+      "grep": {
+       "coverage": 0.4,
+       "fileInContext": 0.5,
+       "tokens": 8000
+      }
+     }
+    },
+    "indexMs": 13430.150107100004,
+    "files": 1716
+   },
+   "pydata/xarray": {
+    "n": 10,
+    "rank": {
+     "argos": {
+      "acc1": 0.6,
+      "acc5": 0.8,
+      "recall10": 0.9,
+      "mrr": 0.6983333333333334,
+      "ms": 48.464374499989205
+     },
+     "bm25": {
+      "acc1": 0.1,
+      "acc5": 0.2,
+      "recall10": 0.3,
+      "mrr": 0.16963452770633622,
+      "ms": 369.95501829999847
+     },
+     "grep": {
+      "acc1": 0.1,
+      "acc5": 0.3,
+      "recall10": 0.4,
+      "mrr": 0.1811111111111111,
+      "ms": 1858.5101480000071
+     }
+    },
+    "budget": {
+     "2000": {
+      "argos": {
+       "coverage": 0.28008474576271186,
+       "fileInContext": 1,
+       "tokens": 1964.9,
+       "fileInSpans": 0.8,
+       "ms": 77.69893810001085
+      },
+      "bm25": {
+       "coverage": 0,
+       "fileInContext": 0.1,
+       "tokens": 2000
+      },
+      "grep": {
+       "coverage": 0,
+       "fileInContext": 0,
+       "tokens": 2000
+      }
+     },
+     "4000": {
+      "argos": {
+       "coverage": 0.3034876140808344,
+       "fileInContext": 1,
+       "tokens": 3847.5,
+       "fileInSpans": 0.9,
+       "ms": 73.7693508999946
+      },
+      "bm25": {
+       "coverage": 0.1,
+       "fileInContext": 0.2,
+       "tokens": 4000
+      },
+      "grep": {
+       "coverage": 0,
+       "fileInContext": 0,
+       "tokens": 4000
+      }
+     },
+     "8000": {
+      "argos": {
+       "coverage": 0.43820078226857884,
+       "fileInContext": 1,
+       "tokens": 6987.8,
+       "fileInSpans": 0.9,
+       "ms": 71.11257780000452
+      },
+      "bm25": {
+       "coverage": 0.1,
+       "fileInContext": 0.2,
+       "tokens": 8000
+      },
+      "grep": {
+       "coverage": 0,
+       "fileInContext": 0,
+       "tokens": 8000
+      }
+     }
+    },
+    "indexMs": 3188.369371799991,
+    "files": 273.9
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "pytest-dev__pytest-7205",
+   "repo": "pytest-dev/pytest",
+   "files": 469,
+   "symbols": 4986,
+   "goldFiles": [
+    "src/_pytest/setuponly.py"
+   ],
+   "goldLines": 4,
+   "indexMs": 1726.103252,
+   "ms": {
+    "argos": 49.067552000000205,
+    "bm25": 251.61326999999983,
+    "grep": 1504.721345
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.3333333333333333
+    },
+    "bm25": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/fixtures.py",
+     "src/_pytest/runner.py",
+     "src/_pytest/setuponly.py",
+     "src/_pytest/python.py",
+     "src/_pytest/terminal.py"
+    ],
+    "bm25": [
+     "src/_pytest/setuponly.py",
+     "src/_pytest/runner.py",
+     "testing/test_setuponly.py",
+     "src/_pytest/debugging.py",
+     "testing/test_debugging.py"
+    ],
+    "grep": [
+     "src/_pytest/fixtures.py",
+     "src/_pytest/setuponly.py",
+     "src/_pytest/runner.py",
+     "testing/python/fixtures.py",
+     "doc/en/fixture.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1987,
+      "ms": 60.13751400000001
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3936,
+      "ms": 67.43358899999976
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6772,
+      "ms": 63.536309000000074
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pytest-dev__pytest-7236",
+   "repo": "pytest-dev/pytest",
+   "files": 479,
+   "symbols": 5007,
+   "goldFiles": [
+    "src/_pytest/unittest.py"
+   ],
+   "goldLines": 8,
+   "indexMs": 1639.8275820000003,
+   "ms": {
+    "argos": 27.951686000000336,
+    "bm25": 237.8953389999997,
+    "grep": 899.0224280000002
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.25
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.25
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/outcomes.py",
+     "src/_pytest/debugging.py",
+     "src/_pytest/pytester.py",
+     "src/_pytest/unittest.py",
+     "testing/example_scripts/unittest/test_setup_skip.py"
+    ],
+    "bm25": [
+     "testing/test_debugging.py",
+     "doc/en/unittest.rst",
+     "src/_pytest/debugging.py",
+     "src/_pytest/unittest.py",
+     "doc/en/example/markers.rst"
+    ],
+    "grep": [
+     "doc/en/changelog.rst",
+     "testing/test_unittest.py",
+     "testing/test_debugging.py",
+     "src/_pytest/debugging.py",
+     "src/_pytest/config/argparsing.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 1943,
+      "ms": 50.84449399999994
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.25,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3938,
+      "ms": 47.43905699999959
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7020,
+      "ms": 45.49496100000033
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pytest-dev__pytest-7324",
+   "repo": "pytest-dev/pytest",
+   "files": 494,
+   "symbols": 5063,
+   "goldFiles": [
+    "src/_pytest/mark/expression.py"
+   ],
+   "goldLines": 6,
+   "indexMs": 1693.6600310000003,
+   "ms": {
+    "argos": 12.508961999999883,
+    "bm25": 238.987337999999,
+    "grep": 342.3502960000005
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.05
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/mark/expression.py",
+     "src/_pytest/_code/source.py",
+     "src/_pytest/config/__init__.py",
+     "src/_pytest/doctest.py",
+     "src/_pytest/capture.py"
+    ],
+    "bm25": [
+     "testing/test_faulthandler.py",
+     "scripts/release-on-comment.py",
+     "doc/en/announce/release-2.9.0.rst",
+     "testing/python/approx.py",
+     "testing/code/test_code.py"
+    ],
+    "grep": [
+     "doc/en/changelog.rst",
+     "src/_pytest/mark/expression.py",
+     "testing/test_doctest.py",
+     "src/_pytest/mark/__init__.py",
+     "src/_pytest/python_api.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1944,
+      "ms": 23.667151000001468
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3967,
+      "ms": 20.69950400000016
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6982,
+      "ms": 18.899216999998316
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pytest-dev__pytest-7432",
+   "repo": "pytest-dev/pytest",
+   "files": 516,
+   "symbols": 5179,
+   "goldFiles": [
+    "src/_pytest/skipping.py"
+   ],
+   "goldLines": 2,
+   "indexMs": 1711.4942309999988,
+   "ms": {
+    "argos": 18.29496400000062,
+    "bm25": 253.85736799999904,
+    "grep": 428.72502200000054
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.25
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/skipping.py",
+     "src/_pytest/pytester.py",
+     "src/_pytest/hookspec.py",
+     "src/_pytest/runner.py",
+     "src/_pytest/unittest.py"
+    ],
+    "bm25": [
+     "src/_pytest/skipping.py",
+     "testing/test_skipping.py",
+     "doc/en/example/markers.rst",
+     "doc/en/skipping.rst",
+     "doc/en/example/simple.rst"
+    ],
+    "grep": [
+     "doc/en/changelog.rst",
+     "testing/test_skipping.py",
+     "doc/en/example/simple.rst",
+     "src/_pytest/skipping.py",
+     "src/_pytest/hookspec.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1987,
+      "ms": 33.60476899999958
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3960,
+      "ms": 30.3034579999985
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7129,
+      "ms": 27.638748999999734
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pytest-dev__pytest-7490",
+   "repo": "pytest-dev/pytest",
+   "files": 451,
+   "symbols": 5167,
+   "goldFiles": [
+    "src/_pytest/skipping.py"
+   ],
+   "goldLines": 16,
+   "indexMs": 1771.087825999999,
+   "ms": {
+    "argos": 76.7348750000001,
+    "bm25": 257.1303369999987,
+    "grep": 3762.3971520000014
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.00847457627118644
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/fixtures.py",
+     "src/_pytest/python.py",
+     "src/_pytest/nodes.py",
+     "src/_pytest/pytester.py",
+     "src/_pytest/config/__init__.py"
+    ],
+    "bm25": [
+     "setup.cfg",
+     "tox.ini",
+     ".pre-commit-config.yaml",
+     "doc/en/reference.rst",
+     "doc/en/example/markers.rst"
+    ],
+    "grep": [
+     "doc/en/example/simple.rst",
+     "doc/en/changelog.rst",
+     "doc/en/projects.rst",
+     "tox.ini",
+     "doc/en/deprecations.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 1981,
+      "ms": 103.59578599999804
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 3857,
+      "ms": 100.32124399999884
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 6954,
+      "ms": 100.5807300000015
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pytest-dev__pytest-7521",
+   "repo": "pytest-dev/pytest",
+   "files": 455,
+   "symbols": 5173,
+   "goldFiles": [
+    "src/_pytest/capture.py"
+   ],
+   "goldLines": 2,
+   "indexMs": 1713.3276699999988,
+   "ms": {
+    "argos": 36.34638199999972,
+    "bm25": 247.96717100000023,
+    "grep": 1160.6144639999984
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.012658227848101266
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.2
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/capture.py",
+     "src/_pytest/monkeypatch.py",
+     "src/_pytest/pytester.py",
+     "src/_pytest/terminal.py",
+     "src/_pytest/python.py"
+    ],
+    "bm25": [
+     "doc/en/capture.rst",
+     "doc/en/example/reportingdemo.rst",
+     "doc/en/example/simple.rst",
+     "doc/en/getting-started.rst",
+     "setup.cfg"
+    ],
+    "grep": [
+     "doc/en/changelog.rst",
+     "doc/en/reference.rst",
+     "doc/en/example/reportingdemo.rst",
+     "src/_pytest/logging.py",
+     "src/_pytest/capture.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1983,
+      "ms": 58.59429000000091
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3979,
+      "ms": 53.92909999999756
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7062,
+      "ms": 51.94643200000064
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pytest-dev__pytest-7571",
+   "repo": "pytest-dev/pytest",
+   "files": 463,
+   "symbols": 5172,
+   "goldFiles": [
+    "src/_pytest/logging.py"
+   ],
+   "goldLines": 6,
+   "indexMs": 1707.6362450000015,
+   "ms": {
+    "argos": 13.357704000001831,
+    "bm25": 246.34285399999862,
+    "grep": 301.27286099999765
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.25
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/logging.py",
+     "testing/logging/test_fixture.py",
+     "testing/logging/test_reporting.py",
+     "src/_pytest/reports.py",
+     "testing/example_scripts/warnings/test_group_warnings_by_message.py"
+    ],
+    "bm25": [
+     "doc/en/logging.rst",
+     "testing/logging/test_fixture.py",
+     "testing/logging/test_reporting.py",
+     "src/_pytest/logging.py",
+     "doc/en/builtin.rst"
+    ],
+    "grep": [
+     "doc/en/changelog.rst",
+     "src/_pytest/logging.py",
+     "doc/en/logging.rst",
+     "testing/logging/test_fixture.py",
+     "testing/logging/test_reporting.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.6666666666666666,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1952,
+      "ms": 21.40872500000114
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.6666666666666666,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3709,
+      "ms": 18.19478700000036
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.6666666666666666,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6630,
+      "ms": 16.95516199999838
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pytest-dev__pytest-7982",
+   "repo": "pytest-dev/pytest",
+   "files": 480,
+   "symbols": 5252,
+   "goldFiles": [
+    "src/_pytest/pathlib.py"
+   ],
+   "goldLines": 2,
+   "indexMs": 1755.7922169999983,
+   "ms": {
+    "argos": 11.214554999998654,
+    "bm25": 254.95093899999847,
+    "grep": 299.1364539999995
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.2
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.3333333333333333
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/pathlib.py",
+     "testing/test_collection.py",
+     "src/_pytest/config/__init__.py",
+     "testing/test_conftest.py",
+     "testing/test_tmpdir.py"
+    ],
+    "bm25": [
+     "testing/test_cacheprovider.py",
+     "testing/test_conftest.py",
+     "testing/test_tmpdir.py",
+     "doc/en/pythonpath.rst",
+     "src/_pytest/pathlib.py"
+    ],
+    "grep": [
+     "doc/en/changelog.rst",
+     "testing/test_collection.py",
+     "src/_pytest/pathlib.py",
+     "testing/test_cacheprovider.py",
+     "testing/test_conftest.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1976,
+      "ms": 21.570306999998138
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3974,
+      "ms": 19.23164099999849
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7216,
+      "ms": 16.085761000002094
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pytest-dev__pytest-8399",
+   "repo": "pytest-dev/pytest",
+   "files": 500,
+   "symbols": 5427,
+   "goldFiles": [
+    "src/_pytest/python.py",
+    "src/_pytest/unittest.py"
+   ],
+   "goldLines": 10,
+   "indexMs": 1848.5179050000006,
+   "ms": {
+    "argos": 27.234702000001562,
+    "bm25": 277.47645900000134,
+    "grep": 740.3559210000021
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.16666666666666666
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.14285714285714285
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.03225806451612903
+    }
+   },
+   "top": {
+    "argos": [
+     "src/_pytest/pytester.py",
+     "testing/example_scripts/unittest/test_setup_skip_class.py",
+     "src/_pytest/fixtures.py",
+     "testing/example_scripts/fixtures/fill_fixtures/test_conftest_funcargs_only_available_in_subdir/sub1/test_in_sub1.py",
+     "src/_pytest/_code/code.py"
+    ],
+    "bm25": [
+     "src/_pytest/mark/structures.py",
+     "doc/en/announce/release-2.0.2.rst",
+     ".github/ISSUE_TEMPLATE/1_bug_report.md",
+     "src/_pytest/doctest.py",
+     "src/_pytest/outcomes.py"
+    ],
+    "grep": [
+     "doc/en/changelog.rst",
+     "doc/en/fixture.rst",
+     "doc/en/plugin_list.rst",
+     "CONTRIBUTING.rst",
+     "doc/en/reference.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 1961,
+      "ms": 37.419223999997484
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 3977,
+      "ms": 51.6553559999993
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 7137,
+      "ms": 49.58148599999913
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-7462",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1184,
+   "symbols": 8082,
+   "goldFiles": [
+    "sphinx/domains/python.py",
+    "sphinx/pycode/ast.py"
+   ],
+   "goldLines": 8,
+   "indexMs": 5143.9884219999985,
+   "ms": {
+    "argos": 40.04832500000339,
+    "bm25": 893.9925150000054,
+    "grep": 1001.2101029999976
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 0,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.009708737864077669
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.3333333333333333
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/domains/python.py",
+     "sphinx/ext/autosummary/__init__.py",
+     "sphinx/ext/autodoc/__init__.py",
+     "sphinx/application.py",
+     "sphinx/ext/apidoc.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bug_report.md",
+     "doc/usage/extensions/index.rst",
+     "setup.py",
+     "doc/_templates/index.html",
+     "doc/usage/extensions/napoleon.rst"
+    ],
+    "grep": [
+     "CHANGES",
+     "doc/usage/restructuredtext/domains.rst",
+     "sphinx/domains/python.py",
+     "sphinx/util/inspect.py",
+     "EXAMPLES"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 1975,
+      "ms": 62.199172000000544
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.75,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 3956,
+      "ms": 57.19258200000331
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.75,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 7210,
+      "ms": 54.23257000000012
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-7590",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1198,
+   "symbols": 8167,
+   "goldFiles": [
+    "sphinx/domains/c.py",
+    "sphinx/domains/cpp.py",
+    "sphinx/util/cfamily.py"
+   ],
+   "goldLines": 45,
+   "indexMs": 4986.265014999997,
+   "ms": {
+    "argos": 19.966388999993796,
+    "bm25": 890.0162960000016,
+    "grep": 515.8723170000012
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 0,
+     "mrr": 1
+    },
+    "grep": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 0,
+     "mrr": 1
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/domains/cpp.py",
+     "sphinx/domains/c.py",
+     "sphinx/application.py",
+     "sphinx/cmd/build.py",
+     "sphinx/domains/std.py"
+    ],
+    "bm25": [
+     "sphinx/util/cfamily.py",
+     "doc/usage/extensions/example_numpy.py",
+     "tests/test_domain_c.py",
+     "sphinx/domains/cpp.py",
+     "tests/test_domain_cpp.py"
+    ],
+    "grep": [
+     "sphinx/domains/cpp.py",
+     "CHANGES",
+     "doc/usage/restructuredtext/domains.rst",
+     "sphinx/themes/basic/static/jquery-3.4.1.js",
+     "doc/usage/configuration.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 1982,
+      "ms": 42.776292000002286
+     },
+     "grep": {
+      "coverage": 0.044444444444444446,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0.13333333333333333,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 3950,
+      "ms": 38.24138600000151
+     },
+     "grep": {
+      "coverage": 0.08888888888888889,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0.13333333333333333,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 6979,
+      "ms": 36.10326599999826
+     },
+     "grep": {
+      "coverage": 0.2,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0.13333333333333333,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-7748",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1200,
+   "symbols": 8298,
+   "goldFiles": [
+    "sphinx/ext/autodoc/__init__.py"
+   ],
+   "goldLines": 38,
+   "indexMs": 5100.309989000001,
+   "ms": {
+    "argos": 10.601313999999547,
+    "bm25": 888.9117650000044,
+    "grep": 344.4338439999992
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.08333333333333333
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.3333333333333333
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/ext/autodoc/__init__.py",
+     "sphinx/domains/python.py",
+     "sphinx/directives/__init__.py",
+     "sphinx/domains/cpp.py",
+     "sphinx/search/nl.py"
+    ],
+    "bm25": [
+     "doc/usage/extensions/autosummary.rst",
+     "doc/usage/extensions/example_google.py",
+     "doc/usage/extensions/example_numpy.py",
+     "doc/usage/extensions/autodoc.rst",
+     "doc/usage/quickstart.rst"
+    ],
+    "grep": [
+     "CHANGES",
+     "sphinx/themes/basic/static/jquery-3.5.1.js",
+     "sphinx/ext/autodoc/__init__.py",
+     "CHANGES.old",
+     "doc/usage/restructuredtext/domains.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1954,
+      "ms": 29.860286000002816
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3976,
+      "ms": 27.328237000001536
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.05263157894736842,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7298,
+      "ms": 20.957298000001174
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-7757",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1201,
+   "symbols": 8298,
+   "goldFiles": [
+    "sphinx/util/inspect.py"
+   ],
+   "goldLines": 12,
+   "indexMs": 5063.393378000001,
+   "ms": {
+    "argos": 23.204532999996445,
+    "bm25": 891.9960989999963,
+    "grep": 513.6967060000025
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.05555555555555555
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.043478260869565216
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.011235955056179775
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/environment/__init__.py",
+     "sphinx/application.py",
+     "sphinx/cmd/quickstart.py",
+     "sphinx/cmd/build.py",
+     "sphinx/directives/__init__.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bug_report.md",
+     "tests/test_ext_math.py",
+     "sphinx/themes/basic/static/doctools.js",
+     "doc/_templates/indexsidebar.html",
+     "doc/man/sphinx-build.rst"
+    ],
+    "grep": [
+     "CHANGES",
+     "sphinx/themes/basic/static/jquery-3.5.1.js",
+     "doc/usage/configuration.rst",
+     "tests/test_build_latex.py",
+     "sphinx/writers/latex.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 1964,
+      "ms": 41.80056200000399
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 3969,
+      "ms": 37.14874599999894
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 7169,
+      "ms": 33.726848999998765
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-7889",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1208,
+   "symbols": 8372,
+   "goldFiles": [
+    "sphinx/ext/autodoc/mock.py"
+   ],
+   "goldLines": 3,
+   "indexMs": 5045.300562999997,
+   "ms": {
+    "argos": 37.31871600000159,
+    "bm25": 900.1044880000045,
+    "grep": 975.302681000001
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.013888888888888888
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.14285714285714285
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/ext/autodoc/mock.py",
+     "sphinx/ext/ifconfig.py",
+     "sphinx/application.py",
+     "sphinx/ext/napoleon/__init__.py",
+     "sphinx/util/logging.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bug_report.md",
+     "doc/internals/contributing.rst",
+     "doc/usage/extensions/index.rst",
+     "doc/usage/extensions/napoleon.rst",
+     "doc/usage/installation.rst"
+    ],
+    "grep": [
+     "CHANGES",
+     "sphinx/themes/basic/static/jquery-3.5.1.js",
+     "sphinx/domains/cpp.py",
+     "doc/internals/contributing.rst",
+     "sphinx/domains/c.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.6666666666666666,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1932,
+      "ms": 55.417351999996754
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.6666666666666666,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3967,
+      "ms": 51.2896200000032
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.6666666666666666,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7118,
+      "ms": 48.208831000003556
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-7910",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1211,
+   "symbols": 8391,
+   "goldFiles": [
+    "sphinx/ext/napoleon/__init__.py"
+   ],
+   "goldLines": 4,
+   "indexMs": 6614.232631999999,
+   "ms": {
+    "argos": 35.89666899999429,
+    "bm25": 898.8246879999933,
+    "grep": 1012.8490129999991
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.25
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    },
+    "grep": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/application.py",
+     "doc/usage/extensions/example_google.py",
+     "doc/usage/extensions/example_numpy.py",
+     "sphinx/ext/napoleon/__init__.py",
+     "sphinx/builders/gettext.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bug_report.md",
+     "sphinx/ext/napoleon/__init__.py",
+     "doc/usage/extensions/autodoc.rst",
+     "doc/usage/installation.rst",
+     "sphinx/util/inspect.py"
+    ],
+    "grep": [
+     "sphinx/ext/napoleon/__init__.py",
+     "sphinx/util/inspect.py",
+     "sphinx/themes/basic/static/jquery-3.5.1.js",
+     "sphinx/ext/autodoc/__init__.py",
+     "sphinx/util/typing.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1965,
+      "ms": 55.012481999990996
+     },
+     "grep": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3971,
+      "ms": 51.55137000000104
+     },
+     "grep": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7366,
+      "ms": 48.91593699999794
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-7985",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1213,
+   "symbols": 8425,
+   "goldFiles": [
+    "sphinx/builders/linkcheck.py"
+   ],
+   "goldLines": 6,
+   "indexMs": 6600.384018000012,
+   "ms": {
+    "argos": 39.26165000000037,
+    "bm25": 906.0115579999983,
+    "grep": 1427.268974999999
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.2
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.029411764705882353
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.03571428571428571
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/cmd/quickstart.py",
+     "sphinx/addnodes.py",
+     "sphinx/environment/__init__.py",
+     "sphinx/application.py",
+     "sphinx/builders/linkcheck.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/config.yml",
+     "doc/man/sphinx-build.rst",
+     ".github/ISSUE_TEMPLATE/bug_report.md",
+     "tests/roots/test-root/Makefile",
+     "sphinx/locale/te/LC_MESSAGES/sphinx.po"
+    ],
+    "grep": [
+     "CHANGES",
+     "sphinx/util/inspect.py",
+     "LICENSE",
+     "sphinx/ext/autodoc/importer.py",
+     "sphinx/themes/basic/static/jquery-3.5.1.js"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 1991,
+      "ms": 58.924789999990026
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 3973,
+      "ms": 53.552032000006875
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 7178,
+      "ms": 50.454553000003216
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-8035",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1218,
+   "symbols": 8462,
+   "goldFiles": [
+    "sphinx/ext/autodoc/__init__.py"
+   ],
+   "goldLines": 19,
+   "indexMs": 6591.58484299999,
+   "ms": {
+    "argos": 21.392454000000726,
+    "bm25": 896.4844280000107,
+    "grep": 612.2884860000049
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.047619047619047616
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.125
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/ext/autodoc/__init__.py",
+     "sphinx/util/inspect.py",
+     "sphinx/themes/basic/static/jquery-3.5.1.js",
+     "sphinx/ext/napoleon/__init__.py",
+     "sphinx/locale/__init__.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/feature_request.md",
+     "doc/internals/contributing.rst",
+     "doc/usage/extensions/napoleon.rst",
+     "sphinx/ext/napoleon/__init__.py",
+     "doc/development/tutorials/recipe.rst"
+    ],
+    "grep": [
+     "CHANGES",
+     "sphinx/themes/basic/static/jquery-3.5.1.js",
+     "doc/usage/configuration.rst",
+     "doc/usage/extensions/autodoc.rst",
+     "doc/internals/contributing.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.21052631578947367,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1964,
+      "ms": 39.674012999996194
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.42105263157894735,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3971,
+      "ms": 31.411596000005375
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.5789473684210527,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7152,
+      "ms": 32.87848699999449
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-8056",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1218,
+   "symbols": 8482,
+   "goldFiles": [
+    "sphinx/ext/napoleon/docstring.py"
+   ],
+   "goldLines": 10,
+   "indexMs": 6770.582294000007,
+   "ms": {
+    "argos": 37.496610000001965,
+    "bm25": 907.4584409999952,
+    "grep": 1164.7333789999975
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.25
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.007633587786259542
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.027777777777777776
+    }
+   },
+   "top": {
+    "argos": [
+     "sphinx/util/logging.py",
+     "doc/development/tutorials/examples/todo.py",
+     "doc/conf.py",
+     "sphinx/ext/napoleon/docstring.py",
+     "sphinx/ext/autodoc/__init__.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bug_report.md",
+     "doc/usage/extensions/napoleon.rst",
+     "doc/usage/extensions/index.rst",
+     "doc/usage/extensions/viewcode.rst",
+     "doc/usage/extensions/example_google.py"
+    ],
+    "grep": [
+     "sphinx/themes/basic/static/jquery-3.5.1.js",
+     "CHANGES",
+     "EXAMPLES",
+     "doc/usage/builders/index.rst",
+     "doc/usage/restructuredtext/directives.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1939,
+      "ms": 61.59278399999312
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3945,
+      "ms": 56.81647600000724
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7118,
+      "ms": 54.42649299999175
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "sphinx-doc__sphinx-8120",
+   "repo": "sphinx-doc/sphinx",
+   "files": 1223,
+   "symbols": 8527,
+   "goldFiles": [
+    "sphinx/application.py",
+    "sphinx/locale/__init__.py"
+   ],
+   "goldLines": 6,
+   "indexMs": 6811.138421000011,
+   "ms": {
+    "argos": 46.489065000001574,
+    "bm25": 910.7850200000103,
+    "grep": 1431.735612000004
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.16666666666666666
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 0,
+     "mrr": 0.2
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.01818181818181818
+    }
+   },
+   "top": {
+    "argos": [
+     "doc/conf.py",
+     "sphinx/locale/da/LC_MESSAGES/sphinx.po",
+     "doc/_templates/index.html",
+     "sphinx/util/i18n.py",
+     "sphinx/addnodes.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bug_report.md",
+     "doc/internals/contributing.rst",
+     "doc/usage/advanced/intl.rst",
+     "doc/usage/installation.rst",
+     "sphinx/locale/__init__.py"
+    ],
+    "grep": [
+     "sphinx/themes/basic/static/jquery-3.5.1.js",
+     "doc/internals/contributing.rst",
+     "LICENSE",
+     "CHANGES",
+     "sphinx/texinputs/sphinx.sty"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.3333333333333333,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 1964,
+      "ms": 68.32296700000006
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.6666666666666666,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3943,
+      "ms": 63.2064309999987
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.6666666666666666,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6975,
+      "ms": 59.083348000000115
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-14365",
+   "repo": "astropy/astropy",
+   "files": 1739,
+   "symbols": 22492,
+   "goldFiles": [
+    "astropy/io/ascii/qdp.py"
+   ],
+   "goldLines": 4,
+   "indexMs": 13374.955082999993,
+   "ms": {
+    "argos": 94.14992900000652,
+    "bm25": 1688.7372479999904,
+    "grep": 1358.8434249999991
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "grep": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/io/ascii/qdp.py",
+     "astropy/table/table.py",
+     "astropy/io/ascii/cds.py",
+     "astropy/io/ascii/core.py",
+     "astropy/io/ascii/basic.py"
+    ],
+    "bm25": [
+     "astropy/io/ascii/qdp.py",
+     "docs/config/index.rst",
+     "astropy/io/ascii/tests/test_qdp.py",
+     "astropy/io/ascii/cds.py",
+     "docs/io/fits/usage/verification.rst"
+    ],
+    "grep": [
+     "astropy/io/ascii/qdp.py",
+     "astropy/io/ascii/tests/test_qdp.py",
+     "CHANGES.rst",
+     "cextern/wcslib/configure",
+     "docs/development/testguide.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1966,
+      "ms": 101.62219399999594
+     },
+     "grep": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3958,
+      "ms": 94.88301400000637
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6952,
+      "ms": 94.93352899998717
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-14369",
+   "repo": "astropy/astropy",
+   "files": 1701,
+   "symbols": 22304,
+   "goldFiles": [
+    "astropy/units/format/cds.py",
+    "astropy/units/format/cds_parsetab.py"
+   ],
+   "goldLines": 39,
+   "indexMs": 12703.80879200001,
+   "ms": {
+    "argos": 82.16666300001089,
+    "bm25": 1682.3976470000052,
+    "grep": 1389.7303369999863
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.14285714285714285
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.14285714285714285
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.07142857142857142
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/io/ascii/cds.py",
+     "astropy/table/table.py",
+     "astropy/io/ascii/mrt.py",
+     "astropy/io/ascii/ui.py",
+     "astropy/io/fits/column.py"
+    ],
+    "bm25": [
+     "docs/io/ascii/write.rst",
+     "docs/io/ascii/extension_classes.rst",
+     "docs/io/ascii/index.rst",
+     "astropy/io/ascii/cds.py",
+     "astropy/io/ascii/mrt.py"
+    ],
+    "grep": [
+     "CHANGES.rst",
+     "astropy/io/ascii/tests/data/cds/glob/lmxbrefs.dat",
+     "cextern/wcslib/configure",
+     "cextern/cfitsio/docs/changes.txt",
+     "astropy/io/ascii/tests/data/cds/glob/ReadMe"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 1984,
+      "ms": 106.98353900000802
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 3812,
+      "ms": 107.88016199998674
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 0,
+      "tokens": 7160,
+      "ms": 106.54228199998033
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-14508",
+   "repo": "astropy/astropy",
+   "files": 1721,
+   "symbols": 22403,
+   "goldFiles": [
+    "astropy/io/fits/card.py"
+   ],
+   "goldLines": 25,
+   "indexMs": 12599.668214000005,
+   "ms": {
+    "argos": 123.59506600000896,
+    "bm25": 1763.1316030000162,
+    "grep": 1939.8243099999963
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "grep": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/io/fits/card.py",
+     "astropy/io/fits/header.py",
+     "astropy/io/fits/tests/test_table.py",
+     "astropy/io/fits/verify.py",
+     "astropy/io/fits/tests/test_header.py"
+    ],
+    "bm25": [
+     "astropy/io/fits/card.py",
+     "docs/io/fits/usage/headers.rst",
+     "astropy/io/fits/tests/test_hdulist.py",
+     "astropy/io/fits/tests/test_header.py",
+     "docs/io/fits/usage/verification.rst"
+    ],
+    "grep": [
+     "astropy/io/fits/card.py",
+     "astropy/io/fits/tests/test_header.py",
+     "CHANGES.rst",
+     "cextern/cfitsio/docs/changes.txt",
+     "docs/io/fits/usage/verification.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.52,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1976,
+      "ms": 134.64485199999763
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3934,
+      "ms": 151.39506800001254
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7067,
+      "ms": 149.775009999983
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-14539",
+   "repo": "astropy/astropy",
+   "files": 1726,
+   "symbols": 22404,
+   "goldFiles": [
+    "astropy/io/fits/diff.py"
+   ],
+   "goldLines": 2,
+   "indexMs": 12893.334858999995,
+   "ms": {
+    "argos": 85.2375330000068,
+    "bm25": 1686.9071550000226,
+    "grep": 1391.7660850000102
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.25
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.1
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/io/fits/diff.py",
+     "astropy/io/fits/hdu/table.py",
+     "astropy/io/fits/column.py",
+     "astropy/table/column.py",
+     "astropy/io/fits/hdu/base.py"
+    ],
+    "bm25": [
+     "astropy/io/fits/tests/test_fitsdiff.py",
+     "astropy/io/fits/tests/test_diff.py",
+     "astropy/io/fits/scripts/fitsdiff.py",
+     "astropy/io/fits/diff.py",
+     ".github/ISSUE_TEMPLATE/bug_report.yaml"
+    ],
+    "grep": [
+     "CHANGES.rst",
+     "astropy/io/fits/tests/test_diff.py",
+     "astropy/io/fits/tests/test_table.py",
+     "docs/io/fits/appendix/history.rst",
+     "astropy/io/fits/convenience.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1989,
+      "ms": 110.02319100001478
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3919,
+      "ms": 129.61659099999815
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7236,
+      "ms": 130.40065200001118
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-14598",
+   "repo": "astropy/astropy",
+   "files": 1745,
+   "symbols": 22507,
+   "goldFiles": [
+    "astropy/io/fits/card.py"
+   ],
+   "goldLines": 4,
+   "indexMs": 12716.992869999987,
+   "ms": {
+    "argos": 73.31605199998012,
+    "bm25": 1706.2934469999745,
+    "grep": 1100.0974169999827
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.2
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/io/fits/card.py",
+     "astropy/io/fits/header.py",
+     "astropy/io/fits/hdu/base.py",
+     "astropy/io/fits/hdu/hdulist.py",
+     "astropy/io/votable/tree.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bug_report.yaml",
+     "astropy/io/fits/card.py",
+     "astropy/wcs/setup_package.py",
+     "astropy/io/fits/tests/test_hdulist.py",
+     "docs/io/fits/appendix/header_transition.rst"
+    ],
+    "grep": [
+     "astropy/io/fits/tests/test_header.py",
+     "CHANGES.rst",
+     "docs/io/fits/appendix/history.rst",
+     "astropy/io/fits/header.py",
+     "astropy/io/fits/card.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1982,
+      "ms": 86.34823600001982
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3917,
+      "ms": 96.72070099998382
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7066,
+      "ms": 95.73174600000493
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0.5,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-14995",
+   "repo": "astropy/astropy",
+   "files": 1646,
+   "symbols": 22136,
+   "goldFiles": [
+    "astropy/nddata/mixins/ndarithmetic.py"
+   ],
+   "goldLines": 4,
+   "indexMs": 12629.813766000007,
+   "ms": {
+    "argos": 78.91900199998054,
+    "bm25": 1754.8393599999836,
+    "grep": 1335.0676110000059
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "grep": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/nddata/mixins/ndarithmetic.py",
+     "astropy/nddata/nduncertainty.py",
+     "astropy/nddata/nddata_withmixins.py",
+     "astropy/io/fits/column.py",
+     "astropy/io/votable/tree.py"
+    ],
+    "bm25": [
+     "astropy/nddata/mixins/ndarithmetic.py",
+     "docs/nddata/subclassing.rst",
+     "astropy/nddata/nduncertainty.py",
+     "astropy/nddata/compat.py",
+     ".github/ISSUE_TEMPLATE/bug_report.yaml"
+    ],
+    "grep": [
+     "astropy/nddata/mixins/ndarithmetic.py",
+     "docs/nddata/mixins/ndarithmetic.rst",
+     "docs/nddata/subclassing.rst",
+     "CHANGES.rst",
+     "docs/install.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1974,
+      "ms": 117.40675899997586
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3953,
+      "ms": 116.90098100001342
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6964,
+      "ms": 117.59075499998289
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-7166",
+   "repo": "astropy/astropy",
+   "files": 1693,
+   "symbols": 17522,
+   "goldFiles": [
+    "astropy/utils/misc.py"
+   ],
+   "goldLines": 8,
+   "indexMs": 13752.200339000003,
+   "ms": {
+    "argos": 11.134393999993335,
+    "bm25": 1800.4730109999946,
+    "grep": 202.5725580000144
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/utils/misc.py",
+     "astropy/extern/js/jquery-3.1.1.js",
+     "astropy/utils/decorators.py",
+     "astropy/coordinates/representation.py",
+     "astropy/io/votable/tree.py"
+    ],
+    "bm25": [
+     "astropy/utils/decorators.py",
+     "astropy/utils/misc.py",
+     "astropy/visualization/stretch.py",
+     "astropy/config/configuration.py",
+     "astropy/constants/constant.py"
+    ],
+    "grep": [
+     "CHANGES.rst",
+     "astropy/utils/misc.py",
+     "astropy/extern/js/jquery.dataTables.js",
+     "astropy/utils/decorators.py",
+     "astropy/coordinates/representation.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1966,
+      "ms": 36.64856800000416
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3954,
+      "ms": 33.997675999999046
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7040,
+      "ms": 29.849035999999614
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-7336",
+   "repo": "astropy/astropy",
+   "files": 1714,
+   "symbols": 17676,
+   "goldFiles": [
+    "astropy/units/decorators.py"
+   ],
+   "goldLines": 2,
+   "indexMs": 14448.284061999992,
+   "ms": {
+    "argos": 97.39668899998651,
+    "bm25": 1813.3597520000185,
+    "grep": 1675.416262999992
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    },
+    "grep": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/units/decorators.py",
+     "astropy/utils/decorators.py",
+     "astropy/units/quantity.py",
+     "astropy/_erfa/erfa_generator.py",
+     "ah_bootstrap.py"
+    ],
+    "bm25": [
+     "astropy/nddata/decorators.py",
+     "astropy/units/decorators.py",
+     "astropy/utils/decorators.py",
+     "astropy/utils/tests/test_decorators.py",
+     "ah_bootstrap.py"
+    ],
+    "grep": [
+     "astropy/units/decorators.py",
+     "CHANGES.rst",
+     "cextern/expat/conftools/ltmain.sh",
+     "astropy/utils/decorators.py",
+     "astropy/io/votable/data/VOTable.v1.3.xsd"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1983,
+      "ms": 125.41587200001231
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3943,
+      "ms": 119.97633899998618
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7537,
+      "ms": 119.20908999998937
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-7606",
+   "repo": "astropy/astropy",
+   "files": 1740,
+   "symbols": 17885,
+   "goldFiles": [
+    "astropy/units/core.py"
+   ],
+   "goldLines": 5,
+   "indexMs": 14635.272781000007,
+   "ms": {
+    "argos": 54.42584199999692,
+    "bm25": 1834.8976079999993,
+    "grep": 822.3960369999986
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.14285714285714285
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/units/core.py",
+     "astropy/coordinates/transformations.py",
+     "astropy/io/ascii/core.py",
+     "astropy/config/configuration.py",
+     "astropy/io/misc/asdf/tags/unit/unit.py"
+    ],
+    "bm25": [
+     "astropy/units/tests/test_units.py",
+     "astropy/io/ascii/cds.py",
+     "docs/units/format.rst",
+     "astropy/io/misc/asdf/tags/unit/unit.py",
+     "astropy/modeling/parameters.py"
+    ],
+    "grep": [
+     "CHANGES.rst",
+     "astropy/units/core.py",
+     "astropy/units/tests/test_units.py",
+     "docs/units/format.rst",
+     "astropy/utils/console.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.8,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1961,
+      "ms": 75.4846200000029
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.8,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3930,
+      "ms": 71.3352779999841
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6986,
+      "ms": 67.9340680000023
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "astropy__astropy-7671",
+   "repo": "astropy/astropy",
+   "files": 1735,
+   "symbols": 17814,
+   "goldFiles": [
+    "astropy/utils/introspection.py"
+   ],
+   "goldLines": 4,
+   "indexMs": 14547.170305000036,
+   "ms": {
+    "argos": 65.51424899999984,
+    "bm25": 1866.8601469999994,
+    "grep": 1310.5135670000454
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "grep": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    }
+   },
+   "top": {
+    "argos": [
+     "astropy/utils/introspection.py",
+     "astropy/table/table.py",
+     "astropy/table/bst.py",
+     "astropy/io/votable/tree.py",
+     "astropy/time/core.py"
+    ],
+    "bm25": [
+     "astropy/utils/introspection.py",
+     "astropy/utils/tests/test_introspection.py",
+     "docs/known_issues.rst",
+     "astropy/io/fits/util.py",
+     "docs/development/testguide.rst"
+    ],
+    "grep": [
+     "astropy/utils/introspection.py",
+     "CHANGES.rst",
+     "ah_bootstrap.py",
+     "docs/development/workflow/command_history_with_output.sh",
+     "docs/development/testguide.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1974,
+      "ms": 101.32828199997311
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3968,
+      "ms": 96.43826099997386
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.5,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7159,
+      "ms": 90.9395970000187
+     },
+     "grep": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-4687",
+   "repo": "pydata/xarray",
+   "files": 273,
+   "symbols": 6545,
+   "goldFiles": [
+    "xarray/core/computation.py"
+   ],
+   "goldLines": 8,
+   "indexMs": 3112.2597750000423,
+   "ms": {
+    "argos": 51.57222999999067,
+    "bm25": 354.5050639999681,
+    "grep": 2131.096803000022
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.25
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.02127659574468085
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/dataarray.py",
+     "xarray/core/dataset.py",
+     "xarray/core/variable.py",
+     "xarray/core/computation.py",
+     "xarray/util/print_versions.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bugreport.yml",
+     "xarray/util/print_versions.py",
+     "doc/contributing.rst",
+     ".binder/environment.yml",
+     "ci/requirements/environment.yml"
+    ],
+    "grep": [
+     "doc/contributing.rst",
+     "xarray/util/print_versions.py",
+     "doc/Makefile",
+     "doc/user-guide/time-series.rst",
+     "CODE_OF_CONDUCT.md"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.75,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1973,
+      "ms": 83.05618100002175
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.75,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3879,
+      "ms": 79.6950979999965
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6992,
+      "ms": 78.67034599999897
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-4695",
+   "repo": "pydata/xarray",
+   "files": 246,
+   "symbols": 5247,
+   "goldFiles": [
+    "xarray/core/dataarray.py"
+   ],
+   "goldLines": 2,
+   "indexMs": 2539.765667999978,
+   "ms": {
+    "argos": 29.5757829999784,
+    "bm25": 290.6851730000344,
+    "grep": 1359.301483999996
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.0625
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.16666666666666666
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/dataarray.py",
+     "xarray/core/dataset.py",
+     "xarray/util/print_versions.py",
+     "xarray/backends/api.py",
+     "xarray/core/variable.py"
+    ],
+    "bm25": [
+     "xarray/util/print_versions.py",
+     "ci/requirements/py36.yml",
+     "ci/requirements/py37.yml",
+     "ci/requirements/py38.yml",
+     "ci/requirements/py37-windows.yml"
+    ],
+    "grep": [
+     "xarray/util/print_versions.py",
+     "doc/whats-new.rst",
+     "doc/contributing.rst",
+     "doc/installing.rst",
+     "doc/Makefile"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1946,
+      "ms": 59.151355000038166
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3904,
+      "ms": 54.21895399998175
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7107,
+      "ms": 50.52306199999293
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-4966",
+   "repo": "pydata/xarray",
+   "files": 250,
+   "symbols": 5388,
+   "goldFiles": [
+    "xarray/coding/variables.py"
+   ],
+   "goldLines": 2,
+   "indexMs": 2616.0130190000054,
+   "ms": {
+    "argos": 29.249491000024136,
+    "bm25": 296.05562500003725,
+    "grep": 1436.8919929999975
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.2
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/coding/variables.py",
+     "xarray/conventions.py",
+     "xarray/core/dataset.py",
+     "xarray/backends/api.py",
+     "xarray/core/coordinates.py"
+    ],
+    "bm25": [
+     "xarray/coding/variables.py",
+     "doc/installing.rst",
+     "doc/io.rst",
+     "xarray/conventions.py",
+     "setup.cfg"
+    ],
+    "grep": [
+     "xarray/tests/test_backends.py",
+     "doc/whats-new.rst",
+     "xarray/tests/test_units.py",
+     "xarray/conventions.py",
+     "xarray/coding/variables.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1968,
+      "ms": 50.14830900001107
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3952,
+      "ms": 47.32655599998543
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7011,
+      "ms": 44.811658999999054
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 1,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-6461",
+   "repo": "pydata/xarray",
+   "files": 273,
+   "symbols": 6792,
+   "goldFiles": [
+    "xarray/core/computation.py"
+   ],
+   "goldLines": 3,
+   "indexMs": 3421.236376999994,
+   "ms": {
+    "argos": 22.3996530000004,
+    "bm25": 456.9301040000282,
+    "grep": 848.7024669999955
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.3333333333333333
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.3333333333333333
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/computation.py",
+     "xarray/core/common.py",
+     "xarray/core/dataarray.py",
+     "xarray/core/variable.py",
+     "xarray/core/dataset.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bugreport.yml",
+     "xarray/core/ops.py",
+     "xarray/core/computation.py",
+     "xarray/core/concat.py",
+     "xarray/core/common.py"
+    ],
+    "grep": [
+     "doc/whats-new.rst",
+     "doc/contributing.rst",
+     "xarray/core/computation.py",
+     "xarray/backends/api.py",
+     "xarray/core/common.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1991,
+      "ms": 52.53625699999975
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3801,
+      "ms": 52.329469999996945
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7196,
+      "ms": 56.431753999961074
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 1,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-6599",
+   "repo": "pydata/xarray",
+   "files": 274,
+   "symbols": 6809,
+   "goldFiles": [
+    "xarray/core/computation.py"
+   ],
+   "goldLines": 4,
+   "indexMs": 3195.756021999987,
+   "ms": {
+    "argos": 52.667443999962416,
+    "bm25": 368.30473699996946,
+    "grep": 1977.731419000018
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.038461538461538464
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/computation.py",
+     "xarray/core/dataarray.py",
+     "xarray/util/print_versions.py",
+     "xarray/core/dataset.py",
+     "xarray/backends/api.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bugreport.yml",
+     "xarray/util/print_versions.py",
+     ".binder/environment.yml",
+     "ci/requirements/environment.yml",
+     "ci/requirements/environment-windows.yml"
+    ],
+    "grep": [
+     "xarray/util/print_versions.py",
+     "doc/whats-new.rst",
+     "doc/Makefile",
+     "CODE_OF_CONDUCT.md",
+     "doc/user-guide/time-series.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1955,
+      "ms": 85.57869300001767
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3833,
+      "ms": 81.70042899996042
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7007,
+      "ms": 80.5783540000557
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-6721",
+   "repo": "pydata/xarray",
+   "files": 279,
+   "symbols": 6943,
+   "goldFiles": [
+    "xarray/core/common.py"
+   ],
+   "goldLines": 2,
+   "indexMs": 3289.88504199998,
+   "ms": {
+    "argos": 105.97965699998895,
+    "bm25": 386.7250969999586,
+    "grep": 3881.8068480000366
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.16666666666666666
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.03125
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/indexing.py",
+     "xarray/core/dataset.py",
+     "xarray/backends/zarr.py",
+     "xarray/core/variable.py",
+     "xarray/backends/api.py"
+    ],
+    "bm25": [
+     "xarray/util/print_versions.py",
+     "xarray/backends/netCDF4_.py",
+     "xarray/backends/api.py",
+     "xarray/backends/zarr.py",
+     "xarray/core/indexing.py"
+    ],
+    "grep": [
+     "xarray/util/print_versions.py",
+     "xarray/tests/test_backends.py",
+     "xarray/core/variable.py",
+     "xarray/core/indexing.py",
+     "xarray/backends/zarr.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1936,
+      "ms": 138.49328900000546
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3970,
+      "ms": 132.28523599996697
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 1,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 7064,
+      "ms": 130.56970900000306
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-6744",
+   "repo": "pydata/xarray",
+   "files": 281,
+   "symbols": 6967,
+   "goldFiles": [
+    "xarray/core/rolling.py"
+   ],
+   "goldLines": 10,
+   "indexMs": 3401.101461000042,
+   "ms": {
+    "argos": 28.68307799997274,
+    "bm25": 376.64970900001936,
+    "grep": 1036.1335660000332
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 0.5
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.1
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 1,
+     "mrr": 0.1111111111111111
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/dataarray.py",
+     "xarray/core/rolling.py",
+     "xarray/core/_reductions.py",
+     "xarray/core/dataset.py",
+     "xarray/core/variable.py"
+    ],
+    "bm25": [
+     "doc/user-guide/computation.rst",
+     "doc/user-guide/dask.rst",
+     "xarray/core/common.py",
+     "doc/user-guide/indexing.rst",
+     "doc/user-guide/plotting.rst"
+    ],
+    "grep": [
+     "xarray/tests/test_dataarray.py",
+     "doc/whats-new.rst",
+     "xarray/tests/test_dataset.py",
+     "xarray/core/dataarray.py",
+     "doc/api.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1962,
+      "ms": 56.22393400000874
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3784,
+      "ms": 53.17695900000399
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6959,
+      "ms": 50.663244999945164
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-6938",
+   "repo": "pydata/xarray",
+   "files": 288,
+   "symbols": 7018,
+   "goldFiles": [
+    "xarray/core/dataset.py",
+    "xarray/core/variable.py"
+   ],
+   "goldLines": 26,
+   "indexMs": 3334.417456999945,
+   "ms": {
+    "argos": 61.14093599998159,
+    "bm25": 382.43191399995703,
+    "grep": 2212.2898300000234
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.047619047619047616
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/dataset.py",
+     "xarray/core/dataarray.py",
+     "xarray/core/variable.py",
+     "xarray/backends/zarr.py",
+     "xarray/backends/h5netcdf_.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bugreport.yml",
+     "xarray/util/print_versions.py",
+     "ci/requirements/environment-windows.yml",
+     "ci/requirements/environment.yml",
+     ".binder/environment.yml"
+    ],
+    "grep": [
+     "xarray/util/print_versions.py",
+     "licenses/PYTHON_LICENSE",
+     "doc/user-guide/time-series.rst",
+     "doc/gallery.rst",
+     "xarray/core/utils.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 1974,
+      "ms": 90.84474000002956
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.11538461538461539,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3825,
+      "ms": 84.97756500000833
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.07692307692307693,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6977,
+      "ms": 83.63296300004004
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-6992",
+   "repo": "pydata/xarray",
+   "files": 287,
+   "symbols": 7035,
+   "goldFiles": [
+    "xarray/core/dataset.py",
+    "xarray/core/indexes.py"
+   ],
+   "goldLines": 59,
+   "indexMs": 3308.1056569999782,
+   "ms": {
+    "argos": 36.771529000019655,
+    "bm25": 383.65999800001737,
+    "grep": 1306.0693109999993
+   },
+   "rank": {
+    "argos": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 1,
+     "mrr": 1
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.03333333333333333
+    },
+    "grep": {
+     "acc1": 1,
+     "acc5": 1,
+     "recall10": 0,
+     "mrr": 1
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/dataset.py",
+     "xarray/core/dataarray.py",
+     "xarray/core/utils.py",
+     "xarray/core/variable.py",
+     "xarray/core/coordinates.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bugreport.yml",
+     "doc/conf.py",
+     "doc/contributing.rst",
+     "design_notes/flexible_indexes_notes.md",
+     "doc/roadmap.rst"
+    ],
+    "grep": [
+     "xarray/core/dataset.py",
+     "doc/whats-new.rst",
+     "doc/conf.py",
+     "README.md",
+     "xarray/tests/test_backends.py"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0.05084745762711865,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 1986,
+      "ms": 67.75511299999198
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0.1694915254237288,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 3642,
+      "ms": 64.05531300004805
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0.3050847457627119,
+      "fileInSpans": 1,
+      "fileInContext": 1,
+      "tokens": 6851,
+      "ms": 51.461000000010245
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  },
+  {
+   "id": "pydata__xarray-7229",
+   "repo": "pydata/xarray",
+   "files": 288,
+   "symbols": 7291,
+   "goldFiles": [
+    "xarray/core/computation.py"
+   ],
+   "goldLines": 10,
+   "indexMs": 3665.153239999956,
+   "ms": {
+    "argos": 66.60394399997313,
+    "bm25": 403.602761999995,
+    "grep": 2395.077758999949
+   },
+   "rank": {
+    "argos": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.06666666666666667
+    },
+    "bm25": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0.02857142857142857
+    },
+    "grep": {
+     "acc1": 0,
+     "acc5": 0,
+     "recall10": 0,
+     "mrr": 0
+    }
+   },
+   "top": {
+    "argos": [
+     "xarray/core/dataset.py",
+     "xarray/core/variable.py",
+     "xarray/core/dataarray.py",
+     "xarray/tutorial.py",
+     "xarray/backends/zarr.py"
+    ],
+    "bm25": [
+     ".github/ISSUE_TEMPLATE/bugreport.yml",
+     "xarray/util/print_versions.py",
+     ".binder/environment.yml",
+     "ci/requirements/environment-windows.yml",
+     "doc/getting-started-guide/installing.rst"
+    ],
+    "grep": [
+     "xarray/util/print_versions.py",
+     "xarray/tests/test_units.py",
+     "xarray/tutorial.py",
+     "xarray/tests/test_backends.py",
+     "doc/user-guide/time-series.rst"
+    ]
+   },
+   "budget": {
+    "2000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 1958,
+      "ms": 93.20150999998441
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 2000
+     }
+    },
+    "4000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 3885,
+      "ms": 87.92792899999768
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 4000
+     }
+    },
+    "8000": {
+     "argos": {
+      "coverage": 0,
+      "fileInSpans": 0,
+      "fileInContext": 1,
+      "tokens": 6714,
+      "ms": 83.78368600003887
+     },
+     "grep": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     },
+     "bm25": {
+      "coverage": 0,
+      "fileInContext": 0,
+      "tokens": 8000
+     }
+    }
+   }
+  }
+ ]
+}

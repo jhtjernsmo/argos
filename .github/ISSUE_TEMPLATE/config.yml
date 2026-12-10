@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://jhtjernsmo.github.io/argos/docs/
+    about: Setup, hooks, MCP tools, CLI and configuration

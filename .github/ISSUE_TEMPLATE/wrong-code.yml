@@ -1,0 +1,27 @@
+name: Brief pointed at the wrong code
+description: The brief or the context tool missed the code a request was about
+labels: [ranking]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: The request
+      description: What you asked the agent (or passed to `argos context`).
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What Argos gave
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: The files or functions it should have found
+    validations:
+      required: true
+  - type: input
+    id: lang
+    attributes:
+      label: Language and rough repository size
+      placeholder: TypeScript, about 800 files

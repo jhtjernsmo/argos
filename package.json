@@ -1,0 +1,49 @@
+{
+  "name": "argos-map",
+  "version": "0.1.0",
+  "description": "A local code index for AI coding agents: hooks and an MCP server that hand Claude Code the relevant code, outlines of long files and squeezed test output, plus a live 3D map. No model, no network.",
+  "keywords": [
+    "claude-code",
+    "mcp",
+    "code-index",
+    "ai-agent",
+    "tokens",
+    "hooks",
+    "codebase",
+    "tree-sitter",
+    "visualization"
+  ],
+  "homepage": "https://github.com/jhtjernsmo/argos#readme",
+  "bugs": {
+    "url": "https://github.com/jhtjernsmo/argos/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jhtjernsmo/argos.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "argos-map": "bin/argos.mjs",
+    "argos": "bin/argos.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "grammars",
+    "web",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node bin/argos.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@vscode/tree-sitter-wasm": "^0.3.1",
+    "three": "^0.187.0"
+  }
+}

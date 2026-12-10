@@ -1,0 +1,960 @@
+{
+  "model": "sonnet",
+  "split": "holdout",
+  "results": [
+    {
+      "id": "astropy__astropy-14365",
+      "repo": "astropy/astropy",
+      "gold": [
+        "astropy/io/ascii/qdp.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 8,
+          "costUsd": 0.0494129,
+          "inputTokens": 52668,
+          "outputTokens": 836,
+          "finalContext": 18857,
+          "toolResultTokens": 1378,
+          "toolTokens": {
+            "Grep": 693,
+            "Read": 685
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 2
+          },
+          "files": [
+            "astropy/io/ascii/qdp.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 7,
+          "costUsd": 0.0412357,
+          "inputTokens": 54146,
+          "outputTokens": 842,
+          "finalContext": 19781,
+          "toolResultTokens": 1619,
+          "toolTokens": {
+            "Grep": 704,
+            "Read": 915
+          },
+          "calls": {
+            "Grep": 2,
+            "Read": 1
+          },
+          "files": [
+            "astropy/io/ascii/qdp.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 7,
+          "costUsd": 0.050596300000000004,
+          "inputTokens": 53770,
+          "outputTokens": 870,
+          "finalContext": 19054,
+          "toolResultTokens": 1144,
+          "toolTokens": {
+            "Grep": 717,
+            "Read": 427
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 2
+          },
+          "files": [
+            "astropy/io/ascii/qdp.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    },
+    {
+      "id": "astropy__astropy-14369",
+      "repo": "astropy/astropy",
+      "gold": [
+        "astropy/units/format/cds.py",
+        "astropy/units/format/cds_parsetab.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 3,
+          "costUsd": 0.0314375,
+          "inputTokens": 34405,
+          "outputTokens": 363,
+          "finalContext": 17777,
+          "toolResultTokens": 564,
+          "toolTokens": {
+            "Grep": 564
+          },
+          "calls": {
+            "Grep": 2
+          },
+          "files": [
+            "astropy/units/format/cds.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 0
+        },
+        "argos": {
+          "isError": false,
+          "turns": 5,
+          "seconds": 9,
+          "costUsd": 0.0353858,
+          "inputTokens": 53481,
+          "outputTokens": 851,
+          "finalContext": 18646,
+          "toolResultTokens": 717,
+          "toolTokens": {
+            "Grep": 400,
+            "Read": 317
+          },
+          "calls": {
+            "Grep": 3,
+            "Read": 1
+          },
+          "files": [
+            "astropy/units/format/cds.py",
+            "astropy/units/format/cds_parsetab.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 6,
+          "costUsd": 0.0399694,
+          "inputTokens": 53232,
+          "outputTokens": 760,
+          "finalContext": 18520,
+          "toolResultTokens": 712,
+          "toolTokens": {
+            "Grep": 159,
+            "Read": 553
+          },
+          "calls": {
+            "Grep": 2,
+            "Read": 1
+          },
+          "files": [
+            "astropy/units/format/cds.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 0
+        }
+      }
+    },
+    {
+      "id": "astropy__astropy-14508",
+      "repo": "astropy/astropy",
+      "gold": [
+        "astropy/io/fits/card.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 4,
+          "costUsd": 0.030175800000000003,
+          "inputTokens": 34092,
+          "outputTokens": 410,
+          "finalContext": 17341,
+          "toolResultTokens": 290,
+          "toolTokens": {
+            "Grep": 290
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "astropy/io/fits/card.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 4,
+          "costUsd": 0.024979,
+          "inputTokens": 34835,
+          "outputTokens": 409,
+          "finalContext": 17713,
+          "toolResultTokens": 290,
+          "toolTokens": {
+            "Grep": 290
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "astropy/io/fits/card.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 4,
+          "costUsd": 0.0316066,
+          "inputTokens": 34958,
+          "outputTokens": 397,
+          "finalContext": 17776,
+          "toolResultTokens": 290,
+          "toolTokens": {
+            "Grep": 290
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "astropy/io/fits/card.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    },
+    {
+      "id": "pydata__xarray-4687",
+      "repo": "pydata/xarray",
+      "gold": [
+        "xarray/core/computation.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 8,
+          "costUsd": 0.0549216,
+          "inputTokens": 74406,
+          "outputTokens": 799,
+          "finalContext": 19806,
+          "toolResultTokens": 1070,
+          "toolTokens": {
+            "Grep": 74,
+            "Read": 996
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 2
+          },
+          "files": [
+            "xarray/core/computation.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 9,
+          "costUsd": 0.040902400000000005,
+          "inputTokens": 77096,
+          "outputTokens": 750,
+          "finalContext": 20580,
+          "toolResultTokens": 1297,
+          "toolTokens": {
+            "Grep": 301,
+            "Read": 996
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 2
+          },
+          "files": [
+            "xarray/core/computation.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 7,
+          "costUsd": 0.05643900000000001,
+          "inputTokens": 76154,
+          "outputTokens": 764,
+          "finalContext": 20249,
+          "toolResultTokens": 1070,
+          "toolTokens": {
+            "Grep": 74,
+            "Read": 996
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 2
+          },
+          "files": [
+            "xarray/core/computation.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    },
+    {
+      "id": "pydata__xarray-4695",
+      "repo": "pydata/xarray",
+      "gold": [
+        "xarray/core/dataarray.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 5,
+          "seconds": 10,
+          "costUsd": 0.0569643,
+          "inputTokens": 77328,
+          "outputTokens": 1210,
+          "finalContext": 21048,
+          "toolResultTokens": 1722,
+          "toolTokens": {
+            "Grep": 1722
+          },
+          "calls": {
+            "Grep": 4
+          },
+          "files": [
+            "xarray/core/dataarray.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 7,
+          "costUsd": 0.035312800000000005,
+          "inputTokens": 57068,
+          "outputTokens": 575,
+          "finalContext": 19985,
+          "toolResultTokens": 1135,
+          "toolTokens": {
+            "Grep": 1135
+          },
+          "calls": {
+            "Grep": 2
+          },
+          "files": [
+            "xarray/core/dataarray.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 6,
+          "costUsd": 0.0423207,
+          "inputTokens": 55201,
+          "outputTokens": 665,
+          "finalContext": 19316,
+          "toolResultTokens": 593,
+          "toolTokens": {
+            "Grep": 277,
+            "Read": 316
+          },
+          "calls": {
+            "Grep": 2,
+            "Read": 1
+          },
+          "files": [
+            "xarray/core/dataarray.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    },
+    {
+      "id": "pydata__xarray-4966",
+      "repo": "pydata/xarray",
+      "gold": [
+        "xarray/coding/variables.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 6,
+          "costUsd": 0.041326,
+          "inputTokens": 54254,
+          "outputTokens": 731,
+          "finalContext": 18859,
+          "toolResultTokens": 708,
+          "toolTokens": {
+            "Grep": 95,
+            "Read": 613
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "xarray/coding/variables.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 5,
+          "costUsd": 0.0312801,
+          "inputTokens": 55288,
+          "outputTokens": 569,
+          "finalContext": 19191,
+          "toolResultTokens": 708,
+          "toolTokens": {
+            "Grep": 95,
+            "Read": 613
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "xarray/coding/variables.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 6,
+          "costUsd": 0.041756100000000004,
+          "inputTokens": 55515,
+          "outputTokens": 621,
+          "finalContext": 19276,
+          "toolResultTokens": 708,
+          "toolTokens": {
+            "Grep": 95,
+            "Read": 613
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "xarray/coding/variables.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    },
+    {
+      "id": "pytest-dev__pytest-7205",
+      "repo": "pytest-dev/pytest",
+      "gold": [
+        "src/_pytest/setuponly.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 3,
+          "costUsd": 0.021165,
+          "inputTokens": 35415,
+          "outputTokens": 287,
+          "finalContext": 17847,
+          "toolResultTokens": 120,
+          "toolTokens": {
+            "Grep": 120
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "src/_pytest/setuponly.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 4,
+          "costUsd": 0.007383300000000001,
+          "inputTokens": 36157,
+          "outputTokens": 376,
+          "finalContext": 18218,
+          "toolResultTokens": 120,
+          "toolTokens": {
+            "Grep": 120
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "src/_pytest/setuponly.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 4,
+          "costUsd": 0.0409668,
+          "inputTokens": 36277,
+          "outputTokens": 385,
+          "finalContext": 18278,
+          "toolResultTokens": 120,
+          "toolTokens": {
+            "Grep": 120
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "src/_pytest/setuponly.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    },
+    {
+      "id": "pytest-dev__pytest-7236",
+      "repo": "pytest-dev/pytest",
+      "gold": [
+        "src/_pytest/unittest.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 6,
+          "costUsd": 0.037362900000000004,
+          "inputTokens": 51938,
+          "outputTokens": 703,
+          "finalContext": 17977,
+          "toolResultTokens": 698,
+          "toolTokens": {
+            "Grep": 165,
+            "Read": 533
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "src/_pytest/unittest.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 6,
+          "costUsd": 0.0310294,
+          "inputTokens": 52840,
+          "outputTokens": 678,
+          "finalContext": 18172,
+          "toolResultTokens": 574,
+          "toolTokens": {
+            "Grep": 134,
+            "Read": 440
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "src/_pytest/unittest.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 6,
+          "costUsd": 0.03836490000000001,
+          "inputTokens": 53135,
+          "outputTokens": 691,
+          "finalContext": 18291,
+          "toolResultTokens": 582,
+          "toolTokens": {
+            "Grep": 142,
+            "Read": 440
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "src/_pytest/unittest.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    },
+    {
+      "id": "pytest-dev__pytest-7324",
+      "repo": "pytest-dev/pytest",
+      "gold": [
+        "src/_pytest/mark/expression.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 4,
+          "costUsd": 0.0252768,
+          "inputTokens": 32115,
+          "outputTokens": 356,
+          "finalContext": 16277,
+          "toolResultTokens": 167,
+          "toolTokens": {
+            "Grep": 167
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "src/_pytest/mark/expression.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 7,
+          "costUsd": 0.0329572,
+          "inputTokens": 50862,
+          "outputTokens": 538,
+          "finalContext": 18100,
+          "toolResultTokens": 1015,
+          "toolTokens": {
+            "Grep": 101,
+            "Read": 914
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "src/_pytest/mark/expression.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 6,
+          "costUsd": 0.0280436,
+          "inputTokens": 32985,
+          "outputTokens": 475,
+          "finalContext": 16716,
+          "toolResultTokens": 167,
+          "toolTokens": {
+            "Grep": 167
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "src/_pytest/mark/expression.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    },
+    {
+      "id": "sphinx-doc__sphinx-7462",
+      "repo": "sphinx-doc/sphinx",
+      "gold": [
+        "sphinx/domains/python.py",
+        "sphinx/pycode/ast.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 7,
+          "costUsd": 0.043683400000000004,
+          "inputTokens": 50027,
+          "outputTokens": 791,
+          "finalContext": 17571,
+          "toolResultTokens": 655,
+          "toolTokens": {
+            "Grep": 40,
+            "Read": 615
+          },
+          "calls": {
+            "Grep": 2,
+            "Read": 1
+          },
+          "files": [
+            "sphinx/domains/python.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 0
+        },
+        "argos": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 3,
+          "costUsd": 0.026247100000000002,
+          "inputTokens": 34047,
+          "outputTokens": 360,
+          "finalContext": 17552,
+          "toolResultTokens": 614,
+          "toolTokens": {
+            "Grep": 614
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "sphinx/domains/python.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 0
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 2,
+          "seconds": 5,
+          "costUsd": 0.0386684,
+          "inputTokens": 34152,
+          "outputTokens": 442,
+          "finalContext": 17597,
+          "toolResultTokens": 634,
+          "toolTokens": {
+            "Grep": 634
+          },
+          "calls": {
+            "Grep": 1
+          },
+          "files": [
+            "sphinx/domains/python.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 0
+        }
+      }
+    },
+    {
+      "id": "sphinx-doc__sphinx-7590",
+      "repo": "sphinx-doc/sphinx",
+      "gold": [
+        "sphinx/domains/c.py",
+        "sphinx/domains/cpp.py",
+        "sphinx/util/cfamily.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 7,
+          "costUsd": 0.037932099999999996,
+          "inputTokens": 49958,
+          "outputTokens": 878,
+          "finalContext": 17727,
+          "toolResultTokens": 864,
+          "toolTokens": {
+            "Grep": 239,
+            "Read": 625
+          },
+          "calls": {
+            "Grep": 2,
+            "Read": 1
+          },
+          "files": [
+            "sphinx/domains/cpp.py",
+            "sphinx/util/cfamily.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 0
+        },
+        "argos": {
+          "isError": false,
+          "turns": 7,
+          "seconds": 10,
+          "costUsd": 0.050904,
+          "inputTokens": 71432,
+          "outputTokens": 1448,
+          "finalContext": 19898,
+          "toolResultTokens": 1804,
+          "toolTokens": {
+            "Grep": 294,
+            "Read": 1510
+          },
+          "calls": {
+            "Grep": 4,
+            "Read": 2
+          },
+          "files": [
+            "sphinx/domains/cpp.py",
+            "sphinx/util/cfamily.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 0
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 6,
+          "costUsd": 0.0377644,
+          "inputTokens": 52323,
+          "outputTokens": 556,
+          "finalContext": 18506,
+          "toolResultTokens": 1102,
+          "toolTokens": {
+            "Grep": 477,
+            "Read": 625
+          },
+          "calls": {
+            "Grep": 2,
+            "Read": 1
+          },
+          "files": [
+            "sphinx/domains/cpp.py",
+            "sphinx/util/cfamily.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 0
+        }
+      }
+    },
+    {
+      "id": "sphinx-doc__sphinx-7748",
+      "repo": "sphinx-doc/sphinx",
+      "gold": [
+        "sphinx/ext/autodoc/__init__.py"
+      ],
+      "arms": {
+        "base": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 8,
+          "costUsd": 0.036795,
+          "inputTokens": 50027,
+          "outputTokens": 670,
+          "finalContext": 17967,
+          "toolResultTokens": 1436,
+          "toolTokens": {
+            "Grep": 248,
+            "Read": 1188
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "sphinx/ext/autodoc/__init__.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos": {
+          "isError": false,
+          "turns": 4,
+          "seconds": 11,
+          "costUsd": 0.0452169,
+          "inputTokens": 70968,
+          "outputTokens": 1006,
+          "finalContext": 19469,
+          "toolResultTokens": 2051,
+          "toolTokens": {
+            "Grep": 836,
+            "Read": 1215
+          },
+          "calls": {
+            "Grep": 2,
+            "Read": 1
+          },
+          "files": [
+            "sphinx/ext/autodoc/__init__.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        },
+        "argos-hint": {
+          "isError": false,
+          "turns": 3,
+          "seconds": 6,
+          "costUsd": 0.0377377,
+          "inputTokens": 51184,
+          "outputTokens": 624,
+          "finalContext": 18354,
+          "toolResultTokens": 1406,
+          "toolTokens": {
+            "Grep": 191,
+            "Read": 1215
+          },
+          "calls": {
+            "Grep": 1,
+            "Read": 1
+          },
+          "files": [
+            "sphinx/ext/autodoc/__init__.py"
+          ],
+          "top1": 1,
+          "anyGold": 1,
+          "allGold": 1
+        }
+      }
+    }
+  ]
+}

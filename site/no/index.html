@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argos: lokal kodeindeks som kutter tokenbruken i Claude Code</title>
+<meta name="description" content="Argos er en lokal kodeindeks for Claude Code og andre AI-kodeagenter, nå under testing. Hooks og en MCP-server gir agenten de riktige funksjonene, oversikt over lange filer og bare feilende testoutput: 15 % færre tokens for å finne koden. Ingen modell, ingen konto, ingen nettverkstrafikk.">
+<link rel="canonical" href="https://jhtjernsmo.github.io/argos/no/">
+<link rel="alternate" hreflang="en" href="https://jhtjernsmo.github.io/argos/">
+<link rel="alternate" hreflang="nb" href="https://jhtjernsmo.github.io/argos/no/">
+<link rel="alternate" hreflang="x-default" href="https://jhtjernsmo.github.io/argos/">
+<meta name="author" content="jhtjernsmo">
+<meta name="keywords" content="Claude Code, kodeindeks, AI-kodeagent, spare tokens, redusere tokenbruk, MCP-server, Claude Code hooks, kodesøk, utviklerverktøy, KI-assistent for koding">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f1615">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Argos">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Argos: lokal kodeindeks som kutter tokenbruken i Claude Code">
+<meta property="og:description" content="Hooks og en MCP-server som gir Claude Code riktig kode, oversikt over lange filer og bare feilende testoutput. Lokalt, uten modell. Under testing.">
+<meta property="og:url" content="https://jhtjernsmo.github.io/argos/no/">
+<meta property="og:image" content="https://jhtjernsmo.github.io/argos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Argos: en lokal kodeindeks for Claude Code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Argos: lokal kodeindeks som kutter tokenbruken i Claude Code">
+<meta name="twitter:description" content="Hooks og en MCP-server som gir Claude Code riktig kode. Lokalt, uten modell. Under testing.">
+<meta name="twitter:image" content="https://jhtjernsmo.github.io/argos/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Argos",
+  "alternateName": "argos-map",
+  "description": "En lokal kodeindeks for AI-kodeagenter, under testing. Hooks og en MCP-server gir Claude Code de riktige funksjonene, oversikt over lange filer og forkortet testoutput.",
+  "inLanguage": "nb",
+  "author": { "@type": "Person", "name": "jhtjernsmo", "url": "https://github.com/jhtjernsmo" },
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "softwareRequirements": "Node.js 22 eller nyere",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://jhtjernsmo.github.io/argos/no/",
+  "codeRepository": "https://github.com/jhtjernsmo/argos",
+  "image": "https://jhtjernsmo.github.io/argos/og.png"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#">Argos</a>
+  <div class="links"><a href="#how">Slik virker den</a><a href="#benchmark">Målinger</a><a href="#private">Personvern</a><a href="#setup">Oppsett</a><a href="../docs/">Dokumentasjon</a><a href="#faq">Spørsmål</a></div>
+  <div class="end"><a class="lang mob" href="../docs/">Docs</a><a class="lang" href="../" hreflang="en" lang="en">English</a><a class="gh" href="https://github.com/jhtjernsmo/argos">GitHub</a></div>
+</div></nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>En kodeindeks som kutter det Claude Code bruker på å lete etter kode.</h1>
+      <p class="lead">Argos indekserer kodebasen din lokalt og gir Claude Code de relevante funksjonene sammen med hver forespørsel, oversikt over lange filer, og bare feilene fra testkjøringer. Ingen modell, ingen konto, ingenting forlater maskinen din.</p>
+      <div class="install soon"><div><span>Status</span> Under testing, ikke lansert ennå</div></div>
+      <p class="meta">Koden og npm-pakken kommer når Argos er testet på ekte prosjekter. Den blir MIT-lisensiert og krever Node 22 eller nyere. Tallene under er fra den testingen.</p>
+      <table>
+        <tr><th>Per oppgave, Claude Sonnet</th><th>Claude Code</th><th>Med Argos</th><th>Endring</th></tr>
+        <tr><td>Tokens</td><td>102k</td><td>86k</td><td class="good">-15 %</td></tr>
+        <tr><td>Steg for agenten</td><td>6,2</td><td>5,1</td><td class="good">-18 %</td></tr>
+        <tr><td>Fant en endret fil</td><td>20/20</td><td>20/20</td><td>likt</td></tr>
+      </table>
+      <p class="src">20 oppgaver fra commits i private kodebaser, tre kjøringer hver. <a href="#benchmark">Metode og alle kjøringer</a></p>
+    </div>
+    <figure>
+      <div class="chrome"><b>claude</b> ~/code/fjord<span class="live"><i></i>Argos-hooks på</span></div>
+<pre><span class="u">&gt; Let users edit the suggested branch name before starting a branch</span>
+
+<span class="m">Argos index: the code most likely relevant to this request</span>
+<span class="a">crates/fjord-vcs/src/lib.rs</span> <span class="m">(2514 lines)</span>
+  345-358  pub fn link_branch(store: &amp;mut Store, task_id: i64, …
+<span class="a">ui/src/components/TaskPanel.tsx</span> <span class="m">(576 lines)</span>
+  371-415  function StartBranch(
+  479-480  const startBranch = (k: string | null, name: string | null) =&gt;
+
+<span class="s">● Read</span> crates/fjord-vcs/src/lib.rs
+<span class="m">  Argos: 2514 lines (about 24k tokens). Its outline:</span>
+<span class="m">  286-298  pub fn branch_for … 308-335  pub fn start_branch_named …</span>
+<span class="s">● Read</span> crates/fjord-vcs/src/lib.rs <span class="m">offset 286, limit 50</span>
+
+<span class="s">● Bash</span> cargo test --workspace
+<span class="m">  [argos squeeze: 244 lines shown as 23; full output saved]</span>
+  test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
+      <figcaption>En Claude Code-økt med Argos: den sannsynlige koden kommer med forespørselen, en lang fil kommer som oversikt, og testkjøringen som oppsummering.</figcaption>
+    </figure>
+  </div>
+</main>
+
+<section id="how"><div class="wrap">
+  <div class="intro">
+    <h2>Hvor tokenene går</h2>
+    <p>En agent i en ny økt kjenner ikke koden din. Den søker, åpner hele filer for å finne én funksjon, kjører testene og leser hver linje som består. Alt dette blir liggende i samtalen og sendes på nytt i hvert senere steg. Argos svarer på letingen før agenten spør, gjennom fire hooks.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div><span class="when">når du sender en forespørsel</span><h3>Brief</h3><p>Funksjonene som mest sannsynlig er involvert, som linjeområder rangert fra indeksen. Agenten kan lese de linjene direkte i stedet for å lete etter dem.</p></div>
+<pre><span class="u">&gt; Let users edit the suggested branch name before starting a branch</span>
+
+<span class="m">Argos index: the code most likely relevant to this request</span>
+<span class="a">crates/fjord-vcs/src/lib.rs</span> <span class="m">(2514 lines)</span>
+  345-358  pub fn link_branch(store: &amp;mut Store, task_id: i64, …
+<span class="a">ui/src/components/TaskPanel.tsx</span> <span class="m">(576 lines)</span>
+  360-368  interface StartBranchProps
+  479-480  const startBranch = (k: string | null, name: string | null) =&gt;
+  371-415  function StartBranch(
+<span class="a">ui/src/api.ts</span> <span class="m">(580 lines)</span>
+  387-391  interface StartedBranch</pre>
+    </div>
+    <div class="step">
+      <div><span class="when">etter et søk</span><h3>Where</h3><p>Et grep etter et navn får én linje til: hvor det er definert og hvor mye det brukes. Det virker både for Grep-verktøyet og for grep eller rg i terminalen.</p></div>
+<pre><span class="s">● Grep</span> start_branch_named
+
+<span class="m">Argos index:</span>
+start_branch_named: defined at <span class="a">crates/fjord-vcs/src/lib.rs:308-335</span> (function);
+used 3 times in 2 files</pre>
+    </div>
+    <div class="step">
+      <div><span class="when">før en lang fil leses</span><h3>Outline</h3><p>Første gang agenten leser en lang fil i sin helhet, får den filens oversikt i stedet, så den kan lese bare den delen den trenger. Å lese hele filen igjen er alltid lov.</p></div>
+<pre><span class="s">● Read</span> crates/fjord-vcs/src/lib.rs
+
+<span class="m">Argos: crates/fjord-vcs/src/lib.rs has 2514 lines (about 24k tokens).</span>
+<span class="m">Its outline, so you can read only the part you need:</span>
+  286-298  pub fn branch_for(task: &amp;Task, kind: Option&lt;&amp;str&gt;) -&gt; String
+  308-335  pub fn start_branch_named(…)
+  345-358  pub fn link_branch(…)
+  <span class="m">…</span>
+<span class="s">● Read</span> crates/fjord-vcs/src/lib.rs <span class="m">offset 286, limit 50</span></pre>
+    </div>
+    <div class="step">
+      <div><span class="when">når tester eller bygg kjøres</span><h3>Squeeze</h3><p>Output fra tester og bygg kuttes ned til feil og oppsummering. Hele loggen lagres i en fil agenten kan åpne hvis den trenger den.</p></div>
+<pre><span class="s">● Bash</span> cargo test --workspace
+
+<span class="m">[argos squeeze: 244 lines shown as 23; full output in /tmp/argos-squeeze/…log]</span>
+… 221 lines
+test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
+    </div>
+  </div>
+</div></section>
+
+<section id="benchmark"><div class="wrap">
+  <div class="intro">
+    <h2>Målinger</h2>
+    <p>Offentlige tester som SWE-bench bruker kodebaser modellene har pugget, så agenten vet ofte hvor feilen er før den leter. Argos måles i stedet på commits fra private kodebaser: agenten får commit-meldingen og koden fra før commiten, og må finne filene commiten endret.</p>
+  </div>
+  <div class="bench">
+    <div>
+      <h3>Finne koden som skal endres: tre runder med 20 oppgaver</h3>
+      <table class="runs">
+        <tr><th>Runde</th><th>Claude Code</th><th>Med Argos</th><th>Endring</th></tr>
+        <tr><td>1</td><td>105k</td><td>90k</td><td class="good">-15 %</td></tr>
+        <tr><td>2</td><td>95k</td><td>88k</td><td class="good">-8 %</td></tr>
+        <tr><td>3</td><td>106k</td><td>82k</td><td class="good">-23 %</td></tr>
+        <tr><td>Snitt</td><td>102k</td><td>86k</td><td class="good">-15 %</td></tr>
+      </table>
+      <p class="src">Tokens per oppgave. En endret fil ble funnet i alle oppgaver med og uten Argos; nevnt først i 83 % av oppgavene med Argos og 87 % uten.</p>
+
+      <h3 style="margin-top:36px">Gjøre endringen og bestå testene</h3>
+      <table class="runs">
+        <tr><th>Kjøring</th><th class="tasks">Oppgaver</th><th>Claude Code</th><th>Med Argos</th><th>Endring</th></tr>
+        <tr><td>Fire runder</td><td class="tasks">10</td><td>161k</td><td>171k</td><td class="bad">+7 %</td></tr>
+        <tr><td>Tester bestått</td><td class="tasks">40</td><td>32</td><td>34</td><td class="good">+2</td></tr>
+      </table>
+      <p class="src">Rundene varierte fra -7 % til +18 %. Når agenten endrer kode, forkorter den allerede sin egen output, så Argos gjør ikke endringer billigere; endringene den hjelper til med består testene minst like ofte.</p>
+    </div>
+    <div class="method">
+      <h3>Metode</h3>
+      <ul>
+        <li>Claude Code uten grensesnitt, Sonnet, brukerinnstillinger og plugins av.</li>
+        <li>Hvert oppsett får sitt eget worktree, nullstilt til oppgavens commit før hver kjøring.</li>
+        <li>Tokens er alt modellen leser, cachet eller ikke, over alle steg.</li>
+        <li>En kjøring som treffer en bruksgrense teller som feilet, ikke som billig.</li>
+      </ul>
+      <p class="note">Målingene følger med Argos. <code>node eval/agent.mjs --repos ../din-kodebase</code> kjører dem på din egen historikk.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="private"><div class="wrap">
+  <div class="intro">
+    <h2>Privat fra grunnen av</h2>
+    <p>Argos gjør aldri nettverkskall. Indeksen bygges fra filene dine av en parser, ikke av en modell, så det finnes ingenting å sende noe sted.</p>
+  </div>
+  <div class="cols">
+    <div><h3>Ingen modell</h3><p>Rangeringen bygger på tekst og struktur: navn, signaturer, importer og git-historikk.</p></div>
+    <div><h3>Ingen konto</h3><p>Ingen registrering, ingen API-nøkkel, ingen skytjeneste. Indeksen ligger i cache-mappen din og kan slettes når som helst.</p></div>
+    <div><h3>Dine egne tall</h3><p><code>argos savings</code> viser hva hookene holdt ute av øktene dine denne uken, fra en logg på din egen maskin.</p></div>
+  </div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <div class="intro"><h2>Oppsett</h2><p>Slik blir det når Argos er lansert.</p></div>
+  <div class="setup">
+    <ol>
+      <li><b>Indekser kodebasen.</b> <code>npx argos-map index</code> bygger indeksen i cache-mappen din.</li>
+      <li><b>Koble til Claude Code.</b> <code>npx argos-map init</code> legger hookene i <code>.claude/settings.json</code>, MCP-serveren i <code>.mcp.json</code> og en kort merknad i <code>CLAUDE.md</code>. Å kjøre den to ganger endrer ingenting.</li>
+      <li><b>Jobb som vanlig.</b> Start Claude Code i kodebasen. Kjør <code>npx argos-map</code> i en annen terminal for å følge med.</li>
+    </ol>
+<pre><span class="m"># eksempel på output</span>
+<span class="m">$</span> npx argos-map savings
+Argos saved about 41.3k tokens in the last 7 days.
+  outlines instead of whole files      28.6k  (4 reads)
+  squeezed test and build output       12.7k  (6 runs)
+
+  fjord                                41.3k</pre>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="intro"><h2>Spørsmål</h2></div>
+  <div class="faq">
+    <details><summary>Hvordan reduserer Argos tokenbruken i Claude Code?</summary><p>Det meste en agent bruker går til å finne kode: søk, hele filer som åpnes for å finne én funksjon, og testoutput den leser i sin helhet. Alt blir liggende i samtalen og sendes på nytt i hvert senere steg. Argos gir agenten de sannsynlige funksjonene med hver forespørsel, en oversikt før en lang fil leses, og bare feilene fra testkjøringer, så agenten trenger færre steg og bærer med seg mindre tekst.</p></details>
+    <details><summary>Sender Argos koden min noe sted?</summary><p>Nei. Argos gjør ingen nettverkskall og har ingen telemetri. Indeksen bygges av en parser på maskinen din og lagres i cache-mappen din. Agenten din snakker fortsatt med sin egen modelleverandør som før; Argos endrer bare hva den leser lokalt.</p></details>
+    <details><summary>Bruker Argos en AI-modell eller embeddings?</summary><p>Nei. Rangeringen bygger på tekst og struktur: symbolnavn, signaturer, importer og git-historikk. Det gjør den rask, gratis og forutsigbar, uten modell å laste ned eller API-nøkkel å sette opp.</p></details>
+    <details><summary>Hvilke agenter virker Argos med?</summary><p>Hookene er laget for Claude Code. MCP-serveren virker med alle agenter som støtter MCP over stdio, som Cursor og Codex, gjennom <code>npx -y argos-map mcp</code>.</p></details>
+    <details><summary>Hvilke språk indekserer Argos?</summary><p>Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. GDScript og andre filer uten grammatikk indekseres likevel etter navn.</p></details>
+  </div>
+</div></section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Hvordan reduserer Argos tokenbruken i Claude Code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Det meste en agent bruker går til å finne kode: søk, hele filer som åpnes for å finne én funksjon, og testoutput den leser i sin helhet. Alt blir liggende i samtalen og sendes på nytt i hvert senere steg. Argos gir agenten de sannsynlige funksjonene med hver forespørsel, en oversikt før en lang fil leses, og bare feilene fra testkjøringer, så agenten trenger færre steg og bærer med seg mindre tekst."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sender Argos koden min noe sted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nei. Argos gjør ingen nettverkskall og har ingen telemetri. Indeksen bygges av en parser på maskinen din og lagres i cache-mappen din. Agenten din snakker fortsatt med sin egen modelleverandør som før; Argos endrer bare hva den leser lokalt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bruker Argos en AI-modell eller embeddings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nei. Rangeringen bygger på tekst og struktur: symbolnavn, signaturer, importer og git-historikk. Det gjør den rask, gratis og forutsigbar, uten modell å laste ned eller API-nøkkel å sette opp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvilke agenter virker Argos med?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hookene er laget for Claude Code. MCP-serveren virker med alle agenter som støtter MCP over stdio, som Cursor og Codex, gjennom npx -y argos-map mcp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvilke språk indekserer Argos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. GDScript og andre filer uten grammatikk indekseres likevel etter navn."
+   }
+  }
+ ]
+}
+</script>
+
+<footer><div class="wrap">
+  <span>Argos er under testing og blir MIT-lisensiert.</span><a href="../" hreflang="en" lang="en">English</a>
+  <a href="https://github.com/jhtjernsmo/argos">GitHub</a><a href="../docs/">Dokumentasjon</a><a href="#benchmark">Målinger</a><a href="#faq">Spørsmål</a>
+</div></footer>
+</body>
+</html>

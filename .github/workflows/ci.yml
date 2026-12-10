@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: ['22.13', '24']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the index reads git history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: git config --global user.email ci@example.com && git config --global user.name CI
+      - run: npm test
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Package contents
+        run: npm pack --dry-run
+      - name: CLI starts from the packed tarball
+        run: |
+          npm pack
+          mkdir /tmp/try && cd /tmp/try && git init -q
+          npm install --no-save "$GITHUB_WORKSPACE"/argos-map-*.tgz
+          npx argos --help | head -3

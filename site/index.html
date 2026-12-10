@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argos: a local code index that cuts Claude Code token use</title>
+<meta name="description" content="Argos is a local code index for Claude Code and other AI coding agents, now in testing. Hooks and an MCP server give the agent the relevant functions, outlines of long files and only failing test output: 15% fewer tokens to find code. No model, no account, no network.">
+<link rel="canonical" href="https://jhtjernsmo.github.io/argos/">
+<link rel="alternate" hreflang="en" href="https://jhtjernsmo.github.io/argos/">
+<link rel="alternate" hreflang="nb" href="https://jhtjernsmo.github.io/argos/no/">
+<link rel="alternate" hreflang="x-default" href="https://jhtjernsmo.github.io/argos/">
+<meta name="author" content="jhtjernsmo">
+<meta name="keywords" content="Claude Code, code index, AI coding agent, reduce tokens, MCP server, Claude Code hooks, codebase context, local code search, developer tools">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f1615">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Argos">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:title" content="Argos: a local code index that cuts Claude Code token use">
+<meta property="og:description" content="Hooks and an MCP server that hand Claude Code the relevant code, outlines of long files and only failing test output. Local, no model. In testing.">
+<meta property="og:url" content="https://jhtjernsmo.github.io/argos/">
+<meta property="og:image" content="https://jhtjernsmo.github.io/argos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Argos: a local code index for Claude Code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Argos: a local code index that cuts Claude Code token use">
+<meta name="twitter:description" content="Hooks and an MCP server that hand Claude Code the relevant code. Local, no model. In testing.">
+<meta name="twitter:image" content="https://jhtjernsmo.github.io/argos/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Argos",
+  "alternateName": "argos-map",
+  "description": "A local code index for AI coding agents, in testing. Hooks and an MCP server give Claude Code the relevant functions, outlines of long files and squeezed test output.",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "jhtjernsmo", "url": "https://github.com/jhtjernsmo" },
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "softwareRequirements": "Node.js 22 or later",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://jhtjernsmo.github.io/argos/",
+  "codeRepository": "https://github.com/jhtjernsmo/argos",
+  "image": "https://jhtjernsmo.github.io/argos/og.png"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#">Argos</a>
+  <div class="links"><a href="#how">How it works</a><a href="#benchmark">Benchmark</a><a href="#private">Privacy</a><a href="#setup">Setup</a><a href="docs/">Docs</a><a href="#faq">FAQ</a></div>
+  <div class="end"><a class="lang mob" href="docs/">Docs</a><a class="lang" href="no/" hreflang="nb" lang="nb">Norsk</a><a class="gh" href="https://github.com/jhtjernsmo/argos">GitHub</a></div>
+</div></nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>A code index that cuts what Claude Code spends on finding code.</h1>
+      <p class="lead">Argos indexes your repository locally and hands Claude Code the relevant functions with each request, outlines of long files, and only the failures from test runs. No model, no account, nothing leaves your machine.</p>
+      <div class="install soon"><div><span>Status</span> In testing, not released yet</div></div>
+      <p class="meta">The code and the npm package come out once Argos has been tested on real projects. It will be MIT licensed and need Node 22 or later. The figures below are from that testing.</p>
+      <table>
+        <tr><th>Per task, Claude Sonnet</th><th>Claude Code</th><th>With Argos</th><th>Change</th></tr>
+        <tr><td>Tokens</td><td>102k</td><td>86k</td><td class="good">-15%</td></tr>
+        <tr><td>Agent turns</td><td>6.2</td><td>5.1</td><td class="good">-18%</td></tr>
+        <tr><td>Found a changed file</td><td>20/20</td><td>20/20</td><td>same</td></tr>
+      </table>
+      <p class="src">20 tasks from commits in private repositories, three runs each. <a href="#benchmark">Method and all runs</a></p>
+    </div>
+    <figure>
+      <div class="chrome"><b>claude</b> ~/code/fjord<span class="live"><i></i>Argos hooks on</span></div>
+<pre><span class="u">&gt; Let users edit the suggested branch name before starting a branch</span>
+
+<span class="m">Argos index: the code most likely relevant to this request</span>
+<span class="a">crates/fjord-vcs/src/lib.rs</span> <span class="m">(2514 lines)</span>
+  345-358  pub fn link_branch(store: &amp;mut Store, task_id: i64, …
+<span class="a">ui/src/components/TaskPanel.tsx</span> <span class="m">(576 lines)</span>
+  371-415  function StartBranch(
+  479-480  const startBranch = (k: string | null, name: string | null) =&gt;
+
+<span class="s">● Read</span> crates/fjord-vcs/src/lib.rs
+<span class="m">  Argos: 2514 lines (about 24k tokens). Its outline:</span>
+<span class="m">  286-298  pub fn branch_for … 308-335  pub fn start_branch_named …</span>
+<span class="s">● Read</span> crates/fjord-vcs/src/lib.rs <span class="m">offset 286, limit 50</span>
+
+<span class="s">● Bash</span> cargo test --workspace
+<span class="m">  [argos squeeze: 244 lines shown as 23; full output saved]</span>
+  test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
+      <figcaption>A Claude Code session with Argos: the likely code arrives with the request, a long file arrives as its outline, and the test run as its summary.</figcaption>
+    </figure>
+  </div>
+</main>
+
+<section id="how"><div class="wrap">
+  <div class="intro">
+    <h2>Where the tokens go</h2>
+    <p>An agent in a fresh session does not know your code. It searches, opens whole files to find one function, runs the tests and reads every passing line. Each of those results stays in the conversation and is sent again on every later turn. Argos answers the searching part before the agent asks, through four hooks.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div><span class="when">when you send a request</span><h3>Brief</h3><p>The functions most likely involved, as line ranges, ranked from the index. The agent can read those lines directly instead of searching for them.</p></div>
+<pre><span class="u">&gt; Let users edit the suggested branch name before starting a branch</span>
+
+<span class="m">Argos index: the code most likely relevant to this request</span>
+<span class="a">crates/fjord-vcs/src/lib.rs</span> <span class="m">(2514 lines)</span>
+  345-358  pub fn link_branch(store: &amp;mut Store, task_id: i64, …
+<span class="a">ui/src/components/TaskPanel.tsx</span> <span class="m">(576 lines)</span>
+  360-368  interface StartBranchProps
+  479-480  const startBranch = (k: string | null, name: string | null) =&gt;
+  371-415  function StartBranch(
+<span class="a">ui/src/api.ts</span> <span class="m">(580 lines)</span>
+  387-391  interface StartedBranch</pre>
+    </div>
+    <div class="step">
+      <div><span class="when">after a search</span><h3>Where</h3><p>A grep for a name gets one more line: where it is defined and how widely it is used. That works for the Grep tool and for grep or rg run in the shell.</p></div>
+<pre><span class="s">● Grep</span> start_branch_named
+
+<span class="m">Argos index:</span>
+start_branch_named: defined at <span class="a">crates/fjord-vcs/src/lib.rs:308-335</span> (function);
+used 3 times in 2 files</pre>
+    </div>
+    <div class="step">
+      <div><span class="when">before a long file is read</span><h3>Outline</h3><p>The first full read of a long file returns its outline instead, so the agent can read only the part it needs. Reading the whole file again is always allowed.</p></div>
+<pre><span class="s">● Read</span> crates/fjord-vcs/src/lib.rs
+
+<span class="m">Argos: crates/fjord-vcs/src/lib.rs has 2514 lines (about 24k tokens).</span>
+<span class="m">Its outline, so you can read only the part you need:</span>
+  286-298  pub fn branch_for(task: &amp;Task, kind: Option&lt;&amp;str&gt;) -&gt; String
+  308-335  pub fn start_branch_named(…)
+  345-358  pub fn link_branch(…)
+  <span class="m">…</span>
+<span class="s">● Read</span> crates/fjord-vcs/src/lib.rs <span class="m">offset 286, limit 50</span></pre>
+    </div>
+    <div class="step">
+      <div><span class="when">when tests or a build run</span><h3>Squeeze</h3><p>Output from test and build runners is cut to failures, errors and the summary. The full log is saved to a file the agent can open if it needs it.</p></div>
+<pre><span class="s">● Bash</span> cargo test --workspace
+
+<span class="m">[argos squeeze: 244 lines shown as 23; full output in /tmp/argos-squeeze/…log]</span>
+… 221 lines
+test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
+    </div>
+  </div>
+</div></section>
+
+<section id="benchmark"><div class="wrap">
+  <div class="intro">
+    <h2>Benchmark</h2>
+    <p>Public benchmarks such as SWE-bench use repositories models have memorized, so an agent often knows where the bug is before it looks. Argos is measured on commits from private repositories instead: the agent gets the commit message and the code before the commit, and has to name the files the commit changed.</p>
+  </div>
+  <div class="bench">
+    <div>
+      <h3>Finding the code to change: three rounds of 20 tasks</h3>
+      <table class="runs">
+        <tr><th>Round</th><th>Claude Code</th><th>With Argos</th><th>Change</th></tr>
+        <tr><td>1</td><td>105k</td><td>90k</td><td class="good">-15%</td></tr>
+        <tr><td>2</td><td>95k</td><td>88k</td><td class="good">-8%</td></tr>
+        <tr><td>3</td><td>106k</td><td>82k</td><td class="good">-23%</td></tr>
+        <tr><td>Mean</td><td>102k</td><td>86k</td><td class="good">-15%</td></tr>
+      </table>
+      <p class="src">Tokens per task. Changed file found in every task with and without Argos; named first in 83% of tasks with Argos and 87% without.</p>
+
+      <h3 style="margin-top:36px">Making the change and passing the tests</h3>
+      <table class="runs">
+        <tr><th>Run</th><th class="tasks">Tasks</th><th>Claude Code</th><th>With Argos</th><th>Change</th></tr>
+        <tr><td>Four rounds</td><td class="tasks">10</td><td>161k</td><td>171k</td><td class="bad">+7%</td></tr>
+        <tr><td>Tests passed</td><td class="tasks">40</td><td>32</td><td>34</td><td class="good">+2</td></tr>
+      </table>
+      <p class="src">Rounds ranged from -7% to +18%. While editing, the agent already shortens its own output, so Argos does not make edits cheaper; the changes it helps make pass their tests at least as often.</p>
+    </div>
+    <div class="method">
+      <h3>Method</h3>
+      <ul>
+        <li>Headless Claude Code, Sonnet, user settings and plugins off.</li>
+        <li>Each setup gets its own worktree, reset to the task's commit before every run.</li>
+        <li>Tokens are everything the model reads, cached or not, over all turns.</li>
+        <li>A run that hits a usage limit counts as a failure, not a cheap run.</li>
+      </ul>
+      <p class="note">The benchmark ships with Argos. <code>node eval/agent.mjs --repos ../your-repo</code> will run it on your own history.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="private"><div class="wrap">
+  <div class="intro">
+    <h2>Private by construction</h2>
+    <p>Argos never makes a network request. The index is built from your files by a parser, not by a model, so there is nothing to send anywhere.</p>
+  </div>
+  <div class="cols">
+    <div><h3>No model</h3><p>Ranking is lexical and structural: names, signatures, imports and git history.</p></div>
+    <div><h3>No account</h3><p>No sign-up, no API key, no cloud tier. The index lives in your cache folder and can be deleted at any time.</p></div>
+    <div><h3>Your own numbers</h3><p><code>argos savings</code> shows what the hooks kept out of your sessions this week, from a log on your machine.</p></div>
+  </div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <div class="intro"><h2>Setup</h2><p>How it will work once released.</p></div>
+  <div class="setup">
+    <ol>
+      <li><b>Index the repository.</b> <code>npx argos-map index</code> builds the index in your cache folder.</li>
+      <li><b>Connect Claude Code.</b> <code>npx argos-map init</code> adds the hooks to <code>.claude/settings.json</code>, the MCP server to <code>.mcp.json</code> and a short note to <code>CLAUDE.md</code>. Running it twice changes nothing.</li>
+      <li><b>Work as usual.</b> Start Claude Code in the repository. Run <code>npx argos-map</code> in another terminal to watch the map.</li>
+    </ol>
+<pre><span class="m"># example output</span>
+<span class="m">$</span> npx argos-map savings
+Argos saved about 41.3k tokens in the last 7 days.
+  outlines instead of whole files      28.6k  (4 reads)
+  squeezed test and build output       12.7k  (6 runs)
+
+  fjord                                41.3k</pre>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="intro"><h2>Questions</h2></div>
+  <div class="faq">
+    <details><summary>How does Argos reduce Claude Code token usage?</summary><p>Most of what an agent spends goes to finding code: searches, whole files opened to find one function, and test output it reads in full. Every result stays in the conversation and is sent again on each later turn. Argos gives the agent the likely functions with each request, an outline before a long file is read, and only the failures from test runs, so the agent needs fewer turns and carries less text.</p></details>
+    <details><summary>Does Argos send my code anywhere?</summary><p>No. Argos makes no network requests and has no telemetry. The index is built by a parser on your machine and stored in your cache folder. Your agent still talks to its own model provider as before; Argos only changes what it reads locally.</p></details>
+    <details><summary>Does Argos use an AI model or embeddings?</summary><p>No. Ranking is lexical and structural: symbol names, signatures, imports and git history. That keeps it fast, free and deterministic, with no model to download or API key to set.</p></details>
+    <details><summary>Which agents does Argos work with?</summary><p>The hooks are built for Claude Code. The MCP server works with any agent that supports MCP over stdio, such as Cursor or Codex, through <code>npx -y argos-map mcp</code>.</p></details>
+    <details><summary>Which languages does Argos index?</summary><p>Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. GDScript and other files without a grammar are still indexed by name.</p></details>
+  </div>
+</div></section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How does Argos reduce Claude Code token usage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most of what an agent spends goes to finding code: searches, whole files opened to find one function, and test output it reads in full. Every result stays in the conversation and is sent again on each later turn. Argos gives the agent the likely functions with each request, an outline before a long file is read, and only the failures from test runs, so the agent needs fewer turns and carries less text."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Argos send my code anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Argos makes no network requests and has no telemetry. The index is built by a parser on your machine and stored in your cache folder. Your agent still talks to its own model provider as before; Argos only changes what it reads locally."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Argos use an AI model or embeddings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Ranking is lexical and structural: symbol names, signatures, imports and git history. That keeps it fast, free and deterministic, with no model to download or API key to set."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which agents does Argos work with?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The hooks are built for Claude Code. The MCP server works with any agent that supports MCP over stdio, such as Cursor or Codex, through npx -y argos-map mcp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which languages does Argos index?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. GDScript and other files without a grammar are still indexed by name."
+   }
+  }
+ ]
+}
+</script>
+
+<footer><div class="wrap">
+  <span>Argos is in testing and will be MIT licensed.</span><a href="no/" hreflang="nb" lang="nb">Norsk</a>
+  <a href="https://github.com/jhtjernsmo/argos">GitHub</a><a href="docs/">Docs</a><a href="#benchmark">Benchmark</a><a href="#faq">FAQ</a>
+</div></footer>
+</body>
+</html>

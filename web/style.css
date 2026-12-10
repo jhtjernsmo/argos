@@ -1,0 +1,81 @@
+:root {
+  --ink: #1d2a30;
+  --muted: #5f747c;
+  --faint: #8fa3aa;
+  --accent: #c92a5c;
+  --card: rgba(255, 255, 255, 0.88);
+  --line: #dde7ea;
+  font: 13px/1.45 Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3ea; }
+.view { position: absolute; inset: 0; }
+.view canvas { display: block; }
+.view[hidden] { display: none; }
+
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.label {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  font-size: 11.5px; font-weight: 600; color: #24343a;
+  background: rgba(255, 255, 255, 0.72); padding: 1px 6px; border-radius: 4px;
+}
+
+.title { position: absolute; left: 24px; top: 18px; }
+.title h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.title p { margin: 2px 0 10px; color: var(--muted); font-size: 12px; }
+.chart-on .title h1 { font: italic 600 22px Georgia, "Iowan Old Style", serif; color: #3a3a33; }
+.chart-on .title p { color: #7a7462; }
+
+.switch { display: inline-flex; background: var(--card); border-radius: 8px; padding: 3px; box-shadow: 0 4px 16px -10px rgba(20, 50, 60, 0.5); }
+.switch button {
+  border: 0; background: none; font: inherit; font-weight: 600; color: var(--muted);
+  padding: 4px 12px; border-radius: 6px; cursor: pointer;
+}
+.switch button[aria-selected="true"] { background: var(--ink); color: #fff; }
+
+.panel {
+  position: absolute; right: 18px; top: 18px; width: 272px; max-height: calc(100% - 36px); overflow: auto;
+  background: var(--card); backdrop-filter: blur(6px); border-radius: 10px; padding: 14px 16px;
+  box-shadow: 0 8px 30px -12px rgba(20, 50, 60, 0.35);
+}
+.head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.status { color: var(--faint); font-size: 12px; }
+.status.live { color: #2f8a57; }
+.status.live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; }
+.now { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: grid; }
+.now b { color: var(--accent); font-size: 13px; word-break: break-all; }
+.log { list-style: none; margin: 0 0 12px; padding: 0; font-size: 12px; }
+.log li { padding: 2px 0; color: #3b4d54; display: grid; grid-template-columns: 38px 1fr; gap: 4px; }
+.log li span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log time { color: var(--faint); }
+.log .edit span:last-child { color: var(--accent); }
+.log .sub { opacity: 0.7; }
+.stats { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.stats dt { font-size: 10.5px; color: var(--muted); }
+.stats dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.legend { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.legend p { margin: 0 0 2px; width: 100%; }
+
+.follow {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 600;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.5);
+}
+.tip {
+  position: fixed; pointer-events: none; z-index: 5; max-width: 360px;
+  background: var(--ink); color: #fff; padding: 6px 9px; border-radius: 6px; font-size: 12px;
+}
+.tip b { display: block; word-break: break-all; }
+.tip span { color: #b8c8ce; }
+.empty {
+  position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); margin: 0;
+  background: var(--card); padding: 14px 18px; border-radius: 10px; max-width: 420px; text-align: center;
+}
+.chart-on .panel { background: #f7f1e1; border: 1px solid #cbbf9f; border-radius: 2px; box-shadow: 3px 3px 0 #d8ccaa; }
+.chart-on .switch { background: #f7f1e1; border: 1px solid #cbbf9f; }
+
+@media (max-width: 720px) {
+  .panel { top: auto; bottom: 12px; right: 12px; left: 12px; width: auto; max-height: 40%; }
+}

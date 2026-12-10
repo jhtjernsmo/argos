@@ -1,0 +1,166 @@
+# Argos
+
+**The local context engine for AI coding agents.**
+
+Argos indexes your repository on your own machine and hands your coding agent the right code before it goes looking for it: the functions most likely involved in a request, where a searched name is defined, an outline instead of a 2,000-line file, and only the failures from a test run.
+
+[![CI](https://github.com/jhtjernsmo/argos/actions/workflows/ci.yml/badge.svg)](https://github.com/jhtjernsmo/argos/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Node 22.13+](https://img.shields.io/badge/node-%E2%89%A522.13-417e38)
+![Status: in testing](https://img.shields.io/badge/status-in%20testing-d9bf8c)
+
+[Website](https://jhtjernsmo.github.io/argos/) · [Docs](https://jhtjernsmo.github.io/argos/docs/) · [Benchmark](eval/README.md) · [Contributing](CONTRIBUTING.md)
+
+> **Status:** Argos works and is being tested on real projects, but it is not on npm yet. Install it from source (below). Feedback and pull requests are very welcome.
+
+---
+
+## Why
+
+A coding agent in a fresh session does not know your code. It greps, opens whole files to find one function, runs the tests and reads every passing line. All of that stays in the conversation and is sent again on every later turn.
+
+Argos answers the searching part up front, with no model, no account and no network:
+
+| | Without Argos | With Argos |
+|---|---|---|
+| Tokens to find the code a commit changed | 102k | **86k (-15%)** |
+| Agent turns | 6.2 | **5.1 (-18%)** |
+| Cost per task (API prices) | $0.048 | **$0.042 (-12%)** |
+| Found a changed file | 20 / 20 | 20 / 20 |
+
+Claude Code with Sonnet, 20 tasks from commits in private repositories (code no model has seen), three rounds each. When the agent goes on to *make* the change, Argos is not cheaper yet (+7% tokens over four rounds), and the changes pass their tests at least as often (34 of 40 against 32). Every run, including the ones that went against Argos, is in [eval/README.md](eval/README.md).
+
+## What it does
+
+Argos plugs into the agent in two ways.
+
+**Hooks** act without the agent having to ask:
+
+| Hook | When | What the agent gets |
+|---|---|---|
+| **Brief** | you send a request | the files and functions most likely involved, as line ranges |
+| **Where** | it greps for a name | where that name is defined and how widely it is used |
+| **Outline** | it reads a long file in full | the file's outline, so it reads only the part it needs (asking again gives the whole file) |
+| **Squeeze** | it runs tests or a build | failures, errors and the summary; the full log is saved to a file |
+
+**MCP tools** the agent can call when it needs more:
+
+| Tool | Answers |
+|---|---|
+| `context` | "Where is this handled?" Exact source spans for a task, packed into a token budget |
+| `symbol` | A name's definition and every place that uses it |
+| `impact` | What depends on a function or file, three levels out, and the tests that reach it |
+| `changes` | What your uncommitted change touches, what can break, and which tests to run |
+| `overview` | Languages, central files, most used symbols and modules |
+| `path` | The chain of calls from one function to another |
+
+## Quick start
+
+Requires **Node.js 22.13+** and **git**.
+
+```sh
+git clone https://github.com/jhtjernsmo/argos.git
+cd argos && npm install
+
+cd /path/to/your-repo
+node /path/to/argos/bin/argos.mjs index    # build the index (seconds)
+node /path/to/argos/bin/argos.mjs init     # hooks, MCP server and a short note for your agents
+node /path/to/argos/bin/argos.mjs doctor   # check that everything is wired up
+```
+
+Then start Claude Code in the repository as usual and approve the `argos` server when it asks. Run from a checkout, `init` points the hooks at that checkout. Once Argos is on npm, the same commands become `npx argos-map index`, `npx argos-map init` and so on.
+
+Tip: `alias argos="node /path/to/argos/bin/argos.mjs"`.
+
+## Supported agents
+
+`init` sets up every agent it finds, or the ones you name with `--agents claude,codex,cursor`. It merges into existing files and keeps your own settings.
+
+| Agent | Files | Hooks | MCP tools |
+|---|---|---|---|
+| Claude Code | `.claude/settings.json`, `.mcp.json`, `CLAUDE.md` | all four | yes |
+| Codex | `.codex/hooks.json`, `.codex/config.toml`, `AGENTS.md` | through its shell tool | yes |
+| Cursor | `.cursor/mcp.json`, `AGENTS.md` | | yes |
+| Any MCP client | | | `argos mcp` over stdio |
+
+## Languages
+
+Parsed with tree-sitter (symbols, references and imports): TypeScript, TSX, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Bash, Swift, Kotlin, Dart, Lua, Elixir, Scala, Zig and Solidity. Other text files (GDScript, SQL, Vue, Svelte and more) are indexed by their words.
+
+## Privacy
+
+- **No network.** Argos never makes a request. There is no telemetry.
+- **No model.** Ranking is lexical and structural: names, signatures, imports, the reference graph and git history.
+- **The index stays out of your repository.** It is a SQLite file in `~/.cache/argos`; delete it any time.
+
+Your agent still talks to its own model provider as before. Argos only changes what it reads.
+
+## CLI
+
+```text
+argos [folder]                     live view that follows the agent's session
+argos init [folder] [--agents a,b] set the repository up for Claude Code, Codex and Cursor
+argos index [folder]               build or update the index
+argos context "<task>"             the code relevant to a task
+argos symbol <name>                definition, uses and what it uses
+argos impact <name|file>           what depends on it, and the tests that reach it
+argos changes [base]               what your change touches and the tests to run
+argos overview                     central files, most used symbols, modules
+argos path <from> <to>             the chain of calls between two symbols
+argos mcp [folder]                 MCP server over stdio
+argos squeeze                      shorten test output on stdin to failures and summary
+argos doctor [folder]              check the setup and say what to fix
+argos savings [days]               what the hooks saved you, from a local log
+```
+
+Configuration is a handful of environment variables; see the [docs](https://jhtjernsmo.github.io/argos/docs/#config).
+
+## How it works
+
+```text
+your repo ──► tree-sitter ──► SQLite index (~/.cache/argos)
+                                │  symbols, references, imports,
+                                │  FTS5 full text, git history
+                                ▼
+            ranking: BM25 lists fused with reciprocal rank fusion,
+            PageRank over the reference graph, commit messages
+                                │
+           ┌────────────────────┴────────────────────┐
+           ▼                                         ▼
+   hooks (brief, where,                      MCP server (context,
+   outline, squeeze)                         symbol, impact, ...)
+```
+
+Changed files are re-indexed before every answer, usually in a few milliseconds. A hook run takes tens of milliseconds, and an error in a hook is swallowed: Argos never blocks the agent.
+
+## Benchmark
+
+The benchmark ships with the repository and runs on your own history: each task is a commit, and the agent gets the commit message and the code from before it.
+
+```sh
+node eval/agent.mjs --repos ../your-repo --per-repo 20 --arms base,argos-init
+node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init --mode edit --test-cmd 'npm test'
+```
+
+It runs headless Claude Code on your account. Method, all results and the ranking experiments: [eval/README.md](eval/README.md).
+
+## Contributing
+
+Issues and pull requests are welcome. Good places to start: a language Argos does not parse yet, a test runner `squeeze` does not recognize, or a task where the brief points at the wrong code. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+```sh
+npm install
+npm test            # node --test, no other tooling
+```
+
+## Roadmap
+
+- Publish to npm
+- Smaller, sharper briefs for edit tasks (where Argos does not save yet)
+- A local log of what Argos suggested against what the agent opened, to measure the brief in real use
+- `argos uninstall`
+- A cleaner live view for teams
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,21 @@
+name: Bug
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `argos doctor`
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: OS, Node version and agent
+      placeholder: macOS 15, Node 24.1, Claude Code 2.1
