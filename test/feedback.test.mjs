@@ -52,6 +52,7 @@ describe('feedback log', () => {
   it('labels the kind of task without keeping the text', () => {
     assert.equal(taskType('Fix the crash when the cart is empty'), 'fix')
     assert.equal(taskType('Add a discount field to orders'), 'feature')
+    assert.equal(taskType('Let users edit the branch name before starting'), 'feature')
     assert.equal(taskType('Where is the VAT computed?'), 'question')
     assert.equal(taskType('Hello there'), 'other')
   })

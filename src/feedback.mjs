@@ -55,7 +55,7 @@ const TYPES = [
   ['test', /\b(tests?|spec|coverage)\b/i],
   ['refactor', /\b(refactor|clean ?up|rename|simplify|extract|move)\b/i],
   ['docs', /\b(docs?|documentation|readme|comment)\b/i],
-  ['feature', /\b(add|implement|create|build|support|new|allow)\b/i],
+  ['feature', /\b(add|implement|create|build|support|new|allow|let|make|change|update|edit|improve)\b/i],
   ['question', /^\s*(how|why|what|where|which|when|does|is|can|explain)\b|\?\s*$/i],
 ]
 
@@ -240,7 +240,7 @@ export function feedbackReport({ days = 30, now = Date.now() } = {}) {
   const { n, byType, misses } = tally(tasks, outcomes, marks)
   const lines = [
     `Argos feedback log: ${feedbackEnabled() ? 'on' : 'off'}  (${feedbackFile()})`,
-    `${tasks.length} tasks with a brief in the last ${days} days${pending ? `, ${pending} not finished yet` : ''}`,
+    `${tasks.length} task${tasks.length === 1 ? '' : 's'} with a brief in the last ${days} days${pending ? `, ${pending} not finished yet` : ''}`,
   ]
   if (tasks.length) {
     lines.push(
