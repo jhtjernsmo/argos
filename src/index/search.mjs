@@ -2,7 +2,7 @@
 // hits and file-level matches, fused with reciprocal rank fusion and nudged by file importance.
 
 import { TEST_PATH } from './indexer.mjs'
-import { codeIdentifiers, queryTerms } from './words.mjs'
+import { codeIdentifiers, queryTerms, taskText } from './words.mjs'
 
 const RRF_K = 20
 const CANDIDATES = 300
@@ -142,7 +142,7 @@ export function search(db, query, { limit = 10, symbolsPerFile = 4, seedFiles = 
   const fileInfo = new Map(fileRows.map((f) => [f.id, f]))
   const seeds = new Set(seedFiles)
 
-  const wantsTests = /\btests?\b|\bspec\b/i.test(query)
+  const wantsTests = /\btests?\b|\bspec\b/i.test(taskText(query))
   const byFile = new Map()
   for (const s of symbols) {
     if (!byFile.has(s.file_id)) byFile.set(s.file_id, [])

@@ -15,6 +15,14 @@ import { commitTasks } from './commits.mjs'
 import { BASE } from './run.mjs'
 
 const BRIEF_FILES = 5 // what the hook shows
+const WRAPPERS = {
+  edit: (task) => `Make the change described below in this repository: edit the code, then run the tests that
+cover it and fix what breaks. Keep the change focused. When you are done, reply with one line saying what you changed.
+
+Task:
+${task}`,
+  casual: (task) => `${task}\n\nMake sure all tests still pass and keep it small. Run the tests when you're done.`,
+}
 
 const { values } = parseArgs({
   options: {
@@ -22,6 +30,7 @@ const { values } = parseArgs({
     'per-repo': { type: 'string', default: '60' },
     show: { type: 'boolean', default: false },
     recent: { type: 'string', default: '0' }, // experiment: files of the last N commits as seeds
+    wrap: { type: 'string' }, // edit: the agent eval's edit prompt around the task; casual: a short everyday one
   },
 })
 if (!values.repos) throw new Error('--repos is required')
@@ -44,7 +53,8 @@ for (const repo of values.repos.split(',')) {
     await index.refresh({ force: true })
     const n = Number(values.recent)
     const seedFiles = n ? [...new Set(execFileSync('git', ['-C', wt, 'log', `-${n}`, '--name-only', '--format='], { encoding: 'utf8' }).split('\n').filter(Boolean))] : []
-    const files = search(index.db, t.problem_statement, { limit: BRIEF_FILES, seedFiles }).files.map((f) => f.path)
+    const query = values.wrap ? WRAPPERS[values.wrap](t.problem_statement) : t.problem_statement
+    const files = search(index.db, query, { limit: BRIEF_FILES, seedFiles }).files.map((f) => f.path)
     const gold = new Set(t.goldFiles)
     const r = {
       id: t.instance_id,

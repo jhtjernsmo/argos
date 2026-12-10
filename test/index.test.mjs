@@ -77,6 +77,11 @@ describe('words', () => {
     assert.deepEqual(splitIdentifier('parseHTTPResponse_v2'), ['parse', 'http', 'response', 'v2'])
     assert.deepEqual(splitIdentifier('InvoiceStore'), ['invoice', 'store'])
   })
+  it('drops instructions about how to work but keeps the same words in the task', () => {
+    const wrapped = 'Make the change described below in this repository: edit the code, then run the tests that cover it and fix what breaks. Keep the change focused. When you are done, reply with one line saying what you changed.\n\nTask:\nfix the invoice total'
+    assert.deepEqual(queryTerms(wrapped), ['fix', 'invoice', 'total'])
+    assert.deepEqual(queryTerms('Change the retry test so it covers timeouts. Make sure all tests still pass.'), ['change', 'retry', 'test', 'so', 'covers', 'timeouts'])
+  })
   it('finds code identifiers in a free-text query and drops stop words', () => {
     assert.deepEqual(codeIdentifiers('why does invoiceTotal() fail in mail.send_reminder'), ['invoiceTotal', 'mail', 'send_reminder'])
     assert.deepEqual(queryTerms('where is the invoice total'), ['invoice', 'total'])
