@@ -11,6 +11,7 @@ jobs:
         with: { node-version: '24', cache: npm }
       - run: npm ci
       - run: |
+          set +e
           node test/languages.test.mjs >/dev/null 2>&1; echo "R standalone=$?"
           node --test test/languages.test.mjs >/dev/null 2>&1; echo "R runner=$?"
           node debug/samples.mjs >/dev/null 2>&1; echo "R samples=$?"
