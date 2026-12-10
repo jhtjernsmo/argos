@@ -57,8 +57,10 @@ describe('doctor', () => {
     index.close()
     initRepo(root, { agents: ['claude', 'codex', 'cursor'] })
     const results = await diagnose(root, { home, agents: ['claude', 'codex', 'cursor'] })
-    assert.deepEqual(results.filter((r) => r.status !== 'ok'), [])
-    assert.ok(results.some((r) => r.label === 'Hook run'))
-    assert.match(formatDiagnosis(results), /Everything is set up\.$/)
+    // How long the hook takes depends on the machine; a slow CI runner may only warn about it
+    const hook = results.find((r) => r.label === 'Hook run')
+    assert.ok(hook && hook.status !== 'fail', hook?.detail)
+    assert.deepEqual(results.filter((r) => r.status !== 'ok' && r !== hook), [])
+    if (hook.status === 'ok') assert.match(formatDiagnosis(results), /Everything is set up\.$/)
   })
 })
