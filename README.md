@@ -30,7 +30,7 @@ Argos answers the searching part up front, with no model, no account and no netw
 | Cost per task (API prices) | $0.048 | **$0.042 (-12%)** |
 | Found a changed file | 20 / 20 | 20 / 20 |
 
-Claude Code with Sonnet, 20 tasks from commits in private repositories (code no model has seen), three rounds each. When the agent goes on to *make* the change, Argos is not cheaper yet (+7% tokens over four rounds), and the changes pass their tests at least as often (34 of 40 against 32). Every run, including the ones that went against Argos, is in [eval/README.md](eval/README.md).
+Claude Code with Sonnet, 20 tasks from commits in private repositories (code no model has seen), three rounds each. When the agent goes on to *make* the change and the tests must pass (10 tasks from one desktop app, four rounds), Argos cut cost per successful task by 18% ($0.098 to $0.080) and tokens by 13%, and the changes passed their tests 38 of 39 times against 35. Every round was cheaper, by 3% to 20%; one codebase is a small sample. Every run, including the ones that went against Argos, is in [eval/README.md](eval/README.md).
 
 ## What it does
 
@@ -112,7 +112,7 @@ It stores paths, symbol names, task ids and times only, never your prompt or cod
 Argos is a ranking, not an oracle. Know where it falls short:
 
 - **It matches words, not meaning.** Ranking uses names, signatures, imports, references and git history, with no model. A request that names things the way the code does ("the `refundOrder` call in checkout") does well; a vague one ("make checkout feel faster") or one that uses other words than the code gets a weaker brief. Requests in other languages than the code's work only as far as they share identifiers with it.
-- **Finding code is cheaper; making the change is not yet.** In the benchmark the agent finds the changed code with 15% fewer tokens, but when it goes on to edit, total tokens are about the same (+7%). See [eval/README.md](eval/README.md).
+- **The edit numbers come from one codebase.** Finding code is 15% cheaper over 20 tasks in several repositories; making the change is 18% cheaper per successful task, but measured on 10 tasks from one desktop app. See [eval/README.md](eval/README.md).
 - **References are matched by name.** The reference graph links a use to definitions with the same name, so `impact` and `path` can miss calls through dynamic dispatch, reflection or generated code, and can mix up functions that share a common name.
 - **Full support is for Claude Code.** Codex gets the hooks through its shell tool only; Cursor and other agents get the MCP tools, which agents call less often than they use hooks. The feedback log reads Claude Code session logs only.
 - **Some files are left out or only partly parsed.** Files over 2 MB are not indexed, files over 1 MB are indexed by their words only, and languages without a grammar here get no references.

@@ -262,7 +262,7 @@ node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init \
       <h2>Limitations</h2>
       <ul>
         <li><b>It matches words, not meaning.</b> Ranking uses names, signatures, imports, references and git history, with no model. A request that names things the way the code does gets a good brief; a vague one, or one that uses other words than the code, gets a weaker one. Requests in other languages than the code's work only as far as they share identifiers with it.</li>
-        <li><b>Finding code is cheaper; making the change is not yet.</b> In the benchmark the agent finds the changed code with 15% fewer tokens, but when it goes on to edit, total tokens are about the same (+7%).</li>
+        <li><b>The edit numbers come from one codebase.</b> Finding code is 15% cheaper over 20 tasks in several repositories; making the change is 18% cheaper per successful task, but measured on 10 tasks from one desktop app.</li>
         <li><b>References are matched by name.</b> <code>impact</code> and <code>path</code> can miss calls through dynamic dispatch, reflection or generated code, and can mix up functions that share a common name.</li>
         <li><b>Full support is for Claude Code.</b> Codex gets the hooks through its shell tool only; Cursor and other agents get the MCP tools. The feedback log reads Claude Code session logs only.</li>
         <li><b>Some files are left out or only partly parsed.</b> Files over 2 MB are not indexed, files over 1 MB are indexed by their words only, and languages without a grammar get no references.</li>

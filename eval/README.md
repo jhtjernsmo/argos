@@ -154,3 +154,19 @@ took (one task debugged a compile error for several extra turns), not from hook 
 
 Edit rounds 2-4 ran the morning after, with the cat outline and cd squeeze added. Over the four edit
 rounds: 160.7k against 171.3k tokens (+7%), tests passed 32/40 without Argos and 34/40 with it.
+
+The same ten tasks again on 2026-12-10, after instructions about how to work ("run the tests that
+cover it", "keep the change focused") were taken out of the search query. Before that, the wrapper
+text of this eval's prompt pulled the brief away from the task (brief eval: 63% instead of 84% with
+the wrapper). One task failed to start in round 1 in both arms. Cost is at API prices.
+
+| Round | Tasks | Claude Code | Argos | Turns | Cost per task | Tests passed |
+|---|---|---|---|---|---|---|
+| edit 5 | 9 | 181.3k | 137.5k (-24%) | 9.2 / 7.2 | $0.097 / $0.089 (-8%) | 8/9 vs 9/9 |
+| edit 6 | 10 | 170.2k | 151.0k (-11%) | 8.1 / 7.4 | $0.099 / $0.096 (-3%) | 9/10 vs 10/10 |
+| edit 7 | 10 | 152.3k | 144.7k (-5%) | 7.5 / 7.0 | $0.079 / $0.063 (-20%) | 9/10 vs 9/10 |
+| edit 8 | 10 | 166.8k | 146.4k (-12%) | 8.3 / 7.0 | $0.078 / $0.065 (-17%) | 9/10 vs 10/10 |
+
+Over these four rounds: 167k against 145k tokens (-13%), $0.088 against $0.078 per task (-11%),
+tests passed 35/39 without Argos and 38/39 with it, so $0.098 against $0.080 per passing change
+(-18%). All ten tasks come from one codebase.
