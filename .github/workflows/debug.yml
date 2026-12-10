@@ -3,25 +3,18 @@ on:
   push:
     branches: [ci-debug]
 jobs:
-  swift:
-    runs-on: ${{ matrix.os }}
+  fts5:
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        node: ['22.13', '24']
+        node: ['22.13', '22.14', '22.15', '22.16', '22.17', '22.18', '22', '23.4', '23']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '${{ matrix.node }}', cache: npm }
+        with: { node-version: '${{ matrix.node }}' }
       - run: npm ci
       - run: |
           set +e
-          node debug/swift.mjs >/dev/null 2>&1; echo "R natural=$?"
-          node --liftoff-only debug/swift.mjs >/dev/null 2>&1; echo "R liftoffonly=$?"
-          node --no-wasm-dynamic-tiering debug/swift.mjs >/dev/null 2>&1; echo "R notiering=$?"
-          node --no-wasm-tier-up debug/swift.mjs >/dev/null 2>&1; echo "R notierup=$?"
-          node --liftoff-only --test test/languages.test.mjs >/dev/null 2>&1; echo "R testliftoff=$?"
-          node --liftoff-only --test test/*.test.mjs >/dev/null 2>&1; echo "R alltestsliftoff=$?"
-          node --test test/*.test.mjs >/dev/null 2>&1; echo "R alltests=$?"
-          ls -la grammars/tree-sitter-swift.wasm
+          node -e "const {DatabaseSync}=require('node:sqlite');new DatabaseSync(':memory:').exec('CREATE VIRTUAL TABLE t USING fts5(a)')" 2>/dev/null; echo "R fts5=$? $(node --version)"
+          node debug/swift.mjs >/dev/null 2>&1; echo "R swift=$? $(node --version)"
