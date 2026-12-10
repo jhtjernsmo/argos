@@ -3,15 +3,20 @@ on:
   push:
     branches: [ci-debug]
 jobs:
-  flags:
+  load:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        flags: ['', '--no-opt', '--no-maglev', '--no-opt --no-maglev', '--no-wasm-lazy-compilation', '--single-threaded', '--max-semi-space-size=64']
+        node: ['22.13', '24', '26']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '24', cache: npm }
+        with: { node-version: '${{ matrix.node }}', cache: npm }
       - run: npm ci
-      - run: node ${{ matrix.flags }} --test --test-isolation=none test/languages.test.mjs
+      - run: |
+          for l in typescript tsx javascript python rust go java csharp cpp ruby php bash swift kotlin dart lua elixir scala zig c solidity; do
+            node debug/load.mjs $l >/dev/null 2>&1; echo "$l natural=$?"
+          done
+          node debug/load.mjs all >/dev/null 2>&1; echo "all natural=$?"
+          node debug/load.mjs all exit >/dev/null 2>&1; echo "all process.exit=$?"
