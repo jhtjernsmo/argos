@@ -193,3 +193,8 @@ nav a[aria-current="page"] { color: var(--ink); }
   .ref td:last-child { min-width: 0; }
   .ref td:first-child { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* live view section: show the whole recording, no crop */
+figure.shot { margin-top: 28px; }
+figure.shot img, .hero figure.shot img { height: auto; object-fit: contain; }
+figure.shot figcaption { padding: 10px 14px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }

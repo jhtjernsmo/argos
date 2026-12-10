@@ -52,12 +52,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
 <nav><div class="wrap">
   <a class="mark" href="#">Argos</a>
-  <div class="links"><a href="#how">Slik virker den</a><a href="#benchmark">Målinger</a><a href="#private">Personvern</a><a href="#setup">Oppsett</a><a href="../docs/">Dokumentasjon</a><a href="#faq">Spørsmål</a></div>
+  <div class="links"><a href="#how">Slik virker den</a><a href="#live">Live-visning</a><a href="#benchmark">Målinger</a><a href="#private">Personvern</a><a href="#setup">Oppsett</a><a href="../docs/">Dokumentasjon</a><a href="#faq">Spørsmål</a></div>
   <div class="end"><a class="lang mob" href="../docs/">Docs</a><a class="lang" href="../" hreflang="en" lang="en">English</a><a class="gh" href="https://github.com/jhtjernsmo/argos">GitHub</a></div>
 </div></nav>
 
@@ -149,6 +149,17 @@ used 3 times in 2 files</pre>
 test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
     </div>
   </div>
+</div></section>
+
+<section id="live"><div class="wrap">
+  <div class="intro">
+    <h2>Se agenten jobbe</h2>
+    <p>Kjør <code>argos</code> ved siden av økten og åpne siden den viser. Hver fil er en boks med størrelse etter antall linjer. Filene briefen foreslo får en ramme, og filene agenten leser og endrer lyser opp mens den jobber, ved siden av stegene, tokens, kostnad og hva Argos sparte. Den kjører på 127.0.0.1 og henter ingenting fra internett.</p>
+  </div>
+  <figure class="shot">
+    <img src="../live.gif" width="1000" height="594" loading="lazy" alt="Argos sin live-visning som spiller av en ekte Claude Code-økt: foreslåtte filer med blå ramme, endrede filer markert, steg og kostnad til høyre">
+    <figcaption>En ekte økt: Claude Code med Sonnet legger til to testkjørere i Argos selv, 7 steg, $0.08. Spilt av med noen steg i sekundet.</figcaption>
+  </figure>
 </div></section>
 
 <section id="benchmark"><div class="wrap">
