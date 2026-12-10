@@ -86,8 +86,10 @@ describe('read outline', () => {
   })
 
   it('reads which files a cat prints whole', () => {
-    assert.deepEqual(catFiles('cat src/a.ts src/b.ts', '/r'), ['/r/src/a.ts', '/r/src/b.ts'])
-    assert.deepEqual(catFiles('cd src && cat a.ts; cat b.ts', '/r'), ['/r/src/a.ts', '/r/src/b.ts'])
+    const r = path.resolve('/r')
+    const ab = [path.join(r, 'src/a.ts'), path.join(r, 'src/b.ts')]
+    assert.deepEqual(catFiles('cat src/a.ts src/b.ts', r), ab)
+    assert.deepEqual(catFiles('cd src && cat a.ts; cat b.ts', r), ab)
     assert.equal(catFiles('cat src/a.ts | head -40', '/r'), null)
     assert.equal(catFiles('cat -n src/a.ts', '/r'), null)
     assert.equal(catFiles('cat src/a.ts > copy.ts', '/r'), null)

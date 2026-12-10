@@ -43,7 +43,6 @@
     "test": "node --liftoff-only --test test/*.test.mjs"
   },
   "dependencies": {
-    "@vscode/tree-sitter-wasm": "^0.3.1",
-    "three": "^0.187.0"
+    "@vscode/tree-sitter-wasm": "^0.3.1"
   }
 }

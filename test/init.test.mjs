@@ -93,7 +93,7 @@ describe('launcher', () => {
   it('uses npx when Argos runs from npm, and the checkout itself otherwise', () => {
     assert.equal(launcherFor('/home/me/.npm/_npx/1a2b/node_modules/argos-map/bin/argos.mjs'), NPX_LAUNCHER)
     assert.equal(launcherFor('/usr/lib/node_modules/argos-map/bin/argos.mjs'), NPX_LAUNCHER)
-    assert.deepEqual(launcherFor('/home/me/code/argos/bin/argos.mjs'), { command: 'node', args: ['--liftoff-only', '/home/me/code/argos/bin/argos.mjs'] })
+    assert.deepEqual(launcherFor('/home/me/code/argos/bin/argos.mjs'), { command: 'node', args: ['--liftoff-only', path.resolve('/home/me/code/argos/bin/argos.mjs')] })
   })
 
   it('writes the checkout launcher into hooks and servers, and finds them again', () => {

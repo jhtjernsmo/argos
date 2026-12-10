@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { groupOf, layoutMap, ROOT_GROUP } from '../src/layout.mjs'
+import { squarify } from '../web/treemap.js'
 import { costOf, priceFor } from '../src/pricing.mjs'
 import { countLines, isSkipped, parseChurn, parseHistory } from '../src/repo.mjs'
 import { safeJoin } from '../src/server.mjs'
@@ -68,19 +69,22 @@ describe('layout', () => {
     assert.equal(groupOf('README.md'), ROOT_GROUP)
   })
 
-  it('keeps islands apart', () => {
+  it('sums lines per folder area, largest first, the same way twice', () => {
     const map = layoutMap({ name: 'app', files })
-    for (const a of map.islands) for (const b of map.islands) {
-      if (a === b) continue
-      assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r + b.r, `${a.name} overlaps ${b.name}`)
-    }
+    assert.deepEqual(map.groups.map((g) => [g.name, g.lines]), [['crates/core', 920], ['ui', 400], [ROOT_GROUP, 80]])
+    assert.equal(map.lines, 1400)
+    assert.deepEqual(layoutMap({ name: 'app', files }), map)
   })
 
-  it('places every file inside its island and gives the same map twice', () => {
-    const map = layoutMap({ name: 'app', files })
-    assert.equal(map.islands.flatMap((i) => i.files).length, files.length)
-    for (const i of map.islands) for (const f of i.files) assert.ok(Math.hypot(f.x - i.x, f.y - i.y) < i.r)
-    assert.deepEqual(layoutMap({ name: 'app', files }), map)
+  it('fills the rectangle with boxes in proportion to their lines', () => {
+    const boxes = squarify(files.map((f) => ({ ...f, value: f.lines })), { x: 0, y: 0, w: 300, h: 200 })
+    assert.equal(boxes.length, files.length)
+    const total = files.reduce((s, f) => s + f.lines, 0)
+    for (const b of boxes) {
+      assert.ok(Math.abs((b.w * b.h) / (300 * 200) - b.lines / total) < 1e-9, b.path)
+      assert.ok(b.x >= -1e-9 && b.y >= -1e-9 && b.x + b.w <= 300 + 1e-9 && b.y + b.h <= 200 + 1e-9, b.path)
+    }
+    assert.deepEqual(squarify([{ value: 0 }], { x: 0, y: 0, w: 10, h: 10 }), [])
   })
 })
 
@@ -200,9 +204,10 @@ describe('pricing', () => {
 
 describe('server paths', () => {
   it('refuses paths that leave the web folder', () => {
-    assert.equal(safeJoin('/srv/web', '../secret'), '/srv/web/secret')
-    assert.equal(safeJoin('/srv/web', '%2e%2e/%2e%2e/etc/passwd'), '/srv/web/etc/passwd')
-    assert.equal(safeJoin('/srv/web', 'app.js'), '/srv/web/app.js')
+    const web = path.resolve('/srv/web')
+    assert.equal(safeJoin(web, '../secret'), path.join(web, 'secret'))
+    assert.equal(safeJoin(web, '%2e%2e/%2e%2e/etc/passwd'), path.join(web, 'etc/passwd'))
+    assert.equal(safeJoin(web, 'app.js'), path.join(web, 'app.js'))
   })
 })
 
