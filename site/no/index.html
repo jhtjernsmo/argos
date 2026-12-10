@@ -238,6 +238,7 @@ Argos saved about 41.3k tokens in the last 7 days.
     <details><summary>Bruker Argos en AI-modell eller embeddings?</summary><p>Nei. Rangeringen bygger på tekst og struktur: symbolnavn, signaturer, importer og git-historikk. Det gjør den rask, gratis og forutsigbar, uten modell å laste ned eller API-nøkkel å sette opp.</p></details>
     <details><summary>Hvilke agenter virker Argos med?</summary><p>Hookene er laget for Claude Code. MCP-serveren virker med alle agenter som støtter MCP over stdio, som Cursor og Codex, gjennom <code>npx -y argos-map mcp</code>.</p></details>
     <details><summary>Hvilke språk indekserer Argos?</summary><p>Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. Markdown-dokumenter deles opp i seksjoner etter overskrift. GDScript og andre filer uten grammatikk indekseres likevel etter navn.</p></details>
+    <details><summary>Kan jeg se hvor godt Argos treffer i mitt eget arbeid?</summary><p>Ja, hvis du slår det på. <code>argos feedback on</code> starter en lokal logg over hva briefen foreslo for hver forespørsel, og hvilke filer agenten så åpnet og endret. <code>argos feedback</code> viser treffraten og hvor den bommet. Loggen inneholder bare filstier og symbolnavn, aldri prompter eller kode, og <code>argos feedback clear</code> sletter den.</p></details>
   </div>
 </div></section>
 <script type="application/ld+json">
@@ -283,6 +284,14 @@ Argos saved about 41.3k tokens in the last 7 days.
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. Markdown-dokumenter deles opp i seksjoner etter overskrift. GDScript og andre filer uten grammatikk indekseres likevel etter navn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jeg se hvor godt Argos treffer i mitt eget arbeid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja, hvis du slår det på. argos feedback on starter en lokal logg over hva briefen foreslo for hver forespørsel, og hvilke filer agenten så åpnet og endret. argos feedback viser treffraten og hvor den bommet. Loggen inneholder bare filstier og symbolnavn, aldri prompter eller kode, og argos feedback clear sletter den."
    }
   }
  ]

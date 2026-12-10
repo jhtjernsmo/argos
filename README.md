@@ -101,10 +101,17 @@ Tip: `alias argos="node /path/to/argos/bin/argos.mjs"`.
 
 Parsed with tree-sitter (symbols, references and imports): TypeScript, TSX, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Bash, Swift, Kotlin, Dart, Lua, Elixir, Scala, Zig and Solidity. Markdown files are split into sections by heading, so a long README or design note gets an outline and the brief can point at the right section; sections never push code down the ranking. Other text files (GDScript, SQL, Vue, Svelte and more) are indexed by their words.
 
+## Feedback log
+
+How well does the brief do on your own work, not just on a benchmark? `argos feedback on` starts an opt-in local log. For each request that gets a brief it records what Argos **suggested**, and then which files the agent **opened** and **edited** before the next request, under one task id. Files you mark with `argos feedback relevant <task> <file>` are kept apart, since a file can matter without being edited. `argos feedback` shows the hit rates by task type and the files the brief missed.
+
+It stores paths, symbol names, task ids and times only, never your prompt or code, in `~/.cache/argos/feedback.jsonl`. `argos feedback off` stops it and keeps the log; `argos feedback clear` deletes it. Details in the [docs](https://jhtjernsmo.github.io/argos/docs/#feedback).
+
 ## Privacy
 
 - **No network.** Argos never makes a request. There is no telemetry.
 - **No model.** Ranking is lexical and structural: names, signatures, imports, the reference graph and git history.
+- **Nothing is logged unless you ask.** The savings log holds token counts; the feedback log is off until you turn it on and never holds prompts or code.
 - **The index stays out of your repository.** It is a SQLite file in `~/.cache/argos`; delete it any time.
 
 Your agent still talks to its own model provider as before. Argos only changes what it reads.
@@ -125,6 +132,7 @@ argos mcp [folder]                 MCP server over stdio
 argos squeeze                      shorten test output on stdin to failures and summary
 argos doctor [folder]              check the setup and say what to fix
 argos savings [days]               what the hooks saved you, from a local log
+argos feedback [on|off|clear]      opt-in log: what the brief suggested, what the agent opened and edited
 ```
 
 Configuration is a handful of environment variables; see the [docs](https://jhtjernsmo.github.io/argos/docs/#config).
@@ -171,7 +179,6 @@ npm test            # node --test, no other tooling
 
 - Publish to npm
 - Smaller, sharper briefs for edit tasks (where Argos does not save yet)
-- A local log of what Argos suggested against what the agent opened, to measure the brief in real use
 - `argos uninstall`
 
 ## License

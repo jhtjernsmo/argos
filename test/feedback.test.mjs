@@ -1,0 +1,107 @@
+// The opt-in feedback log: briefs, what the agent opened and edited after them, and manual marks.
+
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { after, before, describe, it } from 'node:test'
+import { setTimeout as sleep } from 'node:timers/promises'
+import {
+  briefSuggestions, clearFeedback, feedbackEnabled, feedbackFile, feedbackReport, logBrief, markRelevant, setFeedback, taskType,
+} from '../src/feedback.mjs'
+
+const BRIEF = `Argos index: the code most likely relevant to this request (a ranking, not a verdict):
+src/cart.ts (120 lines)
+  10-30  export function total(cart: Cart): number
+  40-55  export function addItem(cart: Cart, item: Item)
+src/money.ts (20 lines)
+  1-5  export function formatKr(ore: number): string
+Read those line ranges directly, or call mcp__argos__context for the code itself.`
+
+const SYMBOLS = { 'src/cart.ts:10': 'total', 'src/cart.ts:40': 'addItem', 'src/money.ts:1': 'formatKr' }
+const db = { prepare: () => ({ get: (file, line) => (SYMBOLS[`${file}:${line}`] ? { name: SYMBOLS[`${file}:${line}`] } : undefined) }) }
+
+let dir
+let root
+let transcript
+const saved = process.env.ARGOS_CACHE_DIR
+
+function toolLine(ts, name, file) {
+  return JSON.stringify({ type: 'assistant', cwd: root, timestamp: new Date(ts).toISOString(), message: { content: [{ type: 'tool_use', id: `t${ts}`, name, input: { file_path: path.join(root, file) } }] } })
+}
+
+before(() => {
+  dir = mkdtempSync(path.join(tmpdir(), 'argos-fb-'))
+  root = path.join(dir, 'shop')
+  transcript = path.join(dir, 'session.jsonl')
+  process.env.ARGOS_CACHE_DIR = path.join(dir, 'cache')
+})
+
+after(() => {
+  if (saved === undefined) delete process.env.ARGOS_CACHE_DIR
+  else process.env.ARGOS_CACHE_DIR = saved
+  rmSync(dir, { recursive: true, force: true })
+})
+
+describe('feedback log', () => {
+  it('reads the suggested files and span lines from both brief formats', () => {
+    assert.deepEqual([...briefSuggestions(BRIEF)], [['src/cart.ts', [10, 40]], ['src/money.ts', [1]]])
+    assert.deepEqual([...briefSuggestions('### src/a.ts:3-9\ncode\n### src/a.ts:20-25\n')], [['src/a.ts', [3, 20]]])
+  })
+
+  it('labels the kind of task without keeping the text', () => {
+    assert.equal(taskType('Fix the crash when the cart is empty'), 'fix')
+    assert.equal(taskType('Add a discount field to orders'), 'feature')
+    assert.equal(taskType('Where is the VAT computed?'), 'question')
+    assert.equal(taskType('Hello there'), 'other')
+  })
+
+  it('logs nothing while off, which is the default', () => {
+    assert.equal(feedbackEnabled(), false)
+    assert.equal(logBrief(db, { root, payload: { session_id: 's1', prompt: 'fix the cart total' }, brief: BRIEF }), null)
+  })
+
+  it('links suggestions, opened and edited files to one task id, and never stores the prompt', async () => {
+    setFeedback(true)
+    const payload = { session_id: 's1', transcript_path: transcript, prompt: 'fix the cart total secret-words' }
+    const first = logBrief(db, { root, payload, brief: BRIEF })
+    const t0 = Date.now()
+    writeFileSync(transcript, [toolLine(t0 + 5, 'Read', 'src/cart.ts'), toolLine(t0 + 6, 'Edit', 'src/cart.ts'), toolLine(t0 + 7, 'Edit', 'src/tax.ts')].join('\n') + '\n')
+    await sleep(30)
+    const second = logBrief(db, { root, payload: { ...payload, prompt: 'add a test for addItem' }, brief: BRIEF })
+    assert.match(first, /^[0-9a-f]{8}$/)
+    assert.notEqual(first, second)
+
+    const log = readFileSync(feedbackFile(), 'utf8')
+    assert.ok(!log.includes('secret-words'), 'the prompt is not stored')
+    const entries = log.trim().split('\n').map((l) => JSON.parse(l))
+    const task = entries.find((e) => e.task === first && e.event === 'task')
+    assert.deepEqual(task.suggested, [{ path: 'src/cart.ts', symbols: ['total', 'addItem'] }, { path: 'src/money.ts', symbols: ['formatKr'] }])
+    assert.equal(task.type, 'fix')
+    const outcome = entries.find((e) => e.task === first && e.event === 'outcome')
+    assert.deepEqual(outcome.opened, ['src/cart.ts'])
+    assert.deepEqual(outcome.edited, ['src/cart.ts', 'src/tax.ts'])
+  })
+
+  it('reports hits and misses, and keeps manual relevance apart from edits', () => {
+    const [first] = readFileSync(feedbackFile(), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((e) => e.event === 'task').map((e) => e.task)
+    assert.equal(markRelevant(first, ['src/money.ts'], true), true)
+    assert.equal(markRelevant('nope', ['x'], true), false)
+    const r = feedbackReport({ now: Date.now() + 31 * 60_000 }) // the second task settles once its session is quiet
+    assert.equal(r.tasks, 2)
+    assert.equal(r.totals.suggested, 4)
+    assert.equal(r.totals.edited, 1)
+    assert.equal(r.totals.editedAll, 2)
+    assert.equal(r.totals.relevant, 1)
+    assert.deepEqual(r.misses, { 'src/tax.ts': 1 })
+    assert.match(r.text, /edited files the brief named\s+1 {2}of 2 edited \(50%\)/)
+  })
+
+  it('off keeps the log, clear deletes it', () => {
+    setFeedback(false)
+    assert.equal(feedbackEnabled(), false)
+    assert.ok(readFileSync(feedbackFile(), 'utf8').length > 0)
+    assert.ok(clearFeedback() > 0)
+    assert.equal(feedbackReport().tasks, 0)
+  })
+})

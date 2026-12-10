@@ -18,6 +18,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { buildContext } from './index/context.mjs'
+import { logBrief } from './feedback.mjs'
 import { search } from './index/search.mjs'
 import { indexPath } from './index/store.mjs'
 import { openRepoIndex } from './index/repo-index.mjs'
@@ -266,7 +267,10 @@ export async function runHook(payload, { self = `"${process.execPath}" "${proces
     await index.refresh({ force: true })
     const event = payload.hook_event_name
     let context = null
-    if (event === 'UserPromptSubmit') context = promptBrief(index.db, payload.prompt, { root, budget: Number(process.env.ARGOS_HOOK_BUDGET) || 0 })
+    if (event === 'UserPromptSubmit') {
+      context = promptBrief(index.db, payload.prompt, { root, budget: Number(process.env.ARGOS_HOOK_BUDGET) || 0 })
+      logBrief(index.db, { root, payload, brief: context })
+    }
     else if (event === 'PostToolUse' && payload.tool_name === 'Grep') context = grepNote(index.db, payload.tool_input?.pattern)
     else if (event === 'PostToolUse' && shellCommand(payload)) {
       const pattern = bashPattern(shellCommand(payload))

@@ -72,6 +72,7 @@
       <li><a href="#cli">CLI</a></li>
       <li><a href="#config">Configuration</a></li>
       <li><a href="#savings">Savings and doctor</a></li>
+      <li><a href="#feedback">Feedback log</a></li>
       <li><a href="#benchmark">Benchmark</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
     </ul>
@@ -167,6 +168,8 @@ npx argos-map doctor     <span class="m"># check that everything is wired up</sp
         <tr><td><code>argos squeeze</code></td><td>Shorten test or build output on stdin to failures and summary.</td></tr>
         <tr><td><code>argos doctor [folder]</code></td><td>Check the setup and say what to fix. Exits with 1 when something fails.</td></tr>
         <tr><td><code>argos savings [days]</code></td><td>What the hooks saved (default: the last 7 days).</td></tr>
+        <tr><td><code>argos feedback [on|off|clear]</code></td><td>Opt-in log of what the brief suggested and what the agent opened and edited. Without an argument: the report for the last 30 days. See <a href="#feedback">Feedback log</a>.</td></tr>
+        <tr><td><code>argos feedback relevant &lt;task&gt; &lt;file&gt;…</code></td><td>Mark files of a logged task as relevant (or <code>irrelevant</code>).</td></tr>
       </table>
     </section>
 
@@ -175,10 +178,11 @@ npx argos-map doctor     <span class="m"># check that everything is wired up</sp
       <p>Argos has no config file. Defaults are chosen from the benchmark; these environment variables change them. Set them where the hook runs, for example in the <code>env</code> block of <code>.claude/settings.json</code>.</p>
       <table class="ref">
         <tr><th>Variable</th><th>Default</th><th>Effect</th></tr>
-        <tr><td><code>ARGOS_CACHE_DIR</code></td><td><code>$XDG_CACHE_HOME/argos</code> or <code>~/.cache/argos</code></td><td>Where indexes and the savings log are kept.</td></tr>
+        <tr><td><code>ARGOS_CACHE_DIR</code></td><td><code>$XDG_CACHE_HOME/argos</code> or <code>~/.cache/argos</code></td><td>Where indexes, the savings log and the feedback log are kept.</td></tr>
         <tr><td><code>ARGOS_SQUEEZE</code></td><td>on</td><td><code>0</code> turns the squeeze hook off.</td></tr>
         <tr><td><code>ARGOS_OUTLINE_MIN_LINES</code></td><td>400</td><td>Files at least this long get an outline on the first full read.</td></tr>
         <tr><td><code>ARGOS_HOOK_BUDGET</code></td><td>0</td><td>When set, the brief holds code (up to this many tokens) instead of line ranges.</td></tr>
+        <tr><td><code>ARGOS_FEEDBACK</code></td><td>as set by <code>argos feedback</code></td><td><code>0</code> keeps the feedback log off whatever the setting says.</td></tr>
         <tr><td><code>ARGOS_W_HISTORY</code></td><td>0.6</td><td>Weight of git commit messages in ranking. <code>0</code> ignores history.</td></tr>
       </table>
     </section>
@@ -211,6 +215,33 @@ ok    Claude Code MCP server
 ok    Hook run: 32 ms
 
 Everything is set up.</pre>
+    </section>
+
+    <section id="feedback">
+      <h2>Feedback log</h2>
+      <p>A benchmark says how the brief does on old commits. The feedback log says how it does on your own work. It is <b>off by default</b>; <code>argos feedback on</code> turns it on for every repository on this machine.</p>
+      <p>For each request that gets a brief, it records one task: a short task id, the time, the session, a coarse task type (fix, feature, test, refactor, docs, question, other) and the files and symbol names the brief suggested. When the next request comes in, or the session has been quiet for 30 minutes, it reads which files the agent opened and edited in between from the Claude Code session log and records them under the same task id. Files you mark by hand are kept apart, because a file can matter without being edited:</p>
+      <table class="ref">
+        <tr><th>Field</th><th>Meaning</th></tr>
+        <tr><td><code>suggested</code></td><td>Argos named the file in the brief</td></tr>
+        <tr><td><code>opened</code></td><td>the agent read it</td></tr>
+        <tr><td><code>edited</code></td><td>the agent changed it</td></tr>
+        <tr><td><code>relevant</code></td><td>you marked it with <code>argos feedback relevant &lt;task&gt; &lt;file&gt;</code></td></tr>
+      </table>
+      <p>It never stores the prompt, code or file contents: only repository-relative paths, symbol names, task ids, times, and the local paths of the repository and session log it reads from. It lives in <code>feedback.jsonl</code> in the cache folder (<code>~/.cache/argos</code>) and never leaves the machine. <code>argos feedback off</code> stops logging and keeps what is there; <code>argos feedback clear</code> deletes it.</p>
+<pre><span class="m"># example output</span>
+<span class="m">$</span> argos feedback
+Argos feedback log: on  (~/.cache/argos/feedback.jsonl)
+24 tasks with a brief in the last 30 days
+
+  files suggested                     118
+  suggested and opened                 41  35%
+  suggested and edited                 19  16%
+  edited files the brief named         19  of 31 edited (61%)
+
+Edited but not in the brief (where it missed):
+  src/api/routes.ts  (3 tasks)</pre>
+      <p>Opened and edited files come from Claude Code's session logs, so the outcome part works with Claude Code only; a file read through the shell (<code>cat</code>) counts as not opened. A request too short for a brief continues the task before it.</p>
     </section>
 
     <section id="benchmark">

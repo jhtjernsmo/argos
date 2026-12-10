@@ -238,6 +238,7 @@ Argos saved about 41.3k tokens in the last 7 days.
     <details><summary>Does Argos use an AI model or embeddings?</summary><p>No. Ranking is lexical and structural: symbol names, signatures, imports and git history. That keeps it fast, free and deterministic, with no model to download or API key to set.</p></details>
     <details><summary>Which agents does Argos work with?</summary><p>The hooks are built for Claude Code. The MCP server works with any agent that supports MCP over stdio, such as Cursor or Codex, through <code>npx -y argos-map mcp</code>.</p></details>
     <details><summary>Which languages does Argos index?</summary><p>Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. Markdown documents are split into sections by heading. GDScript and other files without a grammar are still indexed by name.</p></details>
+    <details><summary>Can I see how well Argos does on my own work?</summary><p>Yes, if you turn it on. <code>argos feedback on</code> starts a local log of what the brief suggested for each request and which files the agent then opened and edited. <code>argos feedback</code> shows the hit rate and where it missed. It holds file paths and symbol names only, never prompts or code, and <code>argos feedback clear</code> deletes it.</p></details>
   </div>
 </div></section>
 <script type="application/ld+json">
@@ -283,6 +284,14 @@ Argos saved about 41.3k tokens in the last 7 days.
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. Markdown documents are split into sections by heading. GDScript and other files without a grammar are still indexed by name."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I see how well Argos does on my own work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if you turn it on. argos feedback on starts a local log of what the brief suggested for each request and which files the agent then opened and edited. argos feedback shows the hit rate and where it missed. It holds file paths and symbol names only, never prompts or code, and argos feedback clear deletes it."
    }
   }
  ]

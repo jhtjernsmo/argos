@@ -15,6 +15,7 @@ import { diagnose, formatDiagnosis } from '../src/doctor.mjs'
 import { runHook } from '../src/hooks.mjs'
 import { AGENTS, detectAgents, initRepo, launcherFor } from '../src/init.mjs'
 import { recordSaving, savingsReport, savingsSince, tokensOf } from '../src/savings.mjs'
+import { clearFeedback, feedbackFile, feedbackReport, markRelevant, setFeedback } from '../src/feedback.mjs'
 import { saveFull, squeeze } from '../src/squeeze.mjs'
 import { openRepoIndex } from '../src/index/repo-index.mjs'
 import { layoutMap } from '../src/layout.mjs'
@@ -39,6 +40,31 @@ const DEFAULT_PORT = 4747
 const PORT_TRIES = 20
 const RESCAN_DELAY_MS = 2500
 
+function feedbackCommand([action, ...rest]) {
+  if (action === 'on') {
+    setFeedback(true)
+    return console.log(`Feedback log on. Each brief is logged to ${feedbackFile()}:\nfile paths, symbol names, task ids and times, never your prompt or code. Nothing leaves this machine.\nTurn it off with: argos feedback off (keeps the log). Delete it with: argos feedback clear`)
+  }
+  if (action === 'off') {
+    setFeedback(false)
+    return console.log(`Feedback log off. What was logged is kept in ${feedbackFile()}; delete it with: argos feedback clear`)
+  }
+  if (action === 'clear') return console.log(`Deleted the feedback log (${clearFeedback()} entries).`)
+  if (action === 'relevant' || action === 'irrelevant') {
+    const [task, ...files] = rest
+    if (!task || !files.length) {
+      process.stderr.write(`argos: usage: argos feedback ${action} <task> <file>...\n`)
+      process.exit(1)
+    }
+    if (!markRelevant(task, files, action === 'relevant')) {
+      process.stderr.write(`argos: no task ${task} in the feedback log\n`)
+      process.exit(1)
+    }
+    return console.log(`Marked ${files.length} file${files.length === 1 ? '' : 's'} ${action} for task ${task}.`)
+  }
+  return console.log(feedbackReport({ days: Number(action) || 30 }).text)
+}
+
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
 const HELP = `argos [folder] [options]          live view of the agent's session
@@ -55,6 +81,8 @@ argos hook                         Claude Code hook (JSON on stdin); set up by a
 argos squeeze                      shorten test or build output on stdin to failures and summary
 argos doctor [folder]              check the setup and say what to fix
 argos savings [days]               what the hooks saved you (default: the last 7 days)
+argos feedback [on|off|clear]      opt-in local log: what the brief suggested, what the agent opened and edited
+argos feedback relevant <task> <file>...   mark files of a task relevant (or: irrelevant)
 
 The live view follows the Claude Code session running in the repository: every
 file the agent reads or edits lights up, next to the tokens, cost and what Argos saved.
@@ -237,6 +265,7 @@ async function main() {
     return
   }
   if (positionals[0] === 'savings') return console.log(savingsReport({ days: Number(positionals[1]) || 7 }).text)
+  if (positionals[0] === 'feedback') return feedbackCommand(positionals.slice(1))
   if (COMMANDS.has(positionals[0])) return runCommand(positionals[0], positionals.slice(1), values)
 
   const root = repoRootOrExit(positionals[0] ?? '.')
