@@ -8,8 +8,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        node: ['22.13', '24', '26']
+        os: [ubuntu-latest]
+        node: ['22.13', '24']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,10 +18,10 @@ jobs:
       - run: |
           set +e
           node debug/swift.mjs >/dev/null 2>&1; echo "R natural=$?"
-          node debug/swift.mjs exit >/dev/null 2>&1; echo "R exit=$?"
-          node debug/swift.mjs really >/dev/null 2>&1; echo "R really=$?"
-          node --no-wasm-lazy-compilation debug/swift.mjs >/dev/null 2>&1; echo "R nolazy=$?"
-          node --no-liftoff debug/swift.mjs >/dev/null 2>&1; echo "R noliftoff=$?"
-          node --max-old-space-size=4096 debug/swift.mjs >/dev/null 2>&1; echo "R bigheap=$?"
-          node debug/swift.mjs 2>&1 | head -5
+          node --liftoff-only debug/swift.mjs >/dev/null 2>&1; echo "R liftoffonly=$?"
+          node --no-wasm-dynamic-tiering debug/swift.mjs >/dev/null 2>&1; echo "R notiering=$?"
+          node --no-wasm-tier-up debug/swift.mjs >/dev/null 2>&1; echo "R notierup=$?"
+          node --liftoff-only --test test/languages.test.mjs >/dev/null 2>&1; echo "R testliftoff=$?"
+          node --liftoff-only --test test/*.test.mjs >/dev/null 2>&1; echo "R alltestsliftoff=$?"
+          node --test test/*.test.mjs >/dev/null 2>&1; echo "R alltests=$?"
           ls -la grammars/tree-sitter-swift.wasm
