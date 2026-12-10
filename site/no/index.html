@@ -19,7 +19,7 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Argos: den lokale kontekstmotoren for AI-kodeagenter">
-<meta property="og:description" content="Hooks og en MCP-server som gir Claude Code riktig kode, oversikt over lange filer og bare feilende testoutput. Lokalt, uten modell. Åpen kildekode, under testing.">
+<meta property="og:description" content="Hooks og en MCP-server som gir Claude Code riktig kode, oversikt over lange filer og bare feilende testoutput. Lokalt, uten modell. Åpen kildekode, på npm som argos-map.">
 <meta property="og:url" content="https://jhtjernsmo.github.io/argos/no/">
 <meta property="og:image" content="https://jhtjernsmo.github.io/argos/og.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Argos: en lokal kodeindeks for Claude Code">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Argos: den lokale kontekstmotoren for AI-kodeagenter">
-<meta name="twitter:description" content="Hooks og en MCP-server som gir Claude Code riktig kode. Lokalt, uten modell. Åpen kildekode, under testing.">
+<meta name="twitter:description" content="Hooks og en MCP-server som gir Claude Code riktig kode. Lokalt, uten modell. Åpen kildekode, på npm som argos-map.">
 <meta name="twitter:image" content="https://jhtjernsmo.github.io/argos/og.png">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "name": "Argos",
   "alternateName": "argos-map",
-  "description": "Den lokale kontekstmotoren for AI-kodeagenter, åpen kildekode og under testing. Hooks og en MCP-server gir Claude Code de riktige funksjonene, oversikt over lange filer og forkortet testoutput.",
+  "description": "Den lokale kontekstmotoren for AI-kodeagenter, åpen kildekode og på npm som argos-map. Hooks og en MCP-server gir Claude Code de riktige funksjonene, oversikt over lange filer og forkortet testoutput.",
   "inLanguage": "nb",
   "author": { "@type": "Person", "name": "jhtjernsmo", "url": "https://github.com/jhtjernsmo" },
   "applicationCategory": "DeveloperApplication",
@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
 </head>
 <body>
 <nav><div class="wrap">
@@ -66,8 +66,8 @@
     <div>
       <h1>Den lokale kontekstmotoren for AI-kodeagenter.</h1>
       <p class="lead">Argos indekserer kodebasen din på din egen maskin og gir agenten riktig kode før den begynner å lete: funksjonene som mest sannsynlig er involvert i en forespørsel, oversikt over lange filer, og bare feilene fra testkjøringer. Ingen modell, ingen konto, ingenting forlater maskinen din.</p>
-      <div class="install soon"><div><span>Status</span> Åpen kildekode, under testing. <a href="https://github.com/jhtjernsmo/argos">Installer fra GitHub</a></div></div>
-      <p class="meta">MIT-lisensiert. Krever Node 22.16+ eller 24+ og git; ikke på npm ennå. Tallene under er fra testing på ekte prosjekter.</p>
+      <div class="install"><div><span>$</span> <code id="cmd">npx argos-map index &amp;&amp; npx argos-map init</code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Kopiert'">Kopier</button></div>
+      <p class="meta">Kjør i kodebasen din. MIT-lisensiert, krever Node 22.16+ eller 24+ og git. Tallene under er fra testing på ekte prosjekter.</p>
       <table>
         <tr><th>Per oppgave, Claude Sonnet</th><th>Claude Code</th><th>Med Argos</th><th>Endring</th></tr>
         <tr><td>Tokens</td><td>102k</td><td>86k</td><td class="good">-15 %</td></tr>
@@ -214,7 +214,7 @@ test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
 </div></section>
 
 <section id="setup"><div class="wrap">
-  <div class="intro"><h2>Oppsett</h2><p>Argos er ikke på npm ennå. Til da kloner du repoet og kjører <code>node bin/argos.mjs</code> der stegene sier <code>npx argos-map</code> (se <a href="https://github.com/jhtjernsmo/argos#quick-start">README</a>).</p></div>
+  <div class="intro"><h2>Oppsett</h2><p>Argos ligger på npm som <code>argos-map</code>; <code>npx</code> henter den, så du trenger ikke installere noe først. Kjør stegene i kodebasen du jobber i.</p></div>
   <div class="setup">
     <ol>
       <li><b>Indekser kodebasen.</b> <code>npx argos-map index</code> bygger indeksen i cache-mappen din.</li>
@@ -300,7 +300,7 @@ Argos saved about 41.3k tokens in the last 7 days.
 </script>
 
 <footer><div class="wrap">
-  <span>Argos er åpen kildekode (MIT) og under testing.</span><a href="../" hreflang="en" lang="en">English</a>
+  <span>Argos er åpen kildekode (MIT). Versjon 0.1.</span><a href="../" hreflang="en" lang="en">English</a>
   <a href="https://github.com/jhtjernsmo/argos">GitHub</a><a href="../docs/">Dokumentasjon</a><a href="#benchmark">Målinger</a><a href="#faq">Spørsmål</a>
 </div></footer>
 </body>

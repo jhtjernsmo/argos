@@ -7,13 +7,13 @@ Argos indexes your repository on your own machine and hands your coding agent th
 [![CI](https://github.com/jhtjernsmo/argos/actions/workflows/ci.yml/badge.svg)](https://github.com/jhtjernsmo/argos/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node 22.16+](https://img.shields.io/badge/node-%E2%89%A522.16-417e38)
-![Status: in testing](https://img.shields.io/badge/status-in%20testing-d9bf8c)
+[![npm](https://img.shields.io/npm/v/argos-map)](https://www.npmjs.com/package/argos-map)
 
 [Website](https://jhtjernsmo.github.io/argos/) · [Docs](https://jhtjernsmo.github.io/argos/docs/) · [Benchmark](eval/README.md) · [Contributing](CONTRIBUTING.md)
 
 <p align="center"><img src="docs/live.gif" alt="The Argos live view following a real Claude Code session: files Argos suggested are outlined, files the agent reads and edits light up, and the session's steps and cost are listed on the right" width="900"></p>
 
-> **Status:** Argos works and is being tested on real projects, but it is not on npm yet. Install it from source (below). Feedback and pull requests are very welcome.
+> **Status:** version 0.1, on npm as `argos-map`. It is used daily on real projects; feedback and pull requests are very welcome.
 
 ---
 
@@ -73,18 +73,15 @@ The recording above is a real session (Sonnet, 7 turns, $0.08) adding two test r
 Requires **Node.js 22.16+ or 24+** and **git**. Tested on Linux, macOS and Windows.
 
 ```sh
-git clone https://github.com/jhtjernsmo/argos.git
-cd argos && npm install
-
 cd /path/to/your-repo
-node /path/to/argos/bin/argos.mjs index    # build the index (seconds)
-node /path/to/argos/bin/argos.mjs init     # hooks, MCP server and a short note for your agents
-node /path/to/argos/bin/argos.mjs doctor   # check that everything is wired up
+npx argos-map index    # build the index (seconds)
+npx argos-map init     # hooks, MCP server and a short note for your agents
+npx argos-map doctor   # check that everything is wired up
 ```
 
-Then start Claude Code in the repository as usual and approve the `argos` server when it asks. Run from a checkout, `init` points the hooks at that checkout. Once Argos is on npm, the same commands become `npx argos-map index`, `npx argos-map init` and so on.
+Then start Claude Code in the repository as usual and approve the `argos` server when it asks.
 
-Tip: `alias argos="node /path/to/argos/bin/argos.mjs"`.
+To work on Argos itself, clone it (`git clone https://github.com/jhtjernsmo/argos.git && cd argos && npm install`) and run `node /path/to/argos/bin/argos.mjs` where these steps say `npx argos-map`; `init` then points the hooks at that checkout.
 
 ## Supported agents
 
@@ -116,7 +113,6 @@ Argos is a ranking, not an oracle. Know where it falls short:
 - **References are matched by name.** The reference graph links a use to definitions with the same name, so `impact` and `path` can miss calls through dynamic dispatch, reflection or generated code, and can mix up functions that share a common name.
 - **Full support is for Claude Code.** Codex gets the hooks through its shell tool only; Cursor and other agents get the MCP tools, which agents call less often than they use hooks. The feedback log reads Claude Code session logs only.
 - **Some files are left out or only partly parsed.** Files over 2 MB are not indexed, files over 1 MB are indexed by their words only, and languages without a grammar here get no references.
-- **Not on npm yet.** Install from source for now.
 
 ## Privacy
 

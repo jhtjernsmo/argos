@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
 </head>
 <body>
 <nav><div class="wrap">
@@ -82,7 +82,7 @@
   <article class="doc">
     <p class="crumb"><a href="../">Argos</a> / Docs</p>
     <h1>Argos documentation</h1>
-    <div class="install soon"><div><span>Status</span> Open source, in testing. Not on npm yet: until it is, run <code>node bin/argos.mjs</code> from a checkout where these docs say <code>npx argos-map</code>.</div></div>
+    <div class="install"><div><span>$</span> <code id="cmd">npx argos-map index &amp;&amp; npx argos-map init</code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
 
     <section id="overview">
       <h2>Overview</h2>
@@ -266,7 +266,6 @@ node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init \
         <li><b>References are matched by name.</b> <code>impact</code> and <code>path</code> can miss calls through dynamic dispatch, reflection or generated code, and can mix up functions that share a common name.</li>
         <li><b>Full support is for Claude Code.</b> Codex gets the hooks through its shell tool only; Cursor and other agents get the MCP tools. The feedback log reads Claude Code session logs only.</li>
         <li><b>Some files are left out or only partly parsed.</b> Files over 2 MB are not indexed, files over 1 MB are indexed by their words only, and languages without a grammar get no references.</li>
-        <li><b>Not on npm yet.</b> Install from source for now.</li>
       </ul>
     </section>
 
@@ -289,7 +288,7 @@ node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init \
 </div>
 
 <footer><div class="wrap">
-  <span>Argos is open source (MIT) and in testing.</span>
+  <span>Argos is open source (MIT). Version 0.1.</span>
   <a href="../">Home</a><a href="https://github.com/jhtjernsmo/argos">GitHub</a>
 </div></footer>
 <script>
