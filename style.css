@@ -1,0 +1,137 @@
+/* Mobile first: the base rules are the phone layout; wider screens add columns. */
+:root {
+  --bg: #0f1615; --panel: #141d1c; --line: #24302e;
+  --ink: #e6ecea; --soft: #b7c3c0; --muted: #8c9a97;
+  --sea: #7cc2b3; --sand: #d9bf8c; --rust: #e08a62;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --pad: 20px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.6; }
+a { color: inherit; }
+code { font-family: var(--mono); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* nav: wordmark and GitHub on phones, section links from tablet up */
+nav { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(15,22,21,.92); backdrop-filter: blur(8px); z-index: 10; }
+nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; font-size: 14.5px; }
+nav .mark { font-weight: 600; font-size: 18px; margin-right: auto; text-decoration: none; }
+nav .links { display: none; gap: 26px; }
+nav .links a { color: var(--muted); text-decoration: none; }
+nav .links a:hover { color: var(--ink); }
+nav .gh { text-decoration: none; border: 1px solid var(--line); background: var(--panel); padding: 6px 12px; border-radius: 6px; }
+
+h1 { font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; }
+h2 { font-weight: 500; font-size: 25px; line-height: 1.25; letter-spacing: -.01em; }
+h3 { font-weight: 600; font-size: 17px; }
+
+.hero { display: grid; gap: 40px; padding: 40px 0 56px; }
+.lead { margin-top: 16px; font-size: 17px; color: var(--soft); }
+.install { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; font-family: var(--mono); font-size: 15px; }
+.install span { color: var(--muted); }
+.install.soon { font-family: var(--sans, inherit); }
+.install.soon span { color: var(--sand, var(--sea)); margin-right: 10px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.install button { font: inherit; font-size: 13px; background: none; border: 0; color: var(--sea); cursor: pointer; padding: 6px 0 6px 10px; }
+.meta { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+
+/* tables: label above figures on phones, so nothing has to squeeze */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 500; color: var(--muted); padding: 0 8px 8px 0; border-bottom: 1px solid var(--line); vertical-align: bottom; font-size: 13px; line-height: 1.35; }
+td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13.5px; }
+td:first-child { font-family: inherit; font-size: 14px; }
+th:not(:first-child), td:not(:first-child) { text-align: right; white-space: nowrap; }
+th:last-child, td:last-child { padding-right: 0; }
+td.good { color: var(--sea); }
+td.bad { color: var(--rust); }
+td.wide { text-align: right; font-family: inherit; color: var(--soft); white-space: normal; }
+.hero table { margin-top: 32px; }
+.src { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.runs .tasks { display: none; }
+
+figure { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.chrome { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; }
+.chrome b { font-weight: 500; color: var(--ink); }
+.chrome .stats { display: none; }
+.chrome .live { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.chrome .live i { width: 7px; height: 7px; border-radius: 50%; background: #5fc28f; }
+figure img { display: block; width: 100%; height: 240px; object-fit: cover; object-position: 55% 55%; }
+figcaption { padding: 11px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+
+section { border-top: 1px solid var(--line); padding: 56px 0; }
+.intro { max-width: 640px; }
+.intro p { margin-top: 12px; color: var(--soft); }
+
+.steps { margin-top: 32px; display: grid; gap: 16px; }
+.step { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.step > div { padding: 20px; }
+.step .when { font-family: var(--mono); font-size: 12.5px; color: var(--sand); }
+.step h3 { margin-top: 4px; }
+.step p { margin-top: 6px; color: var(--soft); font-size: 15px; }
+pre { margin: 0; padding: 18px 20px; background: var(--panel); font-family: var(--mono); font-size: 12px; line-height: 1.65; color: #cdd6d3; white-space: pre-wrap; overflow-wrap: anywhere; border-top: 1px solid var(--line); }
+.m { color: var(--muted); } .a { color: var(--sea); } .s { color: var(--sand); } .u { color: #fff; }
+
+.bench { margin-top: 32px; display: grid; gap: 40px; }
+.bench h3 { margin-bottom: 12px; }
+.method { font-size: 15px; color: var(--soft); }
+.method ul { padding-left: 18px; }
+.method li { margin-top: 8px; }
+.note { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 14px; color: var(--soft); }
+.note code { color: var(--ink); word-break: break-word; }
+
+.cols { margin-top: 32px; display: grid; gap: 28px; }
+.cols p { margin-top: 6px; color: var(--soft); font-size: 15px; }
+
+.setup { margin-top: 28px; display: grid; gap: 32px; }
+.setup ol { padding-left: 20px; color: var(--soft); font-size: 15px; }
+.setup li { margin-top: 14px; }
+.setup li b { color: var(--ink); font-weight: 500; }
+.setup li code { font-size: 13px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
+.setup pre { border: 1px solid var(--line); border-radius: 10px; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13.5px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+footer span { flex-basis: 100%; }
+footer a { text-decoration: none; }
+
+/* tablet */
+@media (min-width: 700px) {
+  :root { --pad: 40px; }
+  h1 { font-size: 40px; }
+  h2 { font-size: 28px; }
+  nav .wrap { height: 64px; }
+  nav .links { display: flex; }
+  .chrome .stats { display: inline; }
+  figure img { height: 380px; }
+  pre { font-size: 13px; padding: 22px 24px; white-space: pre; overflow-x: auto; }
+  .runs .tasks { display: table-cell; }
+  .cols { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  section { padding: 80px 0; }
+  footer span { flex-basis: auto; margin-right: auto; }
+}
+
+/* desktop */
+@media (min-width: 1080px) {
+  :root { --pad: 56px; }
+  h1 { font-size: 44px; }
+  h2 { font-size: 30px; }
+  .hero { grid-template-columns: 480px 1fr; gap: 56px; padding: 72px 0 96px; }
+  figure img { height: 470px; }
+  .steps { gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .step { display: grid; grid-template-columns: 380px 1fr; border: 0; border-radius: 0; }
+  .step + .step { border-top: 1px solid var(--line); }
+  .step > div { padding: 28px; border-right: 1px solid var(--line); }
+  .step pre { border-top: 0; }
+  .bench { grid-template-columns: 1fr 380px; gap: 56px; }
+  .setup { grid-template-columns: 1fr 1fr; gap: 56px; }
+  section { padding: 88px 0; }
+}
+
+.faq { margin-top: 24px; max-width: 760px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 18px 28px 18px 0; font-weight: 500; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 4px; top: 16px; color: var(--muted); font-family: var(--mono); }
+.faq details[open] summary::after { content: '−'; }
+.faq p { padding: 0 0 20px; color: var(--soft); font-size: 15px; }
+.faq code { font-size: 13.5px; color: var(--ink); }
