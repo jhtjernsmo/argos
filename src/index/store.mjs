@@ -1,7 +1,7 @@
 // The on-disk index: one SQLite file per repository in the user's cache folder (never in the repo).
 
 import { createHash } from 'node:crypto'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
@@ -37,10 +37,19 @@ CREATE VIRTUAL TABLE IF NOT EXISTS file_fts USING fts5(path, words, body, tokeni
 CREATE VIRTUAL TABLE IF NOT EXISTS history_fts USING fts5(path UNINDEXED, words, tokenize = 'unicode61 remove_diacritics 2');
 `
 
+function realPath(dir) {
+  try {
+    return realpathSync(path.resolve(dir))
+  } catch {
+    return path.resolve(dir)
+  }
+}
+
 /** Where the index for `root` lives: $ARGOS_CACHE_DIR, $XDG_CACHE_HOME/argos or ~/.cache/argos. */
 export function indexPath(root, env = process.env) {
   const base = env.ARGOS_CACHE_DIR || path.join(env.XDG_CACHE_HOME || path.join(homedir(), '.cache'), 'argos')
-  const id = createHash('sha1').update(path.resolve(root)).digest('hex').slice(0, 12)
+  // The real path, so /var/x and /private/var/x (macOS) or a symlinked checkout share one index.
+  const id = createHash('sha1').update(realPath(root)).digest('hex').slice(0, 12)
   return path.join(base, `${path.basename(root)}-${id}.db`)
 }
 

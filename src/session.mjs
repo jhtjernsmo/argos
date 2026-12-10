@@ -1,7 +1,7 @@
 // Follows Claude Code session logs (~/.claude/projects/<encoded cwd>/<session>.jsonl)
 // and turns new lines into map events: which file the agent touched, and token usage.
 
-import { closeSync, existsSync, openSync, readSync, readdirSync, statSync } from 'node:fs'
+import { closeSync, existsSync, openSync, readSync, readdirSync, realpathSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import path from 'node:path'
 import { StringDecoder } from 'node:string_decoder'
@@ -38,6 +38,20 @@ export function claudeProjectsDir(home = homedir()) {
 export function relativeTo(root, file) {
   if (!file || typeof file !== 'string') return null
   const abs = path.isAbsolute(file) ? file : path.join(root, file)
+  return inside(root, abs) ?? inside(realOrSelf(root), realOrSelf(abs))
+}
+
+// git gives the real path of a repository; an agent may name its files through a symlink
+// (on macOS /var is a link to /private/var), so both sides are also compared as real paths.
+function realOrSelf(p) {
+  try {
+    return realpathSync(p)
+  } catch {
+    return p
+  }
+}
+
+function inside(root, abs) {
   const rel = path.relative(root, abs)
   if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return null
   return rel.split(path.sep).join('/')
