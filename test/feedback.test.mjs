@@ -154,6 +154,35 @@ describe('feedback log', () => {
     assert.equal(outcome.partial, undefined)
   })
 
+  it('redoes the outcome when the agent goes on after a stop, and the report counts the task once', async () => {
+    const { execFileSync } = await import('node:child_process')
+    const { mkdirSync } = await import('node:fs')
+    const repo = path.join(dir, 'tworepo')
+    mkdirSync(path.join(repo, 'src'), { recursive: true })
+    const g = (...args) => execFileSync('git', ['-C', repo, ...args], { stdio: 'ignore' })
+    for (const f of ['a', 'b']) writeFileSync(path.join(repo, `src/${f}.ts`), `${f}\n`)
+    g('init', '-q')
+    g('add', '.')
+    g('-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'init')
+    const log = path.join(dir, 'two.jsonl')
+    writeFileSync(log, '')
+    setFeedback(true)
+    const payload = { session_id: 's5', transcript_path: log, prompt: 'fix the cart total' }
+    const task = logBrief(db, { root: repo, payload, brief: BRIEF })
+    writeFileSync(path.join(repo, 'src/a.ts'), 'a fixed\n')
+    await sleep(5)
+    logStop({ root: repo, payload })
+    writeFileSync(path.join(repo, 'src/b.ts'), 'b reformatted after a blocking Stop hook\n')
+    await sleep(5)
+    logStop({ root: repo, payload: { ...payload, stop_hook_active: true } })
+    const entries = readFileSync(feedbackFile(), 'utf8').trim().split('\n').map((l) => JSON.parse(l))
+    const outcomes = entries.filter((e) => e.event === 'outcome' && e.task === task)
+    assert.equal(outcomes.length, 2)
+    assert.deepEqual(outcomes.at(-1).edited.sort(), ['src/a.ts', 'src/b.ts'])
+    settleOutcomes({ now: Date.now() + 60 * 60_000 }) // nothing newer: no third outcome
+    assert.equal(readFileSync(feedbackFile(), 'utf8').split('\n').filter((l) => l.includes('"outcome"') && l.includes(task)).length, 2)
+  })
+
   it('marks a task without a stop as partial instead of reading a tree that may belong to other work', () => {
     setFeedback(true)
     const log = path.join(dir, 'nostop.jsonl')

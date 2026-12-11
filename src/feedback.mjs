@@ -197,18 +197,21 @@ function isOver(task, next, now) {
  */
 export function settleOutcomes({ now = Date.now(), session = null } = {}) {
   const entries = readEntries()
-  const done = new Set(entries.filter((e) => e.event === 'outcome').map((e) => e.task))
+  // The latest outcome of a task wins, so a later stop (a Stop hook made the agent go on) can redo it.
+  const done = new Map(entries.filter((e) => e.event === 'outcome').map((e) => [e.task, e]))
   const tasks = entries.filter((e) => e.event === 'task')
   const stops = entries.filter((e) => e.event === 'stop')
   const cache = new Map()
   let settled = 0
   for (const t of tasks) {
-    if (done.has(t.task) || (session && t.session !== session)) continue
+    if (session && t.session !== session) continue
     const next = tasks.find((x) => x.session === t.session && Date.parse(x.ts) > Date.parse(t.ts))
     // The agent's last stop before the next request: the work tree as it left it. A request can end in
     // more than one stop when a Stop hook makes the agent go on, so the last one counts.
     const stop = stops.filter((s) => s.session === t.session && s.ts >= t.ts && (!next || s.ts < next.ts)).at(-1)
     if (!stop && !isOver(t, next, now)) continue
+    const prior = done.get(t.task)
+    if (prior && (!stop || (prior.stop && prior.stop >= stop.ts))) continue // nothing newer to settle from
     if (!cache.has(t.transcript)) cache.set(t.transcript, sessionEvents(t.transcript, t.root))
     const events = cache.get(t.transcript)
     if (!events) continue
@@ -223,7 +226,7 @@ export function settleOutcomes({ now = Date.now(), session = null } = {}) {
     // Changes between the stop and the next request came from outside the agent (a person, another session).
     const outside = Boolean(stop && next && changedBetween(t.root, stop.state, next.state).length)
     append({
-      v: 1, event: 'outcome', task: t.task, ts: new Date(now).toISOString(), opened: files(OPENED), edited,
+      v: 1, event: 'outcome', task: t.task, ts: new Date(now).toISOString(), opened: files(OPENED), edited, ...(stop ? { stop: stop.ts } : {}),
       ...(after ? {} : { partial: true }), ...(outside ? { outside: true } : {}),
     })
     settled++
