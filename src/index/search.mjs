@@ -81,14 +81,24 @@ function mentionedFiles(files, query) {
   return out
 }
 
+/** A word and its plural ("task", "tasks"), so a file named after a collection matches the word. */
+function withPlural(word) {
+  return word.length < 3 || word.endsWith('s') ? [word] : [word, `${word}s`]
+}
+
 /** Multipliers for files under a folder (or with a file name) the query names, when that name is rare. */
 function folderBoosts(files, terms) {
   const want = new Set(terms)
+  // File names also match the plural ("task" finds tasks.rs). Folders match only as written, so "test"
+  // in a request doesn't lift a whole tests/ folder.
+  const wantFile = new Set(terms.flatMap(withPlural))
   const count = new Map()
   const parts = new Map()
   for (const f of files) {
     const segs = f.path.toLowerCase().split('/')
-    const names = new Set([...segs.slice(0, -1), segs[segs.length - 1].replace(/\.[^.]+$/, '')].filter((x) => want.has(x) && !GENERIC_FOLDERS.has(x)))
+    const stem = segs[segs.length - 1].replace(/\.[^.]+$/, '')
+    const named = [...segs.slice(0, -1).filter((x) => want.has(x)), ...(wantFile.has(stem) ? [stem] : [])]
+    const names = new Set(named.filter((x) => !GENERIC_FOLDERS.has(x)))
     parts.set(f.id, names)
     for (const n of names) count.set(n, (count.get(n) ?? 0) + 1)
   }

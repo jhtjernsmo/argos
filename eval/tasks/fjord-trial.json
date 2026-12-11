@@ -1,0 +1,98 @@
+[
+ {
+  "id": "reject-impossible-due-dates",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Due dates like 2026-02-31 or 2026-04-31 are accepted when creating or editing a task (and by the due-task listing), because only the month 1-12 and day 1-31 ranges are checked. Reject dates that don't exist on the calendar, leap years included (2028-02-29 ok, 2026-02-29 not), and add tests.",
+  "gold": [
+   "crates/fjord-core/src/tasks.rs"
+  ]
+ },
+ {
+  "id": "no-subtasks-under-archived-parent",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Creating a new task with a parent that is archived succeeds and leaves an active subtask under a hidden parent, while nesting an existing task under an archived parent is correctly refused with \"an archived task can't get subtasks\". Make task creation apply the same rule and add a test.",
+  "gold": [
+   "crates/fjord-core/src/tasks.rs"
+  ]
+ },
+ {
+  "id": "find-project-numeric-or-capital-slug",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "In the CLI and MCP tools, a project named e.g. \"2026\" (slug \"2026\") can't be found by its slug: the argument is parsed as an id, the id lookup fails and there's no fallback to the slug. Slugs typed with capitals (\"Bokost\" for slug \"bokost\") aren't found either. Fall back to the slug when no project has that id, match slugs case-insensitively, and add tests.",
+  "gold": [
+   "crates/fjord-core/src/projects.rs"
+  ]
+ },
+ {
+  "id": "note-folder-rename-overmatches",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Renaming a note folder also moves notes in other folders: renaming \"Work\" also moves notes in \"work/Other\" (different case), and renaming \"a_b\" also moves \"axb/y\", because the subfolder match treats _ and % as wildcards and ignores case. Only the exact folder and its real subfolders should move; add a regression test.",
+  "gold": [
+   "crates/fjord-core/src/links.rs"
+  ]
+ },
+ {
+  "id": "link-suggestions-underscore",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "The [[ link autocomplete finds nothing when the query has an underscore or percent sign: typing \"my_task\" doesn't suggest a task titled \"fix my_task\", because those characters are stripped from the query instead of escaped. Match them literally and add a test.",
+  "gold": [
+   "crates/fjord-core/src/links.rs"
+  ]
+ },
+ {
+  "id": "branch-name-validation-gaps",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Branch-name validation lets through names that git itself refuses, so starting a branch with such a name fails later with a raw git error. Examples: a name ending in \".\" (\"feat/x.\"), a part starting with \".\" (\"feat/.hidden\"), \"@{\" in the name, and \".lock\" at the end of a middle part (\"feat/x.lock/y\"). Reject these up front and extend the existing validation test.",
+  "gold": [
+   "crates/fjord-vcs/src/git.rs"
+  ]
+ },
+ {
+  "id": "overdue-uses-utc-date",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Task cards decide \"overdue\" using today's UTC date, while the Overview's \"Due this week\" uses the local date. At 00:30 in Oslo, a task due yesterday is overdue in Due this week but not on its card. Use the local calendar date for the overdue check and add a test with fake timers.",
+  "gold": [
+   "ui/src/api.ts"
+  ]
+ },
+ {
+  "id": "theme-import-nan-radius",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Importing a theme file with a non-numeric radius (e.g. \"radius\": \"big\") gives the theme a NaN radius, which becomes \"NaNpx\" in the CSS. A bad fontScale already falls back to the default; make radius fall back to its default the same way, and add a test.",
+  "gold": [
+   "ui/src/theme.ts"
+  ]
+ },
+ {
+  "id": "memo-failed-call-evicts-newer-result",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "The cache for network results (GitHub/Azure calls on the Overview) can throw away a good cached result: when an old call fails after a newer call has replaced it, the failure handler deletes the key, so the next visit fetches again. A failure should only remove its own entry; add a test.",
+  "gold": [
+   "ui/src/memo.ts"
+  ]
+ },
+ {
+  "id": "format-bytes-gigabytes",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "File sizes in the UI never go past MB: a 3 GB attachment shows as \"3072.0 MB\", and 1 048 575 bytes shows as \"1024.0 KB\" instead of moving up a unit. Add GB and make rounding at the unit boundaries pick the next unit, with tests.",
+  "gold": [
+   "ui/src/api.ts"
+  ]
+ },
+ {
+  "id": "repo-name-suggestion-trailing-chars",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "The suggested GitHub repository name made from a long project name can end in \"-\" or \".\", because it is cut to 100 characters after the leading and trailing separators were trimmed. A name with no Latin letters (e.g. \"æ¥æ¬èª\") gives an empty suggestion. Trim after cutting, give a usable fallback for empty results, and add tests.",
+  "gold": [
+   "ui/src/repoName.ts"
+  ]
+ },
+ {
+  "id": "custom-editor-label-quoted-path",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "With a custom editor command, the editor's name shown in the UI is just the first space-separated word. A quoted Windows path like \"C:\\Program Files\\Ed\\ed.exe\" {path} shows up as '\"C:\\Program', and /usr/bin/nvim-qt {path} shows the whole path. Show the program's base name (quotes removed, no folders, no .exe) and add tests.",
+  "gold": [
+   "ui/src/editor.ts"
+  ]
+ }
+]

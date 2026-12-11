@@ -17,7 +17,7 @@ const TEST_PATH = /(^|\/)(tests?|__tests__|spec)(\/|$)|[._-](test|spec)\.\w+$|^t
 
 const git = (dir, args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', maxBuffer: 1 << 28 })
 
-function localClone(repoPath) {
+export function localClone(repoPath) {
   const name = path.basename(path.resolve(repoPath))
   const dir = path.join(BASE, 'local-repos', name)
   if (!existsSync(dir)) {

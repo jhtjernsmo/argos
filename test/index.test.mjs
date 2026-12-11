@@ -201,3 +201,35 @@ describe('mcp', () => {
     assert.equal(missing.error.code, -32601)
   })
 })
+
+describe('file and folder names in the request', () => {
+  let small
+  let smallRoot
+  before(async () => {
+    smallRoot = mkdtempSync(path.join(tmpdir(), 'argos-names-'))
+    const same = 'pub fn create() {}\n'
+    const files = ['src/tasks.rs', 'src/projects.rs', 'src/board.rs', 'src/notes.rs', 'src/links.rs', 'src/sync.rs', 'src/store.rs', 'src/cli.rs', 'tests/x.rs', 'tests/y.rs']
+    for (const rel of files) {
+      mkdirSync(path.dirname(path.join(smallRoot, rel)), { recursive: true })
+      writeFileSync(path.join(smallRoot, rel), same)
+    }
+    execFileSync('git', ['-C', smallRoot, 'init', '-q'])
+    small = openRepoIndex(smallRoot, { file: path.join(smallRoot, '.git', 'argos-test.db') })
+    await small.refresh({ force: true })
+  })
+  after(() => {
+    small?.close()
+    rmSync(smallRoot, { recursive: true, force: true })
+  })
+
+  it('matches a file named after the plural of a word in the request', () => {
+    const r = search(small.db, 'create a task')
+    assert.equal(r.files[0].path, 'src/tasks.rs')
+    assert.ok(r.files[0].why.includes('folder'))
+  })
+  it('matches folder names only as written, so "test" does not lift a tests/ folder', () => {
+    const r = search(small.db, 'create a test')
+    assert.ok(!r.files.some((f) => f.path.startsWith('tests/') && f.why.includes('folder')))
+    assert.ok(search(small.db, 'create in tests').files.slice(0, 2).every((f) => f.path.startsWith('tests/')))
+  })
+})

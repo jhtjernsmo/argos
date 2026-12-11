@@ -170,3 +170,51 @@ the wrapper). One task failed to start in round 1 in both arms. Cost is at API p
 Over these four rounds: 167k against 145k tokens (-13%), $0.088 against $0.078 per task (-11%),
 tests passed 35/39 without Argos and 38/39 with it, so $0.098 against $0.080 per passing change
 (-18%). All ten tasks come from one codebase.
+
+## Brief eval and ranking log
+
+`eval/brief.mjs` checks only the prompt hook's brief (the five files it suggests), with no model and
+no tokens, so it runs on hundreds of tasks in about a minute.
+
+```sh
+node eval/brief.mjs --repos ../app,../cli                                   # commit tasks from your history
+node eval/brief.mjs --tasks eval/tasks/fjord-trial.json --repos ../fjord     # a fixed task set
+node eval/brief.mjs --repos ../app --dump before.json                        # per-task results, to diff two runs
+```
+
+Columns: **first** (a changed file is ranked first), **in brief** (a changed file is among the five),
+**gold share** (share of the changed files suggested), **MRR** (1 / position of the first changed file,
+0 if none) and **hub slots** (brief slots taken by the repository's ten most central files that the
+change did not touch).
+
+`eval/tasks/fjord-trial.json` holds the 12 tasks of a field trial on Fjord (2026-12-11): real bugs,
+each fixed by Claude Code with Argos on and opened as a pull request. The prompts and the snapshot
+(1bec9c9) stay fixed so later ranking changes are scored on the same input. In that trial the brief
+named a changed file in 8 of 12 tasks and ranked it first in 3.
+
+Ranking experiments on 2026-12-11, one factor at a time (fjord trial: first / in brief / MRR / hub
+slots | 166 commits from eight local repositories: the same). Kept: plural file names.
+
+| Change | Fjord trial | Commits |
+|---|---|---|
+| Baseline | 33 / 75 / 0.47 / 1.08 | 45 / 85 / 0.60 / 0.96 |
+| Centrality prior 0.35 → 0.15 | 25 / 83 / 0.44 / 0.92 | 45 / 86 / 0.60 / 0.81 |
+| Centrality prior → 0 | 25 / 75 / 0.41 / 0.92 | 46 / 84 / 0.60 / 0.73 |
+| Commit history weight 0.6 → 0.3 | 42 / 75 / 0.50 / 1.17 | 43 / 83 / 0.58 / 0.95 |
+| Commit history weight → 0 | 42 / 67 / 0.50 / 1.17 | 41 / 80 / 0.56 / 0.95 |
+| Extra symbols per file 0.3 → 0.15 | 33 / 75 / 0.47 / 1.25 | 43 / 84 / 0.59 / 0.95 |
+| Extra symbols per file → 0 | 33 / 75 / 0.46 / 1.25 | 39 / 84 / 0.57 / 0.90 |
+| Churn prior → 0 | 33 / 75 / 0.47 / 1.17 | 43 / 83 / 0.59 / 0.95 |
+| Drop "…, and add tests." from the request | 25 / 75 / 0.44 / 1.67 | 45 / 85 / 0.60 / 0.96 |
+| Symbols over 150 lines × 0.5 | 33 / 75 / 0.45 / 1.08 | 43 / 83 / 0.58 / 0.98 |
+| Plural for file and folder names | 33 / 92 / 0.55 / 1.00 | 43 / 84 / 0.58 / 0.97 |
+| **Plural for file names only (kept)** | **42 / 92 / 0.59 / 1.08** | **44 / 85 / 0.59 / 0.96** |
+| Plural file names + centrality 0.15 | 50 / 83 / 0.60 / 0.92 | 43 / 86 / 0.59 / 0.82 |
+
+What they showed: central files (an MCP tool list, a CLI test file, a 2500-line lib.rs) reach the
+brief because they match many words of almost any request, and multipliers then pick the winner
+among near-equal text scores. Dropping "add tests" let the test penalty apply, and the freed slots went
+to other central files. Plural folder names lifted whole `tests/` folders when a request said "a unit
+test". File names in the plural ("task" for `tasks.rs`) fired in about 58 of the 166 commit tasks and
+moved the first place in two of them, both to a file the request names. Twelve tasks are a small
+sample: one task is eight points.

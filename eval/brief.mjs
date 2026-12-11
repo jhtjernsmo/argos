@@ -4,17 +4,19 @@
 // hundreds of tasks and guide ranking work between the (expensive, noisy) agent evals.
 //
 //   node eval/brief.mjs --repos ../my-app,../my-cli [--per-repo 60] [--show]
+//   node eval/brief.mjs --tasks eval/tasks/fjord-trial.json --repos ../fjord   (a fixed task set)
 
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { search } from '../src/index/search.mjs'
 import { openRepoIndex } from '../src/index/repo-index.mjs'
-import { commitTasks } from './commits.mjs'
+import { commitTasks, localClone } from './commits.mjs'
 import { BASE } from './run.mjs'
 
 const BRIEF_FILES = 5 // what the hook shows
+const HUB_FILES = 10 // the most central files of a repository, by graph rank
 const WRAPPERS = {
   edit: (task) => `Make the change described below in this repository: edit the code, then run the tests that
 cover it and fix what breaks. Keep the change focused. When you are done, reply with one line saying what you changed.
@@ -31,6 +33,8 @@ const { values } = parseArgs({
     show: { type: 'boolean', default: false },
     recent: { type: 'string', default: '0' }, // experiment: files of the last N commits as seeds
     wrap: { type: 'string' }, // edit: the agent eval's edit prompt around the task; casual: a short everyday one
+    dump: { type: 'string' },
+    tasks: { type: 'string' }, // JSON file of fixed tasks: [{ id, base_commit, prompt, gold }], all from the one repo in --repos
   },
 })
 if (!values.repos) throw new Error('--repos is required')
@@ -38,8 +42,22 @@ const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
 const pct = (x) => `${Math.round(x * 100)}%`.padStart(4)
 
 const rows = []
+/** A fixed task set (e.g. a field trial), so later runs score the same prompts on the same snapshot. */
+function fileTasks(repoPath, file) {
+  const clone = localClone(repoPath)
+  const name = path.basename(path.resolve(repoPath))
+  return JSON.parse(readFileSync(file, 'utf8')).map((t) => ({
+    instance_id: `${name}@${t.id}`,
+    repo: name,
+    clone,
+    base_commit: t.base_commit,
+    problem_statement: t.prompt,
+    goldFiles: t.gold,
+  }))
+}
+
 for (const repo of values.repos.split(',')) {
-  const tasks = commitTasks(repo, Number(values['per-repo']))
+  const tasks = values.tasks ? fileTasks(repo, values.tasks) : commitTasks(repo, Number(values['per-repo']))
   if (!tasks.length) continue
   const wt = path.join(BASE, 'brief-worktrees', tasks[0].repo)
   if (!existsSync(wt)) {
@@ -56,7 +74,12 @@ for (const repo of values.repos.split(',')) {
     const query = values.wrap ? WRAPPERS[values.wrap](t.problem_statement) : t.problem_statement
     const files = search(index.db, query, { limit: BRIEF_FILES, seedFiles }).files.map((f) => f.path)
     const gold = new Set(t.goldFiles)
+    const firstHit = files.findIndex((f) => gold.has(f))
+    // Central files the brief spent a slot on although the change didn't touch them.
+    const hubs = new Set(index.db.prepare(`SELECT path FROM files ORDER BY rank DESC LIMIT ${HUB_FILES}`).all().map((f) => f.path))
     const r = {
+      rr: firstHit < 0 ? 0 : 1 / (firstHit + 1),
+      hubs: files.filter((f) => hubs.has(f) && !gold.has(f)).length,
       id: t.instance_id,
       top1: gold.has(files[0]) ? 1 : 0,
       any: files.some((f) => gold.has(f)) ? 1 : 0,
@@ -69,8 +92,10 @@ for (const repo of values.repos.split(',')) {
   rows.push({ repo: tasks[0].repo, results: perRepo })
 }
 
-console.log('repo            tasks  first  in brief  gold share')
+// --dump file.json writes every task's result, so two configurations can be compared task by task.
+if (values.dump) writeFileSync(values.dump, JSON.stringify(rows.flatMap((r) => r.results), null, 1))
+console.log('repo            tasks  first  in brief  gold share   MRR  hub slots')
 const all = rows.flatMap((r) => r.results)
 for (const { repo, results } of [...rows, { repo: 'all', results: all }]) {
-  console.log(`${repo.padEnd(16)}${String(results.length).padStart(5)}  ${pct(mean(results.map((r) => r.top1)))}   ${pct(mean(results.map((r) => r.any)))}      ${pct(mean(results.map((r) => r.share)))}`)
+  console.log(`${repo.padEnd(16)}${String(results.length).padStart(5)}  ${pct(mean(results.map((r) => r.top1)))}   ${pct(mean(results.map((r) => r.any)))}      ${pct(mean(results.map((r) => r.share)))}    ${mean(results.map((r) => r.rr)).toFixed(2)}  ${mean(results.map((r) => r.hubs)).toFixed(2)}`)
 }
