@@ -83,6 +83,8 @@ Arms: `base` (Claude Code with Read, Grep and Glob), `argos` (plus the MCP serve
 (plus the note `argos init` puts in CLAUDE.md) and `hook` (the MCP server plus the hooks `argos init`
 installs). User settings, hooks and plugins are left out so every arm runs the same plain Claude Code.
 It uses the `claude` login on the machine: a subscription counts against its limits, an API key is billed.
+Each task's checkout is deleted after its run, since one with installed packages and build output can
+take several gigabytes; pass `--keep-worktrees` to keep them for a look afterwards.
 
 Use your own repositories. Models know the SWE-bench repositories from training: on them Claude went
 straight to the right file in two or three turns with or without Argos, so they measure nothing here.

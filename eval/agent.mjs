@@ -11,7 +11,7 @@
 // project) so both arms run the same plain Claude Code.
 
 import { execFileSync, spawn } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
@@ -47,6 +47,7 @@ const { values } = parseArgs({
     'test-cmd': { type: 'string' },
     'setup-cmd': { type: 'string' }, // run in each fresh worktree before the agent starts (e.g. link node_modules) // edit mode: run after each task in the worktree; exit 0 = pass
     out: { type: 'string', default: fileURLToPath(new URL('./results', import.meta.url)) },
+    'keep-worktrees': { type: 'boolean', default: false }, // keep each task's checkout (with its build output) after the run
   },
 })
 const log = (m) => process.stderr.write(`${m}\n`)
@@ -248,6 +249,18 @@ async function runArm(row, arm, clone, goldFiles, runDir) {
   } catch (err) {
     log(`  ${row.instance_id} ${arm}: FAILED ${err.message}`)
     return { error: err.message }
+  } finally {
+    // a checkout with installed packages and build output takes gigabytes; hundreds of them filled a disk
+    if (!values['keep-worktrees']) removeCheckout(clone, wt)
+  }
+}
+
+function removeCheckout(clone, dir) {
+  try {
+    execFileSync('git', ['-C', clone, 'worktree', 'remove', '--force', dir], { stdio: 'ignore' })
+  } catch {
+    rmSync(dir, { recursive: true, force: true })
+    execFileSync('git', ['-C', clone, 'worktree', 'prune'], { stdio: 'ignore' })
   }
 }
 

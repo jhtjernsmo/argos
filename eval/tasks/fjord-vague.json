@@ -1,0 +1,417 @@
+[
+ {
+  "id": "h-bf6dc72",
+  "origin": "history",
+  "base_commit": "0d88c9c9cb81f8248299b251793fb7d54ea33f1b",
+  "prompt": "My assistant hooked into Fjord asks me to approve literally everything, even just listing projects. Can it know which actions are harmless lookups vs ones that change stuff or talk to GitHub, so I can auto-allow the safe ones?",
+  "gold": [
+   "crates/fjord-cli/src/mcp.rs"
+  ],
+  "leak": [
+   "allow"
+  ],
+  "overlap": 0.2,
+  "has_literal": false
+ },
+ {
+  "id": "h-fc63f73",
+  "origin": "history",
+  "base_commit": "ad6bb58663e981c55b221a1323c23cb350f5eeb7",
+  "prompt": "The standup on the overview is unreadable when I've worked on a task with lots of subtasks, every single one gets its own line and I can't tell what they belong to. Could they be grouped under the parent?",
+  "gold": [
+   "ui/src/components/Standup.tsx",
+   "ui/src/i18n.ts",
+   "ui/src/standup.ts"
+  ],
+  "leak": [
+   "standup",
+   "worked"
+  ],
+  "overlap": 0.43,
+  "has_literal": false
+ },
+ {
+  "id": "h-c2cdd05",
+  "origin": "history",
+  "base_commit": "16b46b3f3b6dcfeab7ff70b3068600f046fd599c",
+  "prompt": "Our repo has hundreds of branches and the Git tab just dumps them all in one endless list. Need a way to search. Also on AI-made subtasks the parent line runs right under the AI tag, looks broken.",
+  "gold": [
+   "ui/src/branchList.ts",
+   "ui/src/components/GitView.tsx",
+   "ui/src/i18n.ts"
+  ],
+  "leak": [],
+  "overlap": 0.25,
+  "has_literal": false
+ },
+ {
+  "id": "h-c6f38da",
+  "origin": "history",
+  "base_commit": "a2e85e676aa54031c7d773d19c58fe2fa62c1beb",
+  "prompt": "Is there any way to do the Azure Boards import from the terminal instead of opening the desktop app? And I'd like to see which Azure work items my imported tasks came from.",
+  "gold": [
+   "crates/fjord-cli/src/main.rs",
+   "crates/fjord-cli/src/output.rs"
+  ],
+  "leak": [],
+  "overlap": 0.39,
+  "has_literal": false
+ },
+ {
+  "id": "h-a2e85e6",
+  "origin": "history",
+  "base_commit": "1ed4975ca13229ef0cc96165992d3ae7e7a9a6cd",
+  "prompt": "When I'm cd'd into a repo, I want one command that tells me which project and task this folder/branch is tied to, ideally with output my editor plugin can read.",
+  "gold": [
+   "crates/fjord-cli/src/main.rs",
+   "crates/fjord-cli/src/output.rs",
+   "crates/fjord-vcs/src/lib.rs"
+  ],
+  "leak": [
+   "output"
+  ],
+  "overlap": 0.35,
+  "has_literal": false
+ },
+ {
+  "id": "h-3165c7f",
+  "origin": "history",
+  "base_commit": "b3e10c232f801dcacb7b54c1d4dc0d205e3c55fd",
+  "prompt": "the sidebar eats half my board and I can't hide or shrink it. something like VS Code's collapse-to-icons would be great",
+  "gold": [
+   "ui/src/App.tsx",
+   "ui/src/components/Sidebar.tsx",
+   "ui/src/i18n.ts",
+   "ui/src/keymap.ts",
+   "ui/src/sidebarPref.ts"
+  ],
+  "leak": [
+   "collapse",
+   "icons",
+   "sidebar",
+   "vs"
+  ],
+  "overlap": 0.5,
+  "has_literal": false
+ },
+ {
+  "id": "h-9ea0bed",
+  "origin": "history",
+  "base_commit": "cbd6936894d28b886a42a05c1a1ef395caee0c9d",
+  "prompt": "On my laptop Fjord opens bigger than the screen, and with my second monitor plugged in it sometimes sits half on each one. Annoying to drag it back every time.",
+  "gold": [
+   "src-tauri/src/lib.rs",
+   "src-tauri/src/window_fit.rs"
+  ],
+  "leak": [
+   "bigger",
+   "laptop",
+   "monitor",
+   "screen",
+   "second",
+   "than"
+  ],
+  "overlap": 0.47,
+  "has_literal": false
+ },
+ {
+  "id": "h-f94bfb5",
+  "origin": "history",
+  "base_commit": "6ba1aa44e039aa866c776abc27f885ba9b9c1d4e",
+  "prompt": "Can I change the order projects are listed in? I'd love alphabetical or recently used instead of the fixed order everywhere.",
+  "gold": [
+   "ui/src/App.tsx",
+   "ui/src/components/Sidebar.tsx",
+   "ui/src/i18n.ts",
+   "ui/src/projectSort.ts"
+  ],
+  "leak": [
+   "alphabetical",
+   "recently",
+   "used"
+  ],
+  "overlap": 0.45,
+  "has_literal": false
+ },
+ {
+  "id": "h-fc327df",
+  "origin": "history",
+  "base_commit": "fd3ae166574c10f9a9b36901b9a552a2d252bd67",
+  "prompt": "Pull requests won't load on the Git tab and all I get is \"access denied or rate limited (403)\". What does that even mean, what am I supposed to fix?",
+  "gold": [
+   "crates/fjord-vcs/src/azure.rs",
+   "crates/fjord-vcs/src/github.rs",
+   "ui/src/components/GitView.tsx",
+   "ui/src/i18n.ts"
+  ],
+  "leak": [
+   "access",
+   "denied",
+   "limited",
+   "rate"
+  ],
+  "overlap": 0.5,
+  "has_literal": true
+ },
+ {
+  "id": "h-d27fe19",
+  "origin": "history",
+  "base_commit": "55464ede677e848b305ce24dacc266910cdefeda",
+  "prompt": "Clicked a link in a note and the webpage replaced the whole app window, had to restart. Also http and mailto links don't open at all. Links should just go to my browser/mail client.",
+  "gold": [
+   "src-tauri/src/git_commands.rs",
+   "ui/src/components/NoteMarkdown.tsx",
+   "ui/src/externalLinks.ts",
+   "ui/src/main.tsx"
+  ],
+  "leak": [
+   "browser",
+   "http",
+   "mail",
+   "mailto"
+  ],
+  "overlap": 0.48,
+  "has_literal": false
+ },
+ {
+  "id": "h-55464ed",
+  "origin": "history",
+  "base_commit": "660034a281f9072f4ab6fdb74a50b2a62027e91d",
+  "prompt": "I write mermaid flowcharts in my task descriptions like I do on GitHub, but here they just show up as a code block. Any chance they could actually be drawn?",
+  "gold": [
+   "ui/src/components/Mermaid.tsx",
+   "ui/src/components/NoteMarkdown.tsx",
+   "ui/src/components/TaskPanel.tsx"
+  ],
+  "leak": [
+   "block",
+   "descriptions",
+   "drawn",
+   "mermaid"
+  ],
+  "overlap": 0.32,
+  "has_literal": false
+ },
+ {
+  "id": "h-660034a",
+  "origin": "history",
+  "base_commit": "b6b1a61faf2bf970a70f64ebd1d18c4262b39b2b",
+  "prompt": "Dragging cards between columns on my big monitor is flaky. If I drop near the top of a column nothing happens or it lands somewhere weird, I have to aim for the very bottom.",
+  "gold": [
+   "ui/src/components/Board.tsx"
+  ],
+  "leak": [
+   "big",
+   "bottom",
+   "drop",
+   "near"
+  ],
+  "overlap": 0.3,
+  "has_literal": false
+ },
+ {
+  "id": "h-b2a68f9",
+  "origin": "history",
+  "base_commit": "e8f56e19fa65a09e17aabb1f6a4ce6be51644791",
+  "prompt": "When someone sets a work item to Active in Azure, the imported task here doesn't budge from its column. Only closed items ever move. Shouldn't it follow along to in progress?",
+  "gold": [
+   "crates/fjord-core/src/imports.rs",
+   "crates/fjord-core/src/schema.rs",
+   "crates/fjord-vcs/src/lib.rs"
+  ],
+  "leak": [],
+  "overlap": 0.57,
+  "has_literal": false
+ },
+ {
+  "id": "h-e8f56e1",
+  "origin": "history",
+  "base_commit": "92eba728fc73be124524d4346040d67ccfc05664",
+  "prompt": "I have a 'Resolved' column, but whenever a PR merges or an Azure item closes, the task gets yanked out of it into Done. And why do I have to tick a box for 'Closed' to count as finished?",
+  "gold": [
+   "crates/fjord-core/src/statuses.rs",
+   "crates/fjord-vcs/src/lib.rs"
+  ],
+  "leak": [
+   "box",
+   "finished",
+   "tick"
+  ],
+  "overlap": 0.67,
+  "has_literal": true
+ },
+ {
+  "id": "h-06ba27b",
+  "origin": "history",
+  "base_commit": "5e39b32fde29395f1c8f71adbafa52065abbbd98",
+  "prompt": "Azure import settings: I add a mapping row, type the org, tab to the next field and the whole row vanishes. Impossible to ever fill one in.",
+  "gold": [
+   "ui/src/components/AzureImport.tsx"
+  ],
+  "leak": [],
+  "overlap": 0.24,
+  "has_literal": false
+ },
+ {
+  "id": "h-a815001",
+  "origin": "history",
+  "base_commit": "2a8e543552ba12d77ae30fce5050f2eb958f4f51",
+  "prompt": "Tables in my notes are just a mess of pipe characters, and checklists and strikethrough don't render either. Can notes show normal markdown formatting?",
+  "gold": [
+   "ui/src/components/NoteMarkdown.tsx",
+   "ui/src/components/TaskPanel.tsx"
+  ],
+  "leak": [
+   "strikethrough",
+   "tables"
+  ],
+  "overlap": 0.21,
+  "has_literal": false
+ },
+ {
+  "id": "h-90939f3",
+  "origin": "history",
+  "base_commit": "6d33851177445ce70bace40e579cf8690a1758d8",
+  "prompt": "My Claude can see my Fjord projects and tasks but not my notes at all. I'd like it to be able to read and update notes too (deleting can stay off-limits).",
+  "gold": [
+   "crates/fjord-cli/src/mcp.rs"
+  ],
+  "leak": [],
+  "overlap": 0.44,
+  "has_literal": false
+ },
+ {
+  "id": "t-reject-impossible-due-dates",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "lol I just set a task due on 31 February and it happily took it. shouldn't it complain about dates that don't exist?",
+  "gold": [
+   "crates/fjord-core/src/tasks.rs"
+  ],
+  "leak": [
+   "dates"
+  ],
+  "overlap": 0.23,
+  "has_literal": true
+ },
+ {
+  "id": "t-no-subtasks-under-archived-parent",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "I can create a new subtask under an archived task from the command line, and then it's just hidden forever. Moving a task there gets blocked though, so why is creating allowed?",
+  "gold": [
+   "crates/fjord-core/src/tasks.rs"
+  ],
+  "leak": [
+   "creating"
+  ],
+  "overlap": 0.37,
+  "has_literal": false
+ },
+ {
+  "id": "t-find-project-numeric-or-capital-slug",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "The CLI says project not found when I type 'Bokost' with a capital B, and my project called 2026 can't be found by name at all. Why so picky?",
+  "gold": [
+   "crates/fjord-core/src/projects.rs"
+  ],
+  "leak": [],
+  "overlap": 0.33,
+  "has_literal": true
+ },
+ {
+  "id": "t-note-folder-rename-overmatches",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Renamed my Work notes folder and notes from some other similarly named folder got moved along with it. Now things are scattered all over. Only that folder should be touched.",
+  "gold": [
+   "crates/fjord-core/src/links.rs"
+  ],
+  "leak": [],
+  "overlap": 0.18,
+  "has_literal": false
+ },
+ {
+  "id": "t-link-suggestions-underscore",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "When linking with [[ the suggestions disappear as soon as I type an underscore, so I can't find tasks like my_task. Percent signs do the same.",
+  "gold": [
+   "crates/fjord-core/src/links.rs"
+  ],
+  "leak": [
+   "percent",
+   "suggestions",
+   "underscore"
+  ],
+  "overlap": 0.38,
+  "has_literal": true
+ },
+ {
+  "id": "t-branch-name-validation-gaps",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Typed a branch name ending in a dot, the app said fine, then starting the branch blew up with some cryptic git error. Can it tell me upfront if git won't accept the name?",
+  "gold": [
+   "crates/fjord-vcs/src/git.rs"
+  ],
+  "leak": [],
+  "overlap": 0.1,
+  "has_literal": false
+ },
+ {
+  "id": "t-overdue-uses-utc-date",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Right after midnight the overview says a task is overdue but its card on the board doesn't. Which one is right? They should agree.",
+  "gold": [
+   "ui/src/api.ts"
+  ],
+  "leak": [],
+  "overlap": 0.0,
+  "has_literal": false
+ },
+ {
+  "id": "t-format-bytes-gigabytes",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Why does my 3 GB attachment show as 3072.0 MB? Would be nicer if big files showed in GB.",
+  "gold": [
+   "ui/src/api.ts"
+  ],
+  "leak": [
+   "gb",
+   "mb"
+  ],
+  "overlap": 0.3,
+  "has_literal": true
+ },
+ {
+  "id": "t-repo-name-suggestion-trailing-chars",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "Creating a GitHub repo for a project with a long name suggested something ending in a dash, and for my project with a Japanese name the suggestion was just empty.",
+  "gold": [
+   "ui/src/repoName.ts"
+  ],
+  "leak": [],
+  "overlap": 0.21,
+  "has_literal": false
+ },
+ {
+  "id": "t-custom-editor-label-quoted-path",
+  "origin": "trial",
+  "base_commit": "1bec9c9a158d7cb19831e3a59483257fda16e008",
+  "prompt": "I set a custom open-in-editor command with a quoted Windows path and Fjord now calls my editor \"C:\\Program. On Linux it shows the full path. Just show the program name?",
+  "gold": [
+   "ui/src/editor.ts"
+  ],
+  "leak": [
+   "program",
+   "quoted"
+  ],
+  "overlap": 0.35,
+  "has_literal": true
+ }
+]
