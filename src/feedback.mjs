@@ -28,6 +28,7 @@ const SHOW_TASKS = 8
 const OPENED = new Set(['read'])
 const EDITED = new Set(['edit', 'write'])
 const MAX_DIRTY = 500 // a work tree with more uncommitted files than this is not snapshotted
+const MAX_HASHED_BYTES = 2_000_000 // bigger files (build output, media) are compared by size and mtime
 
 const folder = () => path.dirname(indexPath('/ledger'))
 export const feedbackFile = () => path.join(folder(), 'feedback.jsonl')
@@ -133,7 +134,9 @@ export function workTreeState(root) {
       const rel = entries[i].slice(3)
       if (status[0] === 'R' || status[0] === 'C') i++ // the next entry is the old name
       try {
-        files[rel] = createHash('sha1').update(readFileSync(path.join(root, rel))).digest('hex').slice(0, 12)
+        const file = path.join(root, rel)
+        const { size, mtimeMs } = statSync(file)
+        files[rel] = size > MAX_HASHED_BYTES ? `${size}:${Math.round(mtimeMs)}` : createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 12)
       } catch {
         files[rel] = 'deleted'
       }
@@ -196,12 +199,16 @@ export function settleOutcomes({ now = Date.now(), session = null } = {}) {
   const entries = readEntries()
   const done = new Set(entries.filter((e) => e.event === 'outcome').map((e) => e.task))
   const tasks = entries.filter((e) => e.event === 'task')
+  const stops = entries.filter((e) => e.event === 'stop')
   const cache = new Map()
   let settled = 0
   for (const t of tasks) {
     if (done.has(t.task) || (session && t.session !== session)) continue
     const next = tasks.find((x) => x.session === t.session && Date.parse(x.ts) > Date.parse(t.ts))
-    if (!isOver(t, next, now)) continue
+    // The agent's last stop before the next request: the work tree as it left it. A request can end in
+    // more than one stop when a Stop hook makes the agent go on, so the last one counts.
+    const stop = stops.filter((s) => s.session === t.session && s.ts >= t.ts && (!next || s.ts < next.ts)).at(-1)
+    if (!stop && !isOver(t, next, now)) continue
     if (!cache.has(t.transcript)) cache.set(t.transcript, sessionEvents(t.transcript, t.root))
     const events = cache.get(t.transcript)
     if (!events) continue
@@ -209,9 +216,16 @@ export function settleOutcomes({ now = Date.now(), session = null } = {}) {
     const until = next ? Date.parse(next.ts) : Infinity
     const inTask = events.filter((e) => Date.parse(e.ts) >= from && Date.parse(e.ts) < until)
     const files = (actions) => [...new Set(inTask.filter((e) => actions.has(e.action)).map((e) => e.file))]
-    const after = next ? next.state : workTreeState(t.root)
+    // Without a stop (interrupted, or installed before Stop was hooked) the tree at this moment may
+    // belong to other work, so only the session log's own edits count and the outcome is partial.
+    const after = stop?.state ?? next?.state ?? null
     const edited = [...new Set([...files(EDITED), ...changedBetween(t.root, t.state, after)])]
-    append({ v: 1, event: 'outcome', task: t.task, ts: new Date(now).toISOString(), opened: files(OPENED), edited })
+    // Changes between the stop and the next request came from outside the agent (a person, another session).
+    const outside = Boolean(stop && next && changedBetween(t.root, stop.state, next.state).length)
+    append({
+      v: 1, event: 'outcome', task: t.task, ts: new Date(now).toISOString(), opened: files(OPENED), edited,
+      ...(after ? {} : { partial: true }), ...(outside ? { outside: true } : {}),
+    })
     settled++
   }
   return settled
@@ -240,6 +254,23 @@ export function logBrief(db, { root, payload, brief }) {
     return task
   } catch {
     return null
+  }
+}
+
+/**
+ * Logs the work tree when the agent stops replying, so a task's outcome doesn't depend on what the tree
+ * looks like when it is settled (another branch by then, or other work). Never throws.
+ */
+export function logStop({ root, payload }) {
+  try {
+    if (!feedbackEnabled() || !payload?.session_id) return false
+    const entries = readEntries()
+    if (!entries.some((e) => e.event === 'task' && e.session === payload.session_id)) return false // no brief, nothing to settle
+    append({ v: 1, event: 'stop', session: payload.session_id, ts: new Date().toISOString(), state: workTreeState(root) })
+    settleOutcomes({ session: payload.session_id })
+    return true
+  } catch {
+    return false
   }
 }
 

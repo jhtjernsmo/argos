@@ -18,7 +18,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { buildContext } from './index/context.mjs'
-import { logBrief } from './feedback.mjs'
+import { logBrief, logStop } from './feedback.mjs'
 import { search } from './index/search.mjs'
 import { indexPath } from './index/store.mjs'
 import { openRepoIndex } from './index/repo-index.mjs'
@@ -262,6 +262,10 @@ export async function runHook(payload, { self = `"${process.execPath}" "${proces
   }
   const root = findRepoRoot(payload?.cwd || process.cwd())
   if (!root || !existsSync(indexPath(root))) return null // never build an index inside a hook
+  if (payload?.hook_event_name === 'Stop') {
+    logStop({ root, payload }) // the work tree as the agent left it, for the feedback log
+    return null
+  }
   const index = openRepoIndex(root)
   try {
     await index.refresh({ force: true })

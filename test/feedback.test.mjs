@@ -7,7 +7,7 @@ import path from 'node:path'
 import { after, before, describe, it } from 'node:test'
 import { setTimeout as sleep } from 'node:timers/promises'
 import {
-  briefSuggestions, clearFeedback, feedbackEnabled, feedbackFile, feedbackReport, logBrief, markRelevant, setFeedback, taskType,
+  briefSuggestions, clearFeedback, feedbackEnabled, feedbackFile, feedbackReport, logBrief, logStop, markRelevant, settleOutcomes, setFeedback, taskType,
 } from '../src/feedback.mjs'
 
 const BRIEF = `Argos index: the code most likely relevant to this request (a ranking, not a verdict):
@@ -124,6 +124,49 @@ describe('feedback log', () => {
     assert.deepEqual(outcome.edited.sort(), ['src/a.ts', 'src/b.ts'])
     const task = readFileSync(feedbackFile(), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((e) => e.task === first)
     assert.ok(!JSON.stringify(task).includes('changed by sed'), 'no file contents are stored')
+  })
+
+  it('settles a one-request session at its stop, from the tree the agent left, not the tree later on', async () => {
+    const { execFileSync } = await import('node:child_process')
+    const { mkdirSync } = await import('node:fs')
+    const repo = path.join(dir, 'stoprepo')
+    mkdirSync(path.join(repo, 'src'), { recursive: true })
+    const g = (...args) => execFileSync('git', ['-C', repo, ...args], { stdio: 'ignore' })
+    for (const f of ['a', 'b', 'c']) writeFileSync(path.join(repo, `src/${f}.ts`), `${f}\n`)
+    g('init', '-q')
+    g('add', '.')
+    g('-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'init')
+    const log = path.join(dir, 'stop.jsonl')
+    writeFileSync(log, '')
+    setFeedback(true)
+    const payload = { session_id: 's3', transcript_path: log, prompt: 'fix the cart total' }
+    const task = logBrief(db, { root: repo, payload, brief: BRIEF })
+    writeFileSync(path.join(repo, 'src/a.ts'), 'a fixed through the shell\n')
+    await sleep(5)
+    assert.equal(logStop({ root: repo, payload: { ...payload, hook_event_name: 'Stop' } }), true)
+    // later, other work on another branch: it must not leak into this task's outcome
+    g('checkout', '-q', '-b', 'other')
+    g('checkout', '-q', '--', 'src/a.ts')
+    writeFileSync(path.join(repo, 'src/c.ts'), 'c changed by someone else\n')
+    settleOutcomes({ now: Date.now() + 60 * 60_000 })
+    const outcome = readFileSync(feedbackFile(), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((e) => e.event === 'outcome' && e.task === task)
+    assert.deepEqual(outcome.edited, ['src/a.ts'])
+    assert.equal(outcome.partial, undefined)
+  })
+
+  it('marks a task without a stop as partial instead of reading a tree that may belong to other work', () => {
+    setFeedback(true)
+    const log = path.join(dir, 'nostop.jsonl')
+    writeFileSync(log, '')
+    const task = logBrief(db, { root, payload: { session_id: 's4', transcript_path: log, prompt: 'fix the cart total' }, brief: BRIEF })
+    settleOutcomes({ now: Date.now() + 31 * 60_000 })
+    const outcome = readFileSync(feedbackFile(), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((e) => e.event === 'outcome' && e.task === task)
+    assert.equal(outcome.partial, true)
+  })
+
+  it('logs no stop for a session that never got a brief', () => {
+    setFeedback(true)
+    assert.equal(logStop({ root, payload: { session_id: 'never-briefed', hook_event_name: 'Stop' } }), false)
   })
 
   it('off keeps the log, clear deletes it', () => {

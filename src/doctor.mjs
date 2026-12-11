@@ -13,7 +13,7 @@ import { headCommit } from './repo.mjs'
 
 const MIN_NODE = [22, 16]
 const SLOW_HOOK_MS = 1500 // a hook runs on every request; past this the agent feels slower
-const HOOK_EVENTS = ['UserPromptSubmit', 'PreToolUse', 'PostToolUse']
+const HOOK_EVENTS = ['UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'Stop']
 
 const pass = (label, detail = '') => ({ status: 'ok', label, detail })
 const warn = (label, detail, fix) => ({ status: 'warn', label, detail, fix })

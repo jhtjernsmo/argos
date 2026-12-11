@@ -16,11 +16,11 @@ export const CLAUDE_FILE = 'CLAUDE.md' // Claude Code reads this one
 export const AGENTS_FILE = 'AGENTS.md'
 export const MCP_FILE = '.mcp.json'
 export const SETTINGS_FILE = path.join('.claude', 'settings.json')
-const HOOKS = { UserPromptSubmit: undefined, PreToolUse: 'Read|Bash', PostToolUse: 'Grep|Bash' } // event -> tool matcher
+const HOOKS = { UserPromptSubmit: undefined, PreToolUse: 'Read|Bash', PostToolUse: 'Grep|Bash', Stop: undefined } // event -> tool matcher
 // Codex: same hook format as Claude Code, in .codex/hooks.json; no Read or Grep tools, everything goes through the shell
 export const CODEX_HOOKS_FILE = path.join('.codex', 'hooks.json')
 const CODEX_SHELL = 'Bash|shell|local_shell|exec_command'
-const CODEX_HOOKS = { UserPromptSubmit: undefined, PreToolUse: CODEX_SHELL, PostToolUse: CODEX_SHELL }
+const CODEX_HOOKS = { UserPromptSubmit: undefined, PreToolUse: CODEX_SHELL, PostToolUse: CODEX_SHELL, Stop: undefined }
 export const CODEX_CONFIG = path.join('.codex', 'config.toml')
 export const CURSOR_MCP = path.join('.cursor', 'mcp.json')
 export const AGENTS = ['claude', 'codex', 'cursor']
