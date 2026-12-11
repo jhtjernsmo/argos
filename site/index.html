@@ -65,12 +65,13 @@
   <div class="hero">
     <div>
       <h1>The local context engine for AI coding agents.</h1>
-      <p class="lead">Argos indexes your repository on your own machine and hands the agent the right code before it goes looking for it: the functions most likely involved in a request, outlines of long files, and only the failures from test runs. No model, no account, nothing leaves your machine.</p>
+      <p class="lead">Argos indexes your repository on your own machine and hands the agent the right code before it goes looking for it: the functions most likely involved in a request, outlines of long files, and only the failures from test runs. No model, no account, and Argos itself sends nothing anywhere.</p>
       <div class="install"><div><span>$</span> <code id="cmd"><span class="nw">npx argos-map index &amp;&amp;</span> <span class="nw">npx argos-map init</span></code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
       <p class="meta">Run in your repository. MIT licensed, needs Node 22.16+ or 24+ and git. The figures below are from testing on real projects.</p>
       <table>
         <tr><th>Per task, Claude Sonnet</th><th>Claude Code</th><th>With Argos</th><th>Change</th></tr>
         <tr><td>Tokens</td><td>102k</td><td>86k</td><td class="good">-15%</td></tr>
+        <tr><td>Cost</td><td>$0.048</td><td>$0.042</td><td class="good">-12%</td></tr>
         <tr><td>Agent turns</td><td>6.2</td><td>5.1</td><td class="good">-18%</td></tr>
         <tr><td>Found a changed file</td><td>20/20</td><td>20/20</td><td>same</td></tr>
       </table>
@@ -179,6 +180,15 @@ test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
       </table>
       <p class="src">Tokens per task. Changed file found in every task with and without Argos; named first in 83% of tasks with Argos and 87% without.</p>
 
+      <h3 style="margin-top:36px">Does the brief point at the right file?</h3>
+      <table class="runs">
+        <tr><th>Measure</th><th class="tasks">Tasks</th><th>Result</th></tr>
+        <tr><td>A changed file among the five suggested</td><td class="tasks">166</td><td>85%</td></tr>
+        <tr><td>A changed file suggested first</td><td class="tasks">166</td><td>45%</td></tr>
+        <tr><td>Share of the changed files suggested</td><td class="tasks">166</td><td>60%</td></tr>
+      </table>
+      <p class="src">Commits from eight private repositories, scored offline with no model: the brief gets the commit message and the code before the commit. A hit means it named a file the commit changed. This measures files, not whether every function a change needs was in the brief.</p>
+
       <h3 style="margin-top:36px">Making the change and passing the tests</h3>
       <table class="runs">
         <tr><th>Run</th><th class="tasks">Tasks</th><th>Claude Code</th><th>With Argos</th><th>Change</th></tr>
@@ -204,7 +214,7 @@ test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
 <section id="private"><div class="wrap">
   <div class="intro">
     <h2>Private by construction</h2>
-    <p>Argos never makes a network request. The index is built from your files by a parser, not by a model, so there is nothing to send anywhere.</p>
+    <p>Argos never makes a network request. The index is built from your files by a parser, not by a model, so there is nothing to send anywhere. Your agent (Claude Code, Codex or another) still sends the context it uses to its model provider as usual; Argos helps decide which code that context starts from.</p>
   </div>
   <div class="cols">
     <div><h3>No model</h3><p>Ranking is lexical and structural: names, signatures, imports and git history.</p></div>
@@ -235,9 +245,10 @@ Argos saved about 41.3k tokens in the last 7 days.
   <div class="intro"><h2>Questions</h2></div>
   <div class="faq">
     <details><summary>How does Argos reduce Claude Code token usage?</summary><p>Most of what an agent spends goes to finding code: searches, whole files opened to find one function, and test output it reads in full. Every result stays in the conversation and is sent again on each later turn. Argos gives the agent the likely functions with each request, an outline before a long file is read, and only the failures from test runs, so the agent needs fewer turns and carries less text.</p></details>
-    <details><summary>Does Argos send my code anywhere?</summary><p>No. Argos makes no network requests and has no telemetry. The index is built by a parser on your machine and stored in your cache folder. Your agent still talks to its own model provider as before; Argos only changes what it reads locally.</p></details>
+    <details><summary>Does Argos send my code anywhere?</summary><p>No. Argos makes no network requests and has no telemetry. The index is built by a parser on your machine and stored in your cache folder. Your agent (Claude Code, Codex or another) still sends the context it uses to its model provider as usual; Argos helps decide which code that context starts from.</p></details>
     <details><summary>Does Argos use an AI model or embeddings?</summary><p>No. Ranking is lexical and structural: symbol names, signatures, imports and git history. That keeps it fast, free and deterministic, with no model to download or API key to set.</p></details>
-    <details><summary>Which agents does Argos work with?</summary><p>The hooks are built for Claude Code. The MCP server works with any agent that supports MCP over stdio, such as Cursor or Codex, through <code>npx -y argos-map mcp</code>.</p></details>
+    <details><summary>Which agents does Argos work with?</summary><p><code>npx argos-map init</code> sets up every agent it finds. Claude Code gets all four hooks and the MCP tools. Codex gets the brief, the notes on grep and the squeezed test output through its own hooks, plus the MCP tools; it has no file-reading tool, so there are no outlines. Cursor gets the MCP tools and a note in AGENTS.md. Any other agent that supports MCP over stdio can use <code>npx -y argos-map mcp</code>.</p></details>
+    <details><summary>Is the index up to date while I work?</summary><p>Yes. Before every hook and every MCP call, Argos checks the files in your working tree and re-indexes the ones that changed. In tests it picked up a new file that was not committed, a changed function body, a renamed function, a renamed or deleted file, and a call added or removed in another file, all without a commit. Files ignored by git are left out. Git history, which helps the ranking, updates when you commit.</p></details>
     <details><summary>Which languages does Argos index?</summary><p>Argos parses source files with tree-sitter grammars, including TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin, Dart and more. Markdown documents are split into sections by heading. GDScript and other files without a grammar are still indexed by name.</p></details>
     <details><summary>Can I see how well Argos does on my own work?</summary><p>Yes, if you turn it on. <code>argos feedback on</code> starts a local log of what the brief suggested for each request and which files the agent then opened and edited. <code>argos feedback</code> shows the hit rate and where it missed. It holds file paths and symbol names only, never prompts or code, and <code>argos feedback clear</code> deletes it.</p></details>
   </div>
@@ -260,7 +271,7 @@ Argos saved about 41.3k tokens in the last 7 days.
    "name": "Does Argos send my code anywhere?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Argos makes no network requests and has no telemetry. The index is built by a parser on your machine and stored in your cache folder. Your agent still talks to its own model provider as before; Argos only changes what it reads locally."
+    "text": "No. Argos makes no network requests and has no telemetry. The index is built by a parser on your machine and stored in your cache folder. Your agent (Claude Code, Codex or another) still sends the context it uses to its model provider as usual; Argos helps decide which code that context starts from."
    }
   },
   {
@@ -276,7 +287,15 @@ Argos saved about 41.3k tokens in the last 7 days.
    "name": "Which agents does Argos work with?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The hooks are built for Claude Code. The MCP server works with any agent that supports MCP over stdio, such as Cursor or Codex, through npx -y argos-map mcp."
+    "text": "npx argos-map init sets up every agent it finds. Claude Code gets all four hooks and the MCP tools. Codex gets the brief, the notes on grep and the squeezed test output through its own hooks, plus the MCP tools; it has no file-reading tool, so there are no outlines. Cursor gets the MCP tools and a note in AGENTS.md. Any other agent that supports MCP over stdio can use npx -y argos-map mcp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the index up to date while I work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Before every hook and every MCP call, Argos checks the files in your working tree and re-indexes the ones that changed. In tests it picked up a new file that was not committed, a changed function body, a renamed function, a renamed or deleted file, and a call added or removed in another file, all without a commit. Files ignored by git are left out. Git history, which helps the ranking, updates when you commit."
    }
   },
   {

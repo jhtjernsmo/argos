@@ -94,6 +94,10 @@ To work on Argos itself, clone it (`git clone https://github.com/jhtjernsmo/argo
 | Cursor | `.cursor/mcp.json`, `AGENTS.md` | | yes |
 | Any MCP client | | | `argos mcp` over stdio |
 
+## Keeping up with your edits
+
+Before every hook and every MCP call, Argos checks the files in your working tree and re-indexes the ones that changed. Nothing has to be committed first. In tests it picked up a new uncommitted file, a changed function body, a renamed function, a renamed or deleted file, and a call added or removed in another file. Files ignored by git are left out. Git history, which helps the ranking, updates when you commit.
+
 ## Languages
 
 Parsed with tree-sitter (symbols, references and imports): TypeScript, TSX, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Bash, Swift, Kotlin, Dart, Lua, Elixir, Scala, Zig and Solidity. Markdown files are split into sections by heading, so a long README or design note gets an outline and the brief can point at the right section; sections never push code down the ranking. Other text files (GDScript, SQL, Vue, Svelte and more) are indexed by their words.
@@ -121,7 +125,7 @@ Argos is a ranking, not an oracle. Know where it falls short:
 - **Nothing is logged unless you ask.** The savings log holds token counts; the feedback log is off until you turn it on and never holds prompts or code.
 - **The index stays out of your repository.** It is a SQLite file in `~/.cache/argos`; delete it any time.
 
-Your agent still talks to its own model provider as before. Argos only changes what it reads.
+Your agent (Claude Code, Codex or another) still sends the context it uses to its model provider as usual; Argos helps decide which code that context starts from.
 
 ## CLI
 
@@ -172,7 +176,15 @@ node eval/agent.mjs --repos ../your-repo --per-repo 20 --arms base,argos-init
 node eval/agent.mjs --repos ../your-repo --per-repo 10 --arms base,argos-init --mode edit --test-cmd 'npm test'
 ```
 
-It runs headless Claude Code on your account. Method, all results and the ranking experiments: [eval/README.md](eval/README.md).
+To check only the brief, with no model and no tokens:
+
+```sh
+node eval/brief.mjs --repos ../your-repo,../other-repo
+```
+
+On 166 commits from eight private repositories, a changed file was among the five files the brief suggested in 85% of tasks and suggested first in 45%.
+
+The agent benchmark runs headless Claude Code on your account. Method, all results and the ranking experiments: [eval/README.md](eval/README.md).
 
 ## Contributing
 

@@ -65,12 +65,13 @@
   <div class="hero">
     <div>
       <h1>Den lokale kontekstmotoren for AI-kodeagenter.</h1>
-      <p class="lead">Argos indekserer kodebasen din på din egen maskin og gir agenten riktig kode før den begynner å lete: funksjonene som mest sannsynlig er involvert i en forespørsel, oversikt over lange filer, og bare feilene fra testkjøringer. Ingen modell, ingen konto, ingenting forlater maskinen din.</p>
+      <p class="lead">Argos indekserer kodebasen din på din egen maskin og gir agenten riktig kode før den begynner å lete: funksjonene som mest sannsynlig er involvert i en forespørsel, oversikt over lange filer, og bare feilene fra testkjøringer. Ingen modell, ingen konto, og Argos selv sender ingenting noe sted.</p>
       <div class="install"><div><span>$</span> <code id="cmd"><span class="nw">npx argos-map index &amp;&amp;</span> <span class="nw">npx argos-map init</span></code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Kopiert'">Kopier</button></div>
       <p class="meta">Kjør i kodebasen din. MIT-lisensiert, krever Node 22.16+ eller 24+ og git. Tallene under er fra testing på ekte prosjekter.</p>
       <table>
         <tr><th>Per oppgave, Claude Sonnet</th><th>Claude Code</th><th>Med Argos</th><th>Endring</th></tr>
         <tr><td>Tokens</td><td>102k</td><td>86k</td><td class="good">-15 %</td></tr>
+        <tr><td>Kostnad</td><td>$0.048</td><td>$0.042</td><td class="good">-12 %</td></tr>
         <tr><td>Steg for agenten</td><td>6,2</td><td>5,1</td><td class="good">-18 %</td></tr>
         <tr><td>Fant en endret fil</td><td>20/20</td><td>20/20</td><td>likt</td></tr>
       </table>
@@ -179,6 +180,15 @@ test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
       </table>
       <p class="src">Tokens per oppgave. En endret fil ble funnet i alle oppgaver med og uten Argos; nevnt først i 83 % av oppgavene med Argos og 87 % uten.</p>
 
+      <h3 style="margin-top:36px">Peker briefen på riktig fil?</h3>
+      <table class="runs">
+        <tr><th>Måling</th><th class="tasks">Oppgaver</th><th>Resultat</th></tr>
+        <tr><td>En endret fil blant de fem foreslåtte</td><td class="tasks">166</td><td>85 %</td></tr>
+        <tr><td>En endret fil foreslått først</td><td class="tasks">166</td><td>45 %</td></tr>
+        <tr><td>Andel av de endrede filene som ble foreslått</td><td class="tasks">166</td><td>60 %</td></tr>
+      </table>
+      <p class="src">Commits fra åtte private kodebaser, målt uten modell: briefen får commit-meldingen og koden fra før commiten. Et treff betyr at den nevnte en fil commiten endret. Dette måler filer, ikke om hver funksjon en endring trenger var med i briefen.</p>
+
       <h3 style="margin-top:36px">Gjøre endringen og bestå testene</h3>
       <table class="runs">
         <tr><th>Kjøring</th><th class="tasks">Oppgaver</th><th>Claude Code</th><th>Med Argos</th><th>Endring</th></tr>
@@ -204,7 +214,7 @@ test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
 <section id="private"><div class="wrap">
   <div class="intro">
     <h2>Privat fra grunnen av</h2>
-    <p>Argos gjør aldri nettverkskall. Indeksen bygges fra filene dine av en parser, ikke av en modell, så det finnes ingenting å sende noe sted.</p>
+    <p>Argos gjør aldri nettverkskall. Indeksen bygges fra filene dine av en parser, ikke av en modell, så det finnes ingenting å sende noe sted. Agenten din (Claude Code, Codex eller en annen) sender fortsatt konteksten den bruker til sin modelleverandør som vanlig; Argos hjelper med å velge hvilken kode den konteksten starter fra.</p>
   </div>
   <div class="cols">
     <div><h3>Ingen modell</h3><p>Rangeringen bygger på tekst og struktur: navn, signaturer, importer og git-historikk.</p></div>
@@ -235,9 +245,10 @@ Argos saved about 41.3k tokens in the last 7 days.
   <div class="intro"><h2>Spørsmål</h2></div>
   <div class="faq">
     <details><summary>Hvordan reduserer Argos tokenbruken i Claude Code?</summary><p>Det meste en agent bruker går til å finne kode: søk, hele filer som åpnes for å finne én funksjon, og testoutput den leser i sin helhet. Alt blir liggende i samtalen og sendes på nytt i hvert senere steg. Argos gir agenten de sannsynlige funksjonene med hver forespørsel, en oversikt før en lang fil leses, og bare feilene fra testkjøringer, så agenten trenger færre steg og bærer med seg mindre tekst.</p></details>
-    <details><summary>Sender Argos koden min noe sted?</summary><p>Nei. Argos gjør ingen nettverkskall og har ingen telemetri. Indeksen bygges av en parser på maskinen din og lagres i cache-mappen din. Agenten din snakker fortsatt med sin egen modelleverandør som før; Argos endrer bare hva den leser lokalt.</p></details>
+    <details><summary>Sender Argos koden min noe sted?</summary><p>Nei. Argos gjør ingen nettverkskall og har ingen telemetri. Indeksen bygges av en parser på maskinen din og lagres i cache-mappen din. Agenten din (Claude Code, Codex eller en annen) sender fortsatt konteksten den bruker til sin modelleverandør som vanlig; Argos hjelper med å velge hvilken kode den konteksten starter fra.</p></details>
     <details><summary>Bruker Argos en AI-modell eller embeddings?</summary><p>Nei. Rangeringen bygger på tekst og struktur: symbolnavn, signaturer, importer og git-historikk. Det gjør den rask, gratis og forutsigbar, uten modell å laste ned eller API-nøkkel å sette opp.</p></details>
-    <details><summary>Hvilke agenter virker Argos med?</summary><p>Hookene er laget for Claude Code. MCP-serveren virker med alle agenter som støtter MCP over stdio, som Cursor og Codex, gjennom <code>npx -y argos-map mcp</code>.</p></details>
+    <details><summary>Hvilke agenter virker Argos med?</summary><p><code>npx argos-map init</code> setter opp alle agentene den finner. Claude Code får alle fire hookene og MCP-verktøyene. Codex får briefen, notatene ved grep og komprimert testoutput gjennom sine egne hooks, pluss MCP-verktøyene; den har ikke noe verktøy for å lese filer, så den får ikke oversikter. Cursor får MCP-verktøyene og et notat i AGENTS.md. Andre agenter som støtter MCP over stdio kan bruke <code>npx -y argos-map mcp</code>.</p></details>
+    <details><summary>Er indeksen oppdatert mens jeg jobber?</summary><p>Ja. Før hver hook og hvert MCP-kall sjekker Argos filene i arbeidsmappen og indekserer de som er endret på nytt. I tester fant den en ny fil som ikke var committet, en endret funksjonskropp, en omdøpt funksjon, en omdøpt eller slettet fil, og et kall som ble lagt til eller fjernet i en annen fil, alt uten commit. Filer git ignorerer holdes utenfor. Git-historikken, som hjelper rangeringen, oppdateres når du committer.</p></details>
     <details><summary>Hvilke språk indekserer Argos?</summary><p>Argos leser kildekode med tree-sitter, blant annet TypeScript, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Swift, Kotlin og Dart. Markdown-dokumenter deles opp i seksjoner etter overskrift. GDScript og andre filer uten grammatikk indekseres likevel etter navn.</p></details>
     <details><summary>Kan jeg se hvor godt Argos treffer i mitt eget arbeid?</summary><p>Ja, hvis du slår det på. <code>argos feedback on</code> starter en lokal logg over hva briefen foreslo for hver forespørsel, og hvilke filer agenten så åpnet og endret. <code>argos feedback</code> viser treffraten og hvor den bommet. Loggen inneholder bare filstier og symbolnavn, aldri prompter eller kode, og <code>argos feedback clear</code> sletter den.</p></details>
   </div>
@@ -260,7 +271,7 @@ Argos saved about 41.3k tokens in the last 7 days.
    "name": "Sender Argos koden min noe sted?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Nei. Argos gjør ingen nettverkskall og har ingen telemetri. Indeksen bygges av en parser på maskinen din og lagres i cache-mappen din. Agenten din snakker fortsatt med sin egen modelleverandør som før; Argos endrer bare hva den leser lokalt."
+    "text": "Nei. Argos gjør ingen nettverkskall og har ingen telemetri. Indeksen bygges av en parser på maskinen din og lagres i cache-mappen din. Agenten din (Claude Code, Codex eller en annen) sender fortsatt konteksten den bruker til sin modelleverandør som vanlig; Argos hjelper med å velge hvilken kode den konteksten starter fra."
    }
   },
   {
@@ -276,7 +287,15 @@ Argos saved about 41.3k tokens in the last 7 days.
    "name": "Hvilke agenter virker Argos med?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Hookene er laget for Claude Code. MCP-serveren virker med alle agenter som støtter MCP over stdio, som Cursor og Codex, gjennom npx -y argos-map mcp."
+    "text": "npx argos-map init setter opp alle agentene den finner. Claude Code får alle fire hookene og MCP-verktøyene. Codex får briefen, notatene ved grep og komprimert testoutput gjennom sine egne hooks, pluss MCP-verktøyene; den har ikke noe verktøy for å lese filer, så den får ikke oversikter. Cursor får MCP-verktøyene og et notat i AGENTS.md. Andre agenter som støtter MCP over stdio kan bruke npx -y argos-map mcp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Er indeksen oppdatert mens jeg jobber?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Før hver hook og hvert MCP-kall sjekker Argos filene i arbeidsmappen og indekserer de som er endret på nytt. I tester fant den en ny fil som ikke var committet, en endret funksjonskropp, en omdøpt funksjon, en omdøpt eller slettet fil, og et kall som ble lagt til eller fjernet i en annen fil, alt uten commit. Filer git ignorerer holdes utenfor. Git-historikken, som hjelper rangeringen, oppdateres når du committer."
    }
   },
   {
