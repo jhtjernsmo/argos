@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://jhtjernsmo.github.io/argos/docs/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="jhtjernsmo">
-<meta name="theme-color" content="#0f1615">
+<meta name="theme-color" content="#0d1413">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Argos">
@@ -41,12 +41,11 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=9">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=10">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav><div class="wrap">
   <a class="mark" href="../">Argos</a>
   <div class="links"><a href="../#how">How it works</a><a href="../#benchmark">Benchmark</a><a href="./" aria-current="page">Docs</a><a href="../#faq">FAQ</a></div>
@@ -90,7 +89,7 @@
   </details>
   </aside>
 
-  <article class="doc">
+  <article class="doc" id="main">
     <p class="crumb"><a href="../">Argos</a> / Docs</p>
     <h1>Argos documentation</h1>
     <div class="install"><div><span>$</span> <code id="cmd"><span class="nw">npx argos-map index &amp;&amp;</span> <span class="nw">npx argos-map init</span></code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
