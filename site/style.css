@@ -235,6 +235,7 @@ section { border-top: 0; padding: 88px 0 0; } .split { display: grid; gap: 28px;
 figure { box-shadow: none; } .cols p, .setup ol, .faq p, .method, .note { font-size: 16.5px; } .setup li code, .faq code { font-size: 14.5px; }
 .faq { max-width: none; } .faq summary { font-size: 19px; } .faq p { max-width: 44em; }
 footer { margin-top: 100px; font-size: 15px; } footer a { padding: 6px 0; } footer a:hover, nav a:hover { text-decoration: underline; }
+footer span a { text-decoration: underline; text-underline-offset: 3px; }
 .docs { padding-top: 34px; } .doc h1 { font-size: clamp(36px, 4.4vw, 52px); margin-bottom: 18px; } .doc h2 { font-size: 30px; letter-spacing: -.025em; } .doc h3 { font-size: 19px; } .doc h3 .ev { font-size: 13.5px; } .doc .crumb { font-size: 15px; }
 .doc section { margin-top: 64px; } .doc pre { font-size: 14px; } .ref th, .ref td, .ref th:not(:first-child), .ref td:not(:first-child) { font-size: 15.5px; } .toc ul, .toc-h, .toc summary { font-size: 15.5px; text-transform: none; letter-spacing: 0; font-family: inherit; } .toc-h { font-weight: 500; color: var(--ink); }
 @media (min-width: 900px) {
