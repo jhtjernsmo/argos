@@ -1,6 +1,6 @@
 {
   "name": "argos-map",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The local context engine for AI coding agents: hooks and an MCP server that hand Claude Code, Codex and Cursor the relevant code, outlines of long files and squeezed test output, plus a live view. No model, no network.",
   "keywords": [
     "claude-code",
