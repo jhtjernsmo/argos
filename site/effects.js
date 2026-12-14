@@ -1,6 +1,6 @@
 // Starts the map, the request buttons and the squeezed test log. Everything here adds to text that is already on the page.
 import data from './repo-data.js'
-import { start } from './repo-map.js'
+import { start } from './repo-map.js?v=2'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 

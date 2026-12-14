@@ -15,7 +15,7 @@
 
 .trip.on .rail { display: block; position: absolute; inset: 0; }
 .stage { position: sticky; top: 56px; height: calc(100svh - 56px); overflow: hidden; }
-.stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--veil, 1); background: linear-gradient(var(--bg) calc(var(--clear, 50%) - 20px), transparent calc(var(--clear, 50%) + 70px)); }
+.stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--veil, 1); background: linear-gradient(var(--bg), transparent 60px); }
 .rail::after { content: ''; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, var(--bg)); }
 .stage canvas { display: block; width: 100%; height: 100%; }
 .trip.on .opening, .trip.on .steps-on-map { position: relative; pointer-events: none; }

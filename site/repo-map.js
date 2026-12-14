@@ -151,22 +151,23 @@ export function start(stage) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' })
   if (!gl) return null
   const u = setup(gl)
-  const pitch = document.querySelector('.pitch'), ask = document.querySelector('.ask')
+  const pitch = document.querySelector('.pitch'), ask = document.querySelector('.ask'), trip = stage.closest('.trip')
   const marks = STOPS.map((id) => document.querySelector(`[data-stop=${id}]`))
   const state = boxes.map(() => ({ lift: 0, glow: 0, tint: [...BASE] }))
   const instances = new Float32Array((groups.length + 1 + boxes.length + parts.length + 2 * 110) * STRIDE)
   let request = 0, scan = -99, scanning = false, open = 0, arc = 0, at = 0, cam = null, look = [0, 0], lookTo = [0, 0]
-  let goalPose = null, heroPose = null, clear = 0, top0 = 0
+  let goalPose = null, heroPose = null, veil = ''
   let last = 0, raf = 0, visible = true, hover = -1, W = 1, H = 1, view = null, labelKey = ''
 
   const stopNow = () => STOPS[Math.round(at)]
   const suggested = () => new Map(briefs[stopNow() === 'hero' ? request : 0])
-  // where the reader is between the stops, resting a while at each one
+  // Where the reader is between the stops, resting a while at each one. The scroll positions are measured
+  // on resize only, so scrolling never has to ask the browser for a layout.
+  let legs = []
   function progress() {
-    const mids = marks.map((m) => { const r = m.getBoundingClientRect(); return r.top + r.height / 2 - innerHeight / 2 })
-    if (mids[0] >= 0) return 0
-    for (let i = 0; i < mids.length - 1; i++) if (mids[i + 1] > 0) return i + smooth(clamp((-mids[i] / (mids[i + 1] - mids[i]) - 0.2) / 0.6))
-    return mids.length - 1
+    const y = scrollY
+    for (let i = 0; i < legs.length; i++) if (y < legs[i][1]) return i + smooth(clamp((y - legs[i][0]) / (legs[i][1] - legs[i][0])))
+    return legs.length
   }
   function wanted(i, stop, hits) {
     if (stop === 'outline') return i === GITHUB ? [0, 0, BASE] : [0, 0, DIM]
@@ -186,6 +187,7 @@ export function start(stage) {
   }
   const name = (i) => boxes[i].path.split('/').pop()
 
+  let sizes = []
   function drawLabels(stop, hits) {
     const specs = labelSpecs(stop, hits)
     if (hover >= 0 && !hits.has(hover) && stop !== 'outline') specs.push({ box: hover, text: name(hover), sub: TEXT.lines(boxes[hover].lines), cls: '' })
@@ -197,13 +199,14 @@ export function start(stage) {
         el.className = s.cls; b.textContent = s.text; i.textContent = s.sub
         el.append(b, i); return el
       }))
+      sizes = [...labels.children].map((el) => [el.offsetWidth, el.offsetHeight])
     }
     const placed = [...labels.children].map((el, i) => {
       const s = specs[i]
       let p
       if (s.box !== undefined) { const b = boxes[s.box]; p = [b.x, b.h + state[s.box].lift + 0.1, b.z] } else p = partTop[s.part]
       const [x, y] = project(view.m, p, W, H)
-      return { el, x, y, w: el.offsetWidth, h: el.offsetHeight, side: s.part !== undefined }
+      return { el, x, y, w: sizes[i][0], h: sizes[i][1], side: s.part !== undefined }
     })
     // labels share the space above their boxes: the nearest to the top moves up until it is free
     const done = []
@@ -216,7 +219,7 @@ export function start(stage) {
         top = hit.top - l.h - 6
       }
       done.push({ left, top, w: l.w, h: l.h })
-      l.el.style.visibility = stop === 'hero' && !wide() && top < top0 + 6 ? 'hidden' : ''
+      l.el.style.visibility = top < 2 ? 'hidden' : ''
       l.el.style.transform = `translate(${left}px,${top}px)`
       l.el.style.setProperty('--stem', l.side ? '0px' : `${Math.max(0, l.y - top - l.h)}px`)
       l.el.style.setProperty('--at', `${clamp(l.x - left, 8, l.w - 8)}px`)
@@ -277,13 +280,8 @@ export function start(stage) {
 
     const near = (from, to) => settle(from, to, 3.4, 0.004)
     heroPose = heroPose ? { target: heroPose.target.map((v, i) => near(v, goalPose.target[i])), yaw: goalPose.yaw, pitch: goalPose.pitch, dist: near(heroPose.dist, goalPose.dist), shift: heroPose.shift.map((v, i) => near(v, goalPose.shift[i])) } : goalPose
-    // on a phone the map sits in a gap in the text, so it scrolls along with it
-    const gone = wide() ? 0 : Math.max(0, stage.getBoundingClientRect().top - marks[0].getBoundingClientRect().top)
-    const hero = { ...heroPose, shift: [heroPose.shift[0], heroPose.shift[1] + (2 * gone) / H] }
-    const posed = (i) => (i ? pose(STOPS[i]) : hero)
+    const posed = (i) => (i ? pose(STOPS[i]) : heroPose)
     cam = blend(posed(i0), posed(i1), at - i0)
-    if (!wide()) stage.style.setProperty('--clear', `${clear - gone}px`)
-    top0 = clear - gone
     cam.yaw += look[0] * 0.07; cam.pitch += look[1] * 0.04
     view = camera(cam, W / H, FOV)
     gl.viewport(0, 0, canvas.width, canvas.height)
@@ -294,7 +292,8 @@ export function start(stage) {
     gl.bufferData(gl.ARRAY_BUFFER, out.subarray(0, n * STRIDE), gl.DYNAMIC_DRAW)
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, n)
     drawLabels(stop, hits)
-    stage.style.setProperty('--veil', clamp(1 - at * 1.6).toFixed(3))
+    const v = clamp(1 - at * 1.6).toFixed(2)
+    if (v !== veil) { veil = v; stage.style.setProperty('--veil', v) }
     if (moving && visible) wake()
   }
   const wake = () => { if (!raf && visible) raf = requestAnimationFrame(frame) }
@@ -303,13 +302,19 @@ export function start(stage) {
   const frameRequest = () => { goalPose = fit(request, room, W / H, wide() ? 34 : 50) }
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight
-    const top = marks[0].getBoundingClientRect().top, text = pitch.getBoundingClientRect(), foot = Math.min(ask.getBoundingClientRect().top - top, H)
-    clear = text.bottom - top
+    const top = trip.getBoundingClientRect().top, text = pitch.getBoundingClientRect(), asked = ask.getBoundingClientRect().top - top
+    // On a phone the stage begins in the gap below the text and scrolls with the page until it reaches the
+    // top, where it sticks. The browser does the moving: a script that did it would always be a frame late.
+    const from = wide() ? 0 : Math.round(text.bottom - top - 10)
+    stage.parentNode.style.top = `${from}px`
     const x = (px) => (px / W) * 2 - 1, y = (px) => 1 - (px / H) * 2
-    room = wide() ? [x(text.right + 100), x(W - 105), y(foot - 60), y(110)] : [x(58), x(W - 62), y(foot - 46), y(clear + 62)]
+    room = wide() ? [x(text.right + 100), x(W - 105), y(Math.min(asked, H) - 60), y(110)] : [x(58), x(W - 62), y(asked - from - 46), y(72)]
+    const page = top + scrollY, bar = parseFloat(getComputedStyle(stage).top), pinned = page + from - bar
+    const rest = marks.map((m) => { const r = m.getBoundingClientRect(); return r.top + scrollY + r.height / 2 - (H + bar) / 2 })
+    legs = rest.slice(1).map((end, i) => { const d = end - rest[i]; return [Math.max(rest[i] + d * 0.2, pinned), end - d * 0.2] })
     frameRequest()
-    const dpr = Math.min(devicePixelRatio || 1, 2)
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
+    const dpr = Math.min(devicePixelRatio || 1, wide() ? 2 : 1.75), pw = Math.round(W * dpr), ph = Math.round(H * dpr)
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph }
     wake()
   }
   // the box under the pointer, by casting a ray back through the picture
@@ -318,9 +323,10 @@ export function start(stage) {
     boxes.forEach((b, i) => { const [px, py] = project(view.m, [b.x, b.h + state[i].lift, b.z], W, H), d = Math.hypot(px - x, py - y); if (d < bestD) { best = i; bestD = d } })
     return best
   }
-  new ResizeObserver(resize).observe(canvas)
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = performance.now(); wake() }).observe(stage)
-  addEventListener('scroll', wake, { passive: true })
+  const measure = new ResizeObserver(resize)
+  measure.observe(canvas); measure.observe(trip)
+  new IntersectionObserver((seen) => { visible = seen.at(-1).isIntersecting; last = performance.now(); wake() }).observe(stage)
+  addEventListener('scroll', () => { if (progress() !== at) wake() }, { passive: true })
   still.addEventListener('change', wake)
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => {
     if (!visible || !view) return
