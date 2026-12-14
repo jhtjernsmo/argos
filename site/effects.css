@@ -74,3 +74,5 @@
 }
 @media (max-width: 360px) { .install { font-size: 12px; } .install button { padding: 0 11px; } }
 @media (prefers-reduced-motion: reduce) { .labels div, .requests button, .slider input::-webkit-slider-thumb { animation: none; transition: none; } }
+/* the Norwegian menu is longer, so it folds a little earlier */
+@media (max-width: 1140px) { :lang(nb) nav .links { display: none; } :lang(nb) nav .mob { display: block; } }

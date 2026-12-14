@@ -6,6 +6,9 @@ const SEA = [0.525, 0.839, 0.706], SAND = [0.89, 0.761, 0.478], BASE = [0.2, 0.2
 const BG = [0.051, 0.078, 0.075]
 const MAX_LIGHTS = 8
 const FOV = 0.6
+const TEXT = document.documentElement.lang.startsWith('en')
+  ? { def: (n) => `defined, used ${n} times`, once: 'used once', lines: (n) => `${n} lines` }
+  : { def: (n) => `definert, brukt ${n} ganger`, once: 'brukt én gang', lines: (n) => `${n} linjer` }
 const STRIDE = 10 // x y z, w h d, r g b, glow
 const { files, groups, briefs, outline } = data
 const indexOf = (end) => files.findIndex((f) => f[0].endsWith(end))
@@ -177,7 +180,7 @@ export function start(stage) {
 
   function labelSpecs(stop, hits) {
     if (stop === 'outline') return open > 0.75 ? parts.flatMap((p, i) => (p.fix || p.def || p.name.includes('impl GitHub') || p.name.includes('mod tests') ? [{ part: i, text: p.name.replace(/\(.*|^pub /g, ''), sub: `${p.from}-${p.to}`, cls: p.fix ? 'hit' : '' }] : [])) : []
-    if (stop === 'where') return arc > 0.6 ? [[GITHUB, 'defined, used 3 times', 'def'], [API, 'defined, used 2 times', 'def'], [COMMANDS, 'used once', 'hit']].map(([box, sub, cls]) => ({ box, text: name(box), sub, cls })) : []
+    if (stop === 'where') return arc > 0.6 ? [[GITHUB, TEXT.def(3), 'def'], [API, TEXT.def(2), 'def'], [COMMANDS, TEXT.once, 'hit']].map(([box, sub, cls]) => ({ box, text: name(box), sub, cls })) : []
     if (scanning) return []
     return [...hits].map(([box, ranges]) => ({ box, text: name(box), sub: ranges.join(', '), cls: 'hit' }))
   }
@@ -185,7 +188,7 @@ export function start(stage) {
 
   function drawLabels(stop, hits) {
     const specs = labelSpecs(stop, hits)
-    if (hover >= 0 && !hits.has(hover) && stop !== 'outline') specs.push({ box: hover, text: name(hover), sub: `${boxes[hover].lines} lines`, cls: '' })
+    if (hover >= 0 && !hits.has(hover) && stop !== 'outline') specs.push({ box: hover, text: name(hover), sub: TEXT.lines(boxes[hover].lines), cls: '' })
     const key = JSON.stringify(specs)
     if (key !== labelKey) {
       labelKey = key
