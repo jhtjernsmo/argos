@@ -51,62 +51,91 @@
 </script>
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=10">
-<script src="tabs.js" defer></script>
+<link rel="stylesheet" href="effects.css?v=1">
+<script type="module" src="effects.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav><div class="wrap">
   <a class="mark" href="#">Argos</a>
-  <div class="links"><a href="#how">How it works</a><a href="#live">Live view</a><a href="#benchmark">Benchmark</a><a href="#private">Privacy</a><a href="#setup">Setup</a><a href="docs/">Docs</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#brief">How it works</a><a href="#live">Live view</a><a href="#benchmark">Benchmark</a><a href="#private">Privacy</a><a href="#setup">Setup</a><a href="docs/">Docs</a><a href="#faq">FAQ</a></div>
   <div class="end"><a class="lang mob" href="docs/">Docs</a><a class="lang" href="no/" hreflang="nb" lang="nb">Norsk</a><a class="gh" href="https://github.com/jhtjernsmo/argos">GitHub</a></div>
 </div></nav>
 
-<main class="wrap" id="main">
-  <div class="hero">
-    <h1>The local context engine for AI coding agents</h1>
-    <div class="sub"><p class="lead">Argos indexes your repository on your own machine and hands the agent the right code before it goes looking for it: the functions most likely involved in a request, outlines of long files, and only the failures from test runs. No model, no account, and Argos itself sends nothing anywhere.</p><div><div class="install"><div><span>$</span> <code id="cmd"><span class="nw">npx argos-map index &amp;&amp;</span> <span class="nw">npx argos-map init</span></code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div><p class="meta">Run in your repository. MIT licensed, needs Node 22.16+ or 24+ and git.</p></div></div>
-    <div class="session" id="session"><div class="tabs" aria-label="What Argos does, step by step"><a href="#brief"><span>When you send a request</span>Brief</a><a href="#where"><span>After a search</span>Where</a><a href="#outline"><span>Before a long file is read</span>Outline</a><a href="#squeeze"><span>When tests or a build run</span>Squeeze</a></div><div class="panes">
-<div class="pane" id="brief"><h2><span>When you send a request</span>Brief</h2>
-<pre><span class="u">&gt; Let users edit the suggested branch name before starting a branch</span>
+<main id="main">
+<div class="trip" id="how">
+  <div class="rail" aria-hidden="true"><div class="stage"><canvas></canvas><div class="labels"></div></div></div>
+  <div class="opening" data-stop="hero"><div class="wrap">
+    <div class="pitch">
+      <h1>The local context engine for AI coding agents</h1>
+      <p class="lead">Argos indexes your repository on your own machine and hands the agent the right code before it goes looking for it: the functions most likely involved in a request, outlines of long files, and only the failures from test runs. No model, no account, and Argos itself sends nothing anywhere.</p>
+      <div class="install"><div><span>$</span> <code id="cmd"><span class="nw">npx argos-map index &amp;&amp;</span> <span class="nw">npx argos-map init</span></code></div><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
+      <p class="meta">Run in your repository. MIT licensed, needs Node 22.16+ or 24+ and git.</p>
+    </div>
+    <div class="ask">
+      <p><b>Try a request on a real repository.</b> <span role="status" data-status="Argos suggests {n} of {total} files."></span></p>
+      <div class="requests">
+        <button type="button" data-request aria-pressed="true">Sync fails silently when the GitHub token has expired</button>
+        <button type="button" data-request aria-pressed="false">Let users edit the suggested branch name before starting a branch</button>
+        <button type="button" data-request aria-pressed="false">Show a warning when a task is past its due date</button>
+        <button type="button" data-request aria-pressed="false">Sort the Azure import list by last changed</button>
+      </div>
+    </div>
+  </div></div>
+  <div class="wrap steps-on-map">
+    <div class="stop" data-stop="brief" id="brief"><div class="card">
+      <h2>When you send a request, the agent gets a brief</h2>
+<pre><span class="u">&gt; Sync fails silently when the GitHub token has expired</span>
 
 <span class="m">Argos index: the code most likely relevant to this request</span>
+<span class="a">crates/fjord-vcs/src/github.rs</span> <span class="m">(820 lines)</span>
+  610-628  fn device_poll_from(…)
 <span class="a">crates/fjord-vcs/src/lib.rs</span> <span class="m">(2514 lines)</span>
-  345-358  pub fn link_branch(store: &amp;mut Store, task_id: i64, …
-<span class="a">ui/src/components/TaskPanel.tsx</span> <span class="m">(576 lines)</span>
-  360-368  interface StartBranchProps
-  479-480  const startBranch = (k: string | null, name: string | null) =&gt;
-  371-415  function StartBranch(
-<span class="a">ui/src/api.ts</span> <span class="m">(580 lines)</span>
-  387-391  interface StartedBranch</pre>
-<p>The functions most likely involved, as line ranges, ranked from the index. The agent can read those lines directly instead of searching for them.</p></div>
-<div class="pane" id="where"><h2><span>After a search</span>Where</h2>
-<pre><span class="s">● Grep</span> start_branch_named
+  163-169  fn require_token(&amp;self)
+<span class="m">… and three more files</span></pre>
+      <p>The functions most likely involved, as line ranges, ranked from the index. The agent can read those lines directly instead of searching for them.</p>
+    </div></div>
+    <div class="stop" data-stop="where" id="where"><div class="card">
+      <h2>After a search, it knows where the name lives</h2>
+<pre><span class="s">● Grep</span> DevicePoll
 
 <span class="m">Argos index:</span>
-start_branch_named: defined at <span class="a">crates/fjord-vcs/src/lib.rs:308-335</span> (function);
-used 3 times in 2 files</pre>
-<p>A grep for a name gets one more line: where it is defined and how widely it is used. That works for the Grep tool and for grep or rg run in the shell.</p></div>
-<div class="pane" id="outline"><h2><span>Before a long file is read</span>Outline</h2>
-<pre><span class="s">● Read</span> crates/fjord-vcs/src/lib.rs
+DevicePoll: defined at <span class="s">ui/src/api.ts:266-271</span> (type), <span class="s">crates/fjord-vcs/src/github.rs:524-535</span> (enum); used 6 times in 3 files</pre>
+      <p>A grep for a name gets one more line: where it is defined and how widely it is used. That works for the Grep tool and for grep or rg run in the shell.</p>
+    </div></div>
+    <div class="stop" data-stop="outline" id="outline"><div class="card">
+      <h2>Before a long file is read, it gets the outline</h2>
+<pre><span class="s">● Read</span> crates/fjord-vcs/src/github.rs
 
-<span class="m">Argos: crates/fjord-vcs/src/lib.rs has 2514 lines (about 24k tokens).</span>
-<span class="m">Its outline, so you can read only the part you need:</span>
-  286-298  pub fn branch_for(task: &amp;Task, kind: Option&lt;&amp;str&gt;) -&gt; String
-  308-335  pub fn start_branch_named(…)
-  345-358  pub fn link_branch(…)
+<span class="m">Argos: … has 820 lines (about 7k tokens). Its outline, so you can read only the part you need:</span>
+  524-535  pub enum DevicePoll
   <span class="m">…</span>
-<span class="s">● Read</span> crates/fjord-vcs/src/lib.rs <span class="m">offset 286, limit 50</span></pre>
-<p>The first full read of a long file returns its outline instead, so the agent can read only the part it needs. Reading the whole file again is always allowed.</p></div>
-<div class="pane" id="squeeze"><h2><span>When tests or a build run</span>Squeeze</h2>
-<pre><span class="s">● Bash</span> cargo test --workspace
+  610-628  fn device_poll_from(…)
 
-<span class="m">[argos squeeze: 244 lines shown as 23; full output in /tmp/argos-squeeze/…log]</span>
-… 221 lines
-test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
-<p>Output from test and build runners is cut to failures, errors and the summary. The full log is saved to a file the agent can open if it needs it.</p></div>
-</div></div>
+<span class="s">● Read</span> crates/fjord-vcs/src/github.rs <span class="m">offset 610, limit 19</span></pre>
+      <p>The first full read of a long file returns its outline instead, so the agent can read only the part it needs. Reading the whole file again is always allowed.</p>
+    </div></div>
   </div>
-</main>
+</div>
+
+<section id="squeeze" class="squeeze"><div class="wrap">
+  <div class="words">
+    <h2>When tests run, only the failure comes back</h2>
+    <p>Output from test and build runners is cut to failures, errors and the summary. The full log is saved to a file the agent can open if it needs it.</p>
+    <p class="src">A real <code>cargo test</code> run in Fjord, with one line broken on purpose.</p>
+    <label class="slider"><span>Squeeze the log</span><input type="range" min="0" max="100" value="0" aria-describedby="log-count"></label>
+    <output id="log-count" data-text="{n} of {total} lines"></output>
+  </div>
+  <div class="log" aria-hidden="true"></div>
+  <pre class="log-text"><span class="m">[argos squeeze: 192 lines shown as 20; full output in /tmp/argos-squeeze/…log]</span>
+… 135 lines
+test github::tests::device_flow_responses_map_to_poll_states ... FAILED
+…
+panicked at crates/fjord-vcs/src/github.rs:779:9:
+assertion failed: matches!(device_poll_from(r("expired_token", None)), Ok(DevicePoll::Expired))
+…
+test result: FAILED. 82 passed; 1 failed; 1 ignored</pre>
+</div></section>
 
 <section id="measured"><div class="wrap split"><div><h2>Measured on real commits</h2><p class="src">20 tasks from commits in private repositories, three runs each. <a href="#benchmark">Method and all runs</a></p></div><div class="figures"><table>
         <tr><th>Per task, Claude Sonnet</th><th>Claude Code</th><th>With Argos</th><th>Change</th></tr>
@@ -116,9 +145,9 @@ test result: <span class="a">ok</span>. 83 passed; 0 failed; 1 ignored</pre>
         <tr><td>Found a changed file</td><td>20/20</td><td>20/20</td><td>same</td></tr>
       </table></div></div></section>
 
-<section id="how"><div class="wrap split"><h2>Where the tokens go</h2>
+<section id="tokens"><div class="wrap split"><h2>Where the tokens go</h2>
     <p>An agent in a fresh session does not know your code. It searches, opens whole files to find one function, runs the tests and reads every passing line. Each of those results stays in the conversation and is sent again on every later turn. Argos answers the searching part before the agent asks, through four hooks.</p>
-  </div></div></section>
+  </div></section>
 
 
 
@@ -288,6 +317,7 @@ Argos saved about 41.3k tokens in the last 7 days.
 }
 </script>
 
+</main>
 <footer><div class="wrap">
   <span>Made by <a href="https://tjernsmo.no/en/">Jonas Tjernsmo</a>. Argos is open source (MIT). Version 0.1.</span><a href="no/" hreflang="nb" lang="nb">Norsk</a>
   <a href="https://github.com/jhtjernsmo/argos">GitHub</a><a href="docs/">Docs</a><a href="#benchmark">Benchmark</a><a href="#faq">FAQ</a><a href="https://tjernsmo.no/en/privacy/">Privacy</a>
