@@ -4,8 +4,9 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { callees, loadGraph } from './graph.mjs'
-import { search } from './search.mjs'
+import { matchStrength, search } from './search.mjs'
 import { covered } from './session-context.mjs'
+import { expandTerms, loadAliases } from './aliases.mjs'
 import { codeIdentifiers, queryTerms, wordsOf } from './words.mjs'
 
 export const DEFAULT_BUDGET = 2500
@@ -58,7 +59,7 @@ export function termWeights(db, query) {
   const total = db.prepare("SELECT COUNT(*) AS n FROM symbols WHERE kind != 'section'").get().n || 1
   const df = db.prepare('SELECT COUNT(*) AS n FROM symbol_fts WHERE symbol_fts MATCH ?')
   const weights = new Map()
-  for (const t of queryTerms(query).slice(0, MAX_TERMS)) {
+  for (const t of expandTerms(queryTerms(query), loadAliases(db)).terms.slice(0, MAX_TERMS)) {
     let n = total
     try {
       n = df.get(`"${t}"`).n
@@ -147,6 +148,7 @@ function chooseSpans(symbols, lines, maxSpan) {
  */
 export function buildContext(db, root, query, { budget = DEFAULT_BUDGET, seedFiles = [], known = () => [] } = {}) {
   const result = search(db, query, { limit: SEARCH_FILES, symbolsPerFile: SYMBOLS_PER_FILE, seedFiles })
+  const strength = matchStrength(db, result)
   const cache = new Map()
   const spanBudget = Math.floor(budget * SPAN_SHARE)
   const maxSpan = Math.floor(budget * MAX_SPAN_SHARE)
@@ -193,12 +195,16 @@ export function buildContext(db, root, query, { budget = DEFAULT_BUDGET, seedFil
   }
 
   const sections = []
+  if (strength.weak && (parts.length || map.length)) {
+    const missing = strength.missing.length ? ` Not in the code: ${strength.missing.slice(0, 8).join(', ')}.` : ''
+    sections.push(`Weak match (${strength.reason}).${missing} Treat what follows as guesses.`)
+  }
   if (parts.length) sections.push(parts.join('\n'))
   if (already.length) sections.push(`### Already in your context (not repeated)\n${already.join('\n')}`)
   if (map.length) sections.push(`### Also relevant\n${map.join('\n')}`)
   if (saved) sections.push(`(${saved} tokens of code you already have were not repeated)`)
   const text = sections.length ? sections.join('\n') : `No code matched "${query}".`
-  return { query, text, tokens: estimateTokens(text), spans, already, savedTokens: saved, mapFiles: map.length, files: result.files.map((f) => f.path) }
+  return { query, text, tokens: estimateTokens(text), spans, already, savedTokens: saved, mapFiles: map.length, files: result.files.map((f) => f.path), weak: strength.weak }
 }
 
 /** Where a symbol is defined and where it is used. */

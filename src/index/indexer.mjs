@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { statSync } from 'node:fs'
 import path from 'node:path'
 import { headCommit, listRepoFiles, readChurn, readHistory, readText } from '../repo.mjs'
+import { storeAliases } from './aliases.mjs'
 import { languageFor } from './languages.mjs'
 import { enclosingSymbol, parseSource } from './parse.mjs'
 import { getMeta, setMeta, transaction } from './store.mjs'
@@ -223,6 +224,7 @@ export async function updateIndex(root, db, { onProgress } = {}) {
     setMeta(db, 'head', head)
   }
   if (stats.parsed || stats.removed) computeRanks(db)
+  storeAliases(db, root)
   setMeta(db, 'indexed_at', new Date().toISOString())
   stats.symbols = db.prepare('SELECT COUNT(*) AS n FROM symbols').get().n
   stats.ms = Date.now() - started

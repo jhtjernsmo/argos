@@ -2,6 +2,7 @@
 // hits and file-level matches, fused with reciprocal rank fusion and nudged by file importance.
 
 import { TEST_PATH } from './indexer.mjs'
+import { expandTerms, loadAliases } from './aliases.mjs'
 import { codeIdentifiers, queryTerms, taskText } from './words.mjs'
 
 const RRF_K = 20
@@ -20,6 +21,12 @@ const MENTION_WEIGHT = 1.5 // a path from the query (often a traceback frame), d
 const FOLDER_BOOST = 0.6 // a rare folder or file name that the query names as a word
 const FOLDER_MAX_SHARE = 0.2 // folder names in more than this share of files say nothing
 const GENERIC_FOLDERS = new Set(['src', 'lib', 'app', 'pkg', 'internal', 'core', 'main', 'common', 'utils', 'util'])
+// A match is weak when fewer than this share of the request's words occur anywhere in the code, or
+// when the best file shares no specific word with the request (see matchStrength).
+const WEAK_COVERAGE = 0.34
+// A word is specific when it occurs in at most this share of files (and at least in SPECIFIC_MIN_FILES)
+const SPECIFIC_SHARE = 0.1
+const SPECIFIC_MIN_FILES = 2
 const PATH_IN_TEXT = /[\w.-]*(?:[\/\\][\w.-]+)*\.[A-Za-z][\w]{0,5}\b/g
 
 function ftsQuery(terms) {
@@ -28,7 +35,8 @@ function ftsQuery(terms) {
 
 /** Symbol and file candidates for a query, each list ordered best first. */
 function candidates(db, query) {
-  const terms = queryTerms(query)
+  const asked = queryTerms(query)
+  const { terms, aliasOf } = expandTerms(asked, loadAliases(db))
   const ids = codeIdentifiers(query)
   const lexical = terms.length
     ? db
@@ -60,7 +68,7 @@ function candidates(db, query) {
         .all(ftsQuery(terms))
         .map((r) => r.id)
     : []
-  return { terms, ids, lexical, sections, exact, files, history }
+  return { terms, asked, aliasOf, ids, lexical, sections, exact, files, history }
 }
 
 /** Repository paths the query names, deepest traceback frame (last mention) first. */
@@ -181,7 +189,53 @@ export function search(db, query, { limit = 10, symbolsPerFile = 4, seedFiles = 
     return { path: f.path, lines: f.lines, churn: f.churn, rank: f.rank, score, why: [...why], symbols: syms.slice(0, symbolsPerFile) }
   })
   ranked.sort((a, b) => b.score - a.score || a.path.localeCompare(b.path))
-  return { query, terms: c.terms, identifiers: c.ids, files: ranked.slice(0, limit) }
+  return { query, terms: c.terms, asked: c.asked, aliasOf: c.aliasOf, identifiers: c.ids, files: ranked.slice(0, limit) }
+}
+
+/**
+ * How much to trust a search result. `weak` when few of the request's words occur in the index at
+ * all, or when the best file shares no specific word with it (only words found all over the code),
+ * and no name or path from the request hit it. Then the list is a guess, and an agent should hear
+ * that rather than get a tidy list that looks sure. Requests written in the code's own words can
+ * still be ranked wrong without looking weak: this catches requests the index has no words for.
+ */
+export function matchStrength(db, result) {
+  const terms = result.asked ?? result.terms
+  const aliasOf = result.aliasOf ?? new Map()
+  const none = { coverage: 0, topTerms: 0, topSpecific: 0, missing: terms }
+  if (!result.files.length) return { ...none, weak: true, reason: 'nothing matched' }
+  const top = result.files[0]
+  const byName = top.why.includes('name') || top.why.includes('path')
+  const fileCount = db.prepare('SELECT COUNT(*) AS n FROM files').get().n || 1
+  const dfStmt = db.prepare('SELECT COUNT(*) AS n FROM file_fts WHERE file_fts MATCH ?')
+  const df = (t) => {
+    try {
+      return dfStmt.get(`"${t}"`).n
+    } catch {
+      return 0
+    }
+  }
+  const known = (t) => df(t) > 0
+  const missing = terms.filter((t) => !known(t) && !(aliasOf.get(t) ?? []).some(known))
+  const coverage = terms.length ? (terms.length - missing.length) / terms.length : 1
+  const topId = db.prepare('SELECT id FROM files WHERE path = ?').get(top.path)?.id
+  const inTopStmt = db.prepare('SELECT 1 FROM file_fts WHERE file_fts MATCH ? AND rowid = ?')
+  const inTop = (t) => {
+    try {
+      return Boolean(inTopStmt.get(`"${t}"`, topId))
+    } catch {
+      return false
+    }
+  }
+  const matched = result.terms.filter(inTop)
+  const specific = Math.max(SPECIFIC_MIN_FILES, SPECIFIC_SHARE * fileCount)
+  const topSpecific = matched.filter((t) => df(t) <= specific).length
+  const base = { coverage, topTerms: matched.length, topSpecific, missing, byName }
+  if (byName) return { ...base, weak: false, reason: 'a name or path in the request' }
+  if (!terms.length) return { ...base, weak: false, reason: 'no words to check' }
+  if (coverage < WEAK_COVERAGE) return { ...base, weak: true, reason: `only ${terms.length - missing.length} of ${terms.length} words occur in the code` }
+  if (!topSpecific) return { ...base, weak: true, reason: 'the best file shares only common words with the request' }
+  return { ...base, weak: false, reason: `the best file matches ${matched.length} of the request's words` }
 }
 
 /** Compact text for an agent: one line per file, indented lines per symbol. */

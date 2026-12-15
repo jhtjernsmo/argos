@@ -49,7 +49,7 @@ export const TOOLS = [
   },
   {
     name: 'impact',
-    description: 'What depends on a function, class or file: direct users, their users (3 levels), module-level uses and the tests that reach it. Use before changing something.',
+    description: 'What depends on a function, class or file: how many files use it directly, their users (3 levels, a lower bound), module-level uses and the tests that reach it. Calls through strings or other languages are not seen, so run the tests rather than trust it alone.',
     inputSchema: {
       type: 'object',
       properties: { target: { type: 'string', description: 'A symbol name (parseInvoice) or a file path (src/billing/invoice.ts).' } },
