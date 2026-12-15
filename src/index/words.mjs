@@ -1,7 +1,11 @@
 // Splits identifiers into words so that "parseInvoiceTotal", "parse_invoice_total" and
 // "parse invoice total" all match each other in full-text search.
 
-const STOP = new Set(['the', 'a', 'an', 'of', 'to', 'in', 'is', 'and', 'or', 'for', 'on', 'it', 'be', 'by', 'with', 'this', 'that', 'from', 'as', 'at', 'when', 'how', 'what', 'where', 'which', 'does', 'do', 'not', 'are', 'was', 'i', 'we', 'you', 'should', 'can', 'if', 'but'])
+const STOP = new Set([
+  ...['the', 'a', 'an', 'of', 'to', 'in', 'is', 'and', 'or', 'for', 'on', 'it', 'be', 'by', 'with', 'this', 'that', 'from', 'as', 'at', 'when', 'how', 'what', 'where', 'which', 'does', 'do', 'not', 'are', 'was', 'i', 'we', 'you', 'should', 'can', 'if', 'but'],
+  // Norwegian, for requests written in it
+  ...['og', 'på', 'er', 'det', 'som', 'en', 'et', 'til', 'av', 'med', 'har', 'ikke', 'jeg', 'du', 'vi', 'hva', 'hvor', 'hvordan', 'når', 'kan', 'skal', 'den', 'de', 'om', 'så', 'men', 'eller', 'fra', 'ved', 'blir', 'være', 'var', 'meg', 'seg'],
+])
 
 // Instructions about how to work rather than which code: "run the tests", "keep the change focused",
 // "reply with one line". They are phrases, not single words, so "change" or "test" in the task itself
@@ -24,20 +28,26 @@ export function taskText(query) {
   return INSTRUCTIONS.reduce((text, re) => text.replace(re, ' '), String(query))
 }
 
-/** Words in one identifier: camelCase, PascalCase, snake_case, kebab-case, dotted and digits. */
+/**
+ * Words in one identifier: camelCase, PascalCase, snake_case, kebab-case, dotted and digits. Letters
+ * beyond ASCII count as letters, so "beregnMåling" is "beregn" and "måling".
+ */
 export function splitIdentifier(id) {
   return id
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
-    .split(/[^A-Za-z0-9]+/)
+    .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
+    .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
+    .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean)
     .map((w) => w.toLowerCase())
 }
 
-/** Unique lower-case words of all identifiers in a text, in first-seen order. */
+/**
+ * Unique lower-case words of a text, in first-seen order: identifiers, and the words in its strings,
+ * messages and comments, in any alphabet.
+ */
 export function wordsOf(text, limit = 4000) {
   const out = new Set()
-  for (const m of text.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)) {
+  for (const m of text.matchAll(/[\p{L}_][\p{L}\p{N}_]*/gu)) {
     for (const w of splitIdentifier(m[0])) {
       if (w.length > 1) out.add(w)
       if (out.size >= limit) return [...out]

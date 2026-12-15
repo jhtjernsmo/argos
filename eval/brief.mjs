@@ -10,7 +10,8 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import { search } from '../src/index/search.mjs'
+import { isSmallTalk } from '../src/hooks.mjs'
+import { matchStrength, search } from '../src/index/search.mjs'
 import { openRepoIndex } from '../src/index/repo-index.mjs'
 import { commitTasks, localClone } from './commits.mjs'
 import { BASE } from './run.mjs'
@@ -72,7 +73,10 @@ for (const repo of values.repos.split(',')) {
     const n = Number(values.recent)
     const seedFiles = n ? [...new Set(execFileSync('git', ['-C', wt, 'log', `-${n}`, '--name-only', '--format='], { encoding: 'utf8' }).split('\n').filter(Boolean))] : []
     const query = values.wrap ? WRAPPERS[values.wrap](t.problem_statement) : t.problem_statement
-    const files = search(index.db, query, { limit: BRIEF_FILES, seedFiles }).files.map((f) => f.path)
+    const result = search(index.db, query, { limit: BRIEF_FILES, seedFiles })
+    const files = result.files.map((f) => f.path)
+    const strength = matchStrength(index.db, result)
+    const weak = strength.weak
     const gold = new Set(t.goldFiles)
     const firstHit = files.findIndex((f) => gold.has(f))
     // Central files the brief spent a slot on although the change didn't touch them.
@@ -84,6 +88,17 @@ for (const repo of values.repos.split(',')) {
       top1: gold.has(files[0]) ? 1 : 0,
       any: files.some((f) => gold.has(f)) ? 1 : 0,
       share: files.filter((f) => gold.has(f)).length / Math.min(gold.size, BRIEF_FILES),
+      // A brief with no changed file that still looks sure: the silent miss to avoid.
+      confidentMiss: !files.some((f) => gold.has(f)) && !weak ? 1 : 0,
+      weak: weak ? 1 : 0,
+      // Flagged weak although it named a changed file: the cost of the warning.
+      weakHit: files.some((f) => gold.has(f)) && weak ? 1 : 0,
+      coverage: strength.coverage,
+      topTerms: strength.topTerms ?? null,
+      terms: result.terms.length,
+      byName: result.files[0]?.why.some((w) => w === 'name' || w === 'path') ?? false,
+      // No brief at all: a short message with no specific match (the hook stays quiet).
+      skipped: isSmallTalk(query, strength) ? 1 : 0,
     }
     perRepo.push(r)
     if (values.show && !r.any) console.log(`miss ${t.instance_id}: ${t.problem_statement.split('\n')[0].slice(0, 80)}\n  gold ${[...gold].join(', ')}\n  got  ${files.join(', ')}`)
@@ -94,8 +109,8 @@ for (const repo of values.repos.split(',')) {
 
 // --dump file.json writes every task's result, so two configurations can be compared task by task.
 if (values.dump) writeFileSync(values.dump, JSON.stringify(rows.flatMap((r) => r.results), null, 1))
-console.log('repo            tasks  first  in brief  gold share   MRR  hub slots')
+console.log('repo            tasks  first  in brief  gold share   MRR  hub slots  weak  confident miss  weak hit  skipped')
 const all = rows.flatMap((r) => r.results)
 for (const { repo, results } of [...rows, { repo: 'all', results: all }]) {
-  console.log(`${repo.padEnd(16)}${String(results.length).padStart(5)}  ${pct(mean(results.map((r) => r.top1)))}   ${pct(mean(results.map((r) => r.any)))}      ${pct(mean(results.map((r) => r.share)))}    ${mean(results.map((r) => r.rr)).toFixed(2)}  ${mean(results.map((r) => r.hubs)).toFixed(2)}`)
+  console.log(`${repo.padEnd(16)}${String(results.length).padStart(5)}  ${pct(mean(results.map((r) => r.top1)))}   ${pct(mean(results.map((r) => r.any)))}      ${pct(mean(results.map((r) => r.share)))}    ${mean(results.map((r) => r.rr)).toFixed(2)}  ${mean(results.map((r) => r.hubs)).toFixed(2)}      ${pct(mean(results.map((r) => r.weak)))}  ${pct(mean(results.map((r) => r.confidentMiss)))}            ${pct(mean(results.map((r) => r.weakHit)))}     ${pct(mean(results.map((r) => r.skipped)))}`)
 }

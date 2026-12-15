@@ -6,6 +6,7 @@
 import { TEST_PATH } from './indexer.mjs'
 
 const MAX_DEFS = 6 // a name defined more often than this is too ambiguous to link
+const NAME_USES_MAX_DEFS = 25 // for a file target, names defined more often than this are not looked up by name
 const IMPACT_DEPTH = 3
 const IMPACT_SHOW = 25
 const PATH_MAX_DEPTH = 10
@@ -102,16 +103,19 @@ export function reach(graph, startIds, { depth = IMPACT_DEPTH, skipPaths = new S
   let frontier = [...start]
   const levels = []
   for (let d = 1; d <= depth && frontier.length; d++) {
+    const level = []
     const next = []
     for (const id of frontier) {
       for (const [from, e] of graph.inc.get(id) ?? []) {
         if (dist.has(from) || (!e.sure && d > 1)) continue
         dist.set(from, d)
         via.set(from, { to: id, line: e.line, sure: e.sure })
+        // an ambiguous user is listed, but its own users are not followed
+        level.push(from)
         if (e.sure) next.push(from)
       }
     }
-    levels.push(next)
+    levels.push(level)
     frontier = next
   }
   const moduleUses = new Map()
@@ -119,36 +123,134 @@ export function reach(graph, startIds, { depth = IMPACT_DEPTH, skipPaths = new S
   return { levels, via, moduleUses }
 }
 
+/** How many definitions of `name` in `family` are not among `startIds`. */
+const otherDefs = (graph, startIds, name, family) => (graph.byName.get(name) ?? []).filter((d) => d.family === family && !startIds.has(d.id)).length
+
+/**
+ * Uses of the target's names that the graph did not link: names defined too often to link at all, and
+ * names whose definition elsewhere took the use. Read straight from the refs table, which is what
+ * `symbol` counts, so the two agree. For a symbol target every use of its name counts; for a file
+ * target a use is only "maybe", since it may mean another definition of the same name.
+ */
+function nameUses(db, graph, t, linked) {
+  const startIds = new Set(t.symbols.map((s) => s.id))
+  const families = new Map() // name -> families the target defines it in
+  for (const s of t.symbols) {
+    if (s.isTest && t.kind === 'file') continue
+    if (!families.has(s.name)) families.set(s.name, new Set())
+    families.get(s.name).add(s.family)
+  }
+  const others = (name, family) => otherDefs(graph, startIds, name, family)
+  const skipped = []
+  const names = [...families.keys()].filter((name) => {
+    if (t.kind !== 'file') return true
+    const many = [...families.get(name)].some((f) => others(name, f) + 1 > NAME_USES_MAX_DEFS)
+    if (many) skipped.push(name)
+    return !many
+  })
+  const uses = []
+  if (!names.length) return { uses, skipped }
+  const rows = db
+    .prepare(`SELECT r.symbol_id, r.name, r.line, f.path, f.lang FROM refs r JOIN files f ON f.id = r.file_id WHERE r.name IN (${names.map(() => '?').join(',')}) ORDER BY f.path, r.line`)
+    .all(...names)
+  for (const r of rows) {
+    const family = familyOf(r.lang)
+    if (!families.get(r.name).has(family)) continue
+    if (r.symbol_id !== null && startIds.has(r.symbol_id)) continue // the target using itself
+    if (t.path && r.path === t.path) continue
+    const owner = r.symbol_id === null ? null : graph.nodes.get(r.symbol_id)
+    const key = owner ? `s${owner.id}` : `m${r.path}`
+    if (linked.has(key)) continue
+    linked.add(key)
+    const elsewhere = others(r.name, family)
+    uses.push({ path: r.path, line: r.line, owner, name: r.name, sure: t.kind !== 'file' || elsewhere === 0, elsewhere, followed: owner === null })
+  }
+  return { uses, skipped }
+}
+
 /**
  * Everything that depends on a file or symbol, by distance: direct users first, then their users.
- * Tests that reach it are listed apart, since those are the ones to run after a change.
+ * Tests that reach it are listed apart, since those are the ones to run after a change. Static
+ * analysis misses dynamic calls, so counts beyond the direct users are lower bounds.
  */
 export function impact(db, target, { depth = IMPACT_DEPTH } = {}) {
   const graph = loadGraph(db)
   const t = resolveTarget(db, graph, target)
-  if (!t.symbols.length) return { target, text: `Nothing named "${target}" in the index.`, levels: [], tests: [], files: [] }
+  if (!t.symbols.length) return { target, text: `Nothing named "${target}" in the index.`, levels: [], tests: [], files: [], direct: [] }
   const { levels, via, moduleUses } = reach(graph, t.symbols.map((s) => s.id), { depth, skipPaths: new Set(t.path ? [t.path] : []) })
+
+  // Direct users: linked by the graph, then those only the name connects.
+  const direct = []
+  const linked = new Set()
+  const startIds = new Set(t.symbols.map((s) => s.id))
+  for (const id of levels[0] ?? []) {
+    const n = graph.nodes.get(id)
+    const v = via.get(id)
+    const to = graph.nodes.get(v.to)
+    linked.add(`s${id}`)
+    const elsewhere = v.sure ? 0 : otherDefs(graph, startIds, to.name, to.family)
+    // `followed`: whether this user's own users were looked at (only for links the graph is sure of)
+    direct.push({ path: n.path, line: v.line, owner: n, name: to.name, sure: elsewhere === 0, elsewhere, followed: v.sure })
+  }
+  for (const [p, line] of moduleUses) {
+    linked.add(`m${p}`)
+    direct.push({ path: p, line, owner: null, name: null, sure: true, elsewhere: 0, followed: true })
+  }
+  const byName = nameUses(db, graph, t, linked)
+  direct.push(...byName.uses)
+  const isTest = (u) => (u.owner ? u.owner.isTest : TEST_PATH.test(u.path))
+
   const all = levels.flat().map((id) => graph.nodes.get(id))
+  const extraOwners = byName.uses.map((u) => u.owner).filter(Boolean)
   // for a file, its own tests count too
-  const tests = [...(t.kind === 'file' ? t.symbols.filter((n) => n.isTest) : []), ...all.filter((n) => n.isTest)]
+  const tests = [...(t.kind === 'file' ? t.symbols.filter((n) => n.isTest) : []), ...all.filter((n) => n.isTest), ...extraOwners.filter((n) => n.isTest)]
   const code = levels.map((ids) => ids.map((id) => graph.nodes.get(id)).filter((n) => !n.isTest))
-  const files = [...new Set([...all.map((n) => n.path), ...moduleUses.keys()])].filter((p) => p !== t.path)
+  const directFiles = new Set(direct.map((u) => u.path))
+  const directTestFiles = new Set(direct.filter(isTest).map((u) => u.path))
+  const files = [...new Set([...all.map((n) => n.path), ...moduleUses.keys(), ...directFiles])].filter((p) => p !== t.path)
+  const maybe = direct.filter((u) => !u.sure)
 
   const head = t.kind === 'file' ? `${t.path} (${t.symbols.length} symbols)` : t.symbols.map(label).join(', ')
-  const out = [`## Impact of ${head}`, `${files.length} other files depend on it; ${tests.length} tests reach it.`]
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+  const out = [`## Impact of ${head}`]
+  out.push(
+    `Used directly in ${plural(directFiles.size, 'file')}${directTestFiles.size ? ` (${directTestFiles.size} of them ${directTestFiles.size === 1 ? 'a test' : 'tests'})` : ''}. ` +
+      `At least ${plural(files.length, 'file')} depend on it within ${depth} steps; ${plural(tests.length, 'test')} reach it.`,
+  )
+  if (maybe.length) {
+    const names = [...new Set(maybe.map((u) => u.name))]
+    const counts = names.map((n) => {
+      const others = Math.max(...maybe.filter((u) => u.name === n).map((u) => u.elsewhere))
+      return `${n} is also defined in ${plural(others, 'other place')}`
+    })
+    out.push(`${plural(maybe.length, 'use')} may mean another definition (${counts.join('; ')}).`)
+  }
+  const unfollowed = direct.filter((u) => !u.followed).length
+  if (unfollowed) {
+    out.push(`The users of ${plural(unfollowed, 'direct user')} are not followed, since the name they call is defined in several places, so the depth counts are a lower bound.`)
+  }
+  if (byName.skipped.length) {
+    out.push(`Not looked up by name: ${byName.skipped.slice(0, 8).join(', ')} (defined in more than ${NAME_USES_MAX_DEFS} places). Uses of those may be missing.`)
+  }
+  const directCode = [
+    ...direct
+      .filter((u) => u.owner && !u.owner.isTest)
+      .map((u) => `${u.path}:${u.line}  ${u.owner.name} -> ${u.name}${u.sure ? '' : '  (same name defined elsewhere too)'}`),
+  ]
   code.forEach((nodes, i) => {
-    if (!nodes.length) return
-    out.push(`### ${i === 0 ? 'Used directly by' : `Depth ${i + 1}`} (${nodes.length})`)
-    for (const n of nodes.slice(0, IMPACT_SHOW)) {
-      const v = via.get(n.id)
-      const target = graph.nodes.get(v.to)
-      out.push(`${where(n, v.line)}  ${n.name} -> ${target.name}${v.sure ? '' : '  (same name defined elsewhere too)'}`)
-    }
-    if (nodes.length > IMPACT_SHOW) out.push(`… ${nodes.length - IMPACT_SHOW} more`)
+    const lines = i === 0 ? directCode : nodes.map((n) => `${where(n, via.get(n.id).line)}  ${n.name} -> ${graph.nodes.get(via.get(n.id).to).name}`)
+    if (!lines.length) return
+    out.push(`### ${i === 0 ? 'Used directly by' : `Depth ${i + 1}`} (${lines.length})`)
+    out.push(...lines.slice(0, IMPACT_SHOW))
+    if (lines.length > IMPACT_SHOW) out.push(`… ${lines.length - IMPACT_SHOW} more`)
   })
-  if (moduleUses.size) {
-    out.push(`### Used at module level (${moduleUses.size})`)
-    for (const [p, line] of [...moduleUses].slice(0, IMPACT_SHOW)) out.push(`${p}:${line}`)
+  if (!code.length && directCode.length) {
+    out.push(`### Used directly by (${directCode.length})`, ...directCode.slice(0, IMPACT_SHOW))
+  }
+  const moduleLevel = [...[...moduleUses].map(([p, line]) => `${p}:${line}`), ...byName.uses.filter((u) => !u.owner).map((u) => `${u.path}:${u.line}`)]
+  if (moduleLevel.length) {
+    out.push(`### Used at module level (${moduleLevel.length})`)
+    out.push(...moduleLevel.slice(0, IMPACT_SHOW))
   }
   if (tests.length) {
     out.push(`### Tests that reach it (${tests.length})`)
@@ -156,8 +258,8 @@ export function impact(db, target, { depth = IMPACT_DEPTH } = {}) {
     for (const n of tests) byFile.set(n.path, [...(byFile.get(n.path) ?? []), n.name])
     for (const [p, names] of [...byFile].slice(0, IMPACT_SHOW)) out.push(`${p}  ${names.slice(0, 6).join(', ')}${names.length > 6 ? ', …' : ''}`)
   }
-  if (!all.length && !moduleUses.size) out.push('Nothing in the index uses it.')
-  return { target, text: out.join('\n'), levels: code, tests, files }
+  if (!direct.length && !all.length) out.push('Nothing in the index uses it. Calls through strings, reflection or other languages are not seen.')
+  return { target, text: out.join('\n'), levels: code, tests, files, direct }
 }
 
 /** The shortest chain of uses from one symbol to another (following calls, then in either direction). */

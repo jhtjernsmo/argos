@@ -19,10 +19,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { buildContext } from './index/context.mjs'
 import { logBrief, logStop } from './feedback.mjs'
-import { search } from './index/search.mjs'
+import { matchStrength, search } from './index/search.mjs'
 import { indexPath } from './index/store.mjs'
 import { openRepoIndex } from './index/repo-index.mjs'
-import { queryTerms } from './index/words.mjs'
+import { codeIdentifiers, queryTerms } from './index/words.mjs'
 import { findRepoRoot } from './repo.mjs'
 import { relativeTo } from './session.mjs'
 import { recordSaving, tokensOf } from './savings.mjs'
@@ -31,6 +31,7 @@ import { taskPack } from './pack.mjs'
 
 const BRIEF_FILES = 5
 const BRIEF_SYMBOLS = 3
+const WEAK_BRIEF_FILES = 3
 const MIN_PROMPT_TERMS = 3 // "thanks", "yes do it" and the like get nothing
 const MAX_PROMPT_CHARS = 4000
 const GREP_NAMES = 3
@@ -38,7 +39,17 @@ const MIN_NAME = 3
 const OUTLINE_MIN_LINES = Number(process.env.ARGOS_OUTLINE_MIN_LINES) || 400
 const OUTLINE_MAX_ENTRIES = 80
 
+const SHORT_PROMPT_TERMS = 4 // "i cant see the map": a message this short needs a specific match to get a brief
+
 const isVague = (text) => text.trimStart().startsWith('/') || queryTerms(text).length < MIN_PROMPT_TERMS
+
+/**
+ * A short message with no code-like word whose best match shares only common words with it ("i cant
+ * see the map"): a brief would be noise, so none is given.
+ */
+export function isSmallTalk(text, strength) {
+  return queryTerms(text).length <= SHORT_PROMPT_TERMS && !codeIdentifiers(text).length && !strength.byName && !strength.topSpecific
+}
 
 /**
  * The likely code for a request; null when the request is too vague. With a token `budget` it is
@@ -48,12 +59,17 @@ export function promptBrief(db, prompt, { root = null, budget = 0 } = {}) {
   const text = String(prompt ?? '').slice(0, MAX_PROMPT_CHARS)
   if (isVague(text)) return null
   if (process.env.ARGOS_BRIEF === 'pack' && root) return taskPack(db, root, text)
+  const result = search(db, text, { limit: BRIEF_FILES, symbolsPerFile: BRIEF_SYMBOLS })
+  const strength = matchStrength(db, result)
+  if (isSmallTalk(text, strength)) return null
   if (budget > 0 && root) {
     const ctx = buildContext(db, root, text, { budget })
-    return ctx.spans.length ? `Argos index: the code most likely relevant to this request (a ranking, not a verdict):\n${ctx.text}` : null
+    if (!ctx.spans.length) return null
+    return ctx.weak ? `Argos index: ${ctx.text}` : `Argos index: the code most likely relevant to this request (a ranking, not a verdict):\n${ctx.text}`
   }
-  const { files } = search(db, text, { limit: BRIEF_FILES, symbolsPerFile: BRIEF_SYMBOLS })
+  const { files } = result
   if (!files.length) return null
+  if (strength.weak) return weakBrief(files, strength)
   const out = ['Argos index: the code most likely relevant to this request (a ranking, not a verdict):']
   for (const f of files) {
     out.push(`${f.path} (${f.lines} lines)`)
@@ -63,6 +79,15 @@ export function promptBrief(db, prompt, { root = null, budget = 0 } = {}) {
   }
   out.push('Read those line ranges directly, or call mcp__argos__context for the code itself.')
   return out.join('\n')
+}
+
+/** A brief that says it is guessing: a few files, no line ranges, and which words were not found. */
+function weakBrief(files, strength) {
+  const missing = strength.missing.length ? ` Not in the code: ${strength.missing.slice(0, 8).join(', ')}.` : ''
+  return [
+    `Argos index: weak match (${strength.reason}).${missing} These files are guesses; search for the code yourself:`,
+    ...files.slice(0, WEAK_BRIEF_FILES).map((f) => `${f.path} (${f.lines} lines)`),
+  ].join('\n')
 }
 
 /** Definitions of the symbols a Grep pattern names; null when it names none. */
