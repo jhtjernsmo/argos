@@ -67,6 +67,9 @@ export const LANGUAGES = {
       '(call_expression function: (field_expression field: (field_identifier) @call))',
       '(call_expression function: (scoped_identifier name: (identifier) @call))',
       '(macro_invocation macro: (identifier) @call)',
+      // Macro arguments are a flat token tree, so a call inside assert!(...) or format!(...) is a name
+      // followed by its parenthesised arguments.
+      '(token_tree (identifier) @call . (token_tree))',
       '(type_identifier) @call',
       '(struct_expression name: (type_identifier) @call)',
     ],

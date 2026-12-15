@@ -6,7 +6,7 @@ import { homedir } from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 
-export const SCHEMA_VERSION = 4
+export const SCHEMA_VERSION = 5
 
 const TABLES = ['history_fts', 'section_fts', 'symbol_fts', 'file_fts', 'refs', 'imports', 'symbols', 'files', 'meta']
 
