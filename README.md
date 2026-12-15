@@ -102,6 +102,18 @@ Before every hook and every MCP call, Argos checks the files in your working tre
 
 Parsed with tree-sitter (symbols, references and imports): TypeScript, TSX, JavaScript, Python, Rust, Go, Java, C#, C, C++, Ruby, PHP, Bash, Swift, Kotlin, Dart, Lua, Elixir, Scala, Zig and Solidity. Markdown files are split into sections by heading, so a long README or design note gets an outline and the brief can point at the right section; sections never push code down the ranking. Other text files (GDScript, SQL, Vue, Svelte and more) are indexed by their words.
 
+## Aliases between languages
+
+If your code's messages and comments are in one language and requests come in another, list the pairs in `.argos/aliases.txt` in the repository:
+
+```text
+# English = Norwegian
+milestone = milepæl
+time calculation = tidsberegning
+```
+
+When every word on one side is in a request, Argos searches for the other side too, in both directions. Edits apply on the next query. Words from strings, messages and comments are indexed in any alphabet, so `æ`, `ø` and `å` stay inside words.
+
 ## Feedback log
 
 How well does the brief do on your own work, not just on a benchmark? `argos feedback on` starts an opt-in local log. For each request that gets a brief it records what Argos **suggested**, and then which files the agent **opened** and **edited** before the next request, under one task id. Files you mark with `argos feedback relevant <task> <file>` are kept apart, since a file can matter without being edited. `argos feedback` shows the hit rates by task type and the files the brief missed.
@@ -112,7 +124,9 @@ It stores paths, symbol names, task ids and times only, never your prompt or cod
 
 Argos is a ranking, not an oracle. Know where it falls short:
 
-- **It matches words, not meaning.** Ranking uses names, signatures, imports, references and git history, with no model. A request that names things the way the code does ("the `refundOrder` call in checkout") does well; a vague one ("make checkout feel faster") or one that uses other words than the code gets a weaker brief. Requests in other languages than the code's work only as far as they share identifiers with it.
+- **Use it to find code, not to decide what is safe to change.** `context`, `symbol` and the brief are good at pointing to the code a task is about. `impact` gives the callers the index can see, and says when a count is a lower bound or a use may mean another function with the same name, but calls through strings (Tauri `invoke`, routes, reflection) and other languages are invisible to it. Do not let `impact` alone decide that a change is safe; run the tests.
+- **It says when it is guessing, but not always.** When the best match shares only common words with a request, or most of its words are not in the code, the brief says "weak match" instead of a tidy list, and short messages with no specific match ("i cant see the map") get no brief at all. A request written in the code's own words can still be ranked wrong without looking weak: on the commit benchmark, the briefs that missed every changed file all looked confident.
+- **It matches words, not meaning.** Ranking uses names, signatures, imports, references and git history, with no model. A request that names things the way the code does ("the `refundOrder` call in checkout") does well; a vague one ("make checkout feel faster") or one that uses other words than the code gets a weaker brief. Requests in another language than the code (English requests, Norwegian messages) match only shared words, unless you list pairs in an [alias file](#aliases-between-languages).
 - **The edit numbers come from one codebase.** Finding code is 15% cheaper over 20 tasks in several repositories; making the change is 18% cheaper per successful task, but measured on 10 tasks from one desktop app. See [eval/README.md](eval/README.md).
 - **References are matched by name.** The reference graph links a use to definitions with the same name, so `impact` and `path` can miss calls through dynamic dispatch, reflection or generated code, and can mix up functions that share a common name.
 - **Full support is for Claude Code.** Codex gets the hooks through its shell tool only; Cursor and other agents get the MCP tools, which agents call less often than they use hooks. The feedback log reads Claude Code session logs only.
